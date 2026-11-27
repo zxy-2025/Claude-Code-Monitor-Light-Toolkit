@@ -21,12 +21,18 @@ if (Test-Path -LiteralPath $script:SourceDir) {
     Write-Host "    Recent commits      :"
     $log -split "`r?`n" | ForEach-Object { Write-Host "        $_" }
 
-    $fetch = Invoke-Git @("fetch", "origin", "--tags", "--prune")
+    $canonical = Get-CanonicalRemote
+    $backup = Get-BackupRemote
+    Write-Host "    Canonical remote    : $(if ($canonical) { $canonical } else { "none" })"
+    Write-Host "    Backup remote       : $(if ($backup) { $backup } else { "none" })"
+
+    if (-not $canonical) { $canonical = "origin" }
+    $fetch = Invoke-Git @("fetch", $canonical, "--tags", "--prune")
     if ($fetch.Code -eq 0) {
-        $upstream = (Invoke-Git @("rev-parse", "--short", "origin/master")).Output.Trim()
+        $upstream = (Invoke-Git @("rev-parse", "--short", "$canonical/master")).Output.Trim()
         $tags = (Invoke-Git @("tag", "--sort=-v:refname")).Output -split "`r?`n" | Where-Object { $_ -ne "" } | Select-Object -First 3
         Write-Host "    Upstream master     : $upstream"
-        Write-Host "    Latest release tags : $($tags -join ', ')"
+        Write-Host "    Latest release tags : $($tags -join ", ")"
     } else {
         Write-Host "    Upstream master     : (offline - could not reach GitHub)"
     }
