@@ -1,0 +1,9 @@
+﻿# Build output cached for the offline restore flow.
+cached-dist/
+
+# The themed upstream checkout keeps its own history and its own GitHub remote,
+# so it is tracked by its own repository rather than by this one.
+source/
+
+# Local run logs.
+*.log

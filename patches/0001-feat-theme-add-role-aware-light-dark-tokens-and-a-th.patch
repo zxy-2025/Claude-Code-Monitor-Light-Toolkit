@@ -1,0 +1,2105 @@
+From de1591506e254566a818b23eda283e6a5515205f Mon Sep 17 00:00:00 2001
+From: hoangson091104 <hoangson091104@gmail.com>
+Date: Fri, 27 Nov 2026 08:17:46 +0800
+Subject: [PATCH 1/2] feat(theme): add role-aware light/dark tokens and a theme
+ toggle
+
+The dashboard shipped a single dark palette, so every surface, chart and
+tooltip was hardcoded to dark values. This adds a token layer that both
+palettes share:
+
+- `client/src/theme.css` declares every color as a CSS custom property
+  holding space-separated sRGB channels, so Tailwind's `<alpha-value>`
+  placeholder can still compose opacity modifiers.
+- `tailwind.config.js` overrides the color roles separately (text, surface,
+  border, ring, divide, placeholder, fill, gradient stops). The same
+  `gray-100` means a different thing as a foreground than as a surface.
+- `lib/theme.ts` and `hooks/useTheme.ts` apply and persist the palette;
+  `index.html` runs the same logic inline before the first paint so the
+  dashboard never flashes the wrong theme.
+- The sidebar gains a light/dark toggle, with the new labels translated in
+  all five locales.
+
+`scripts/apply-chart-theme.cjs` is the codemod that keeps the charts in
+sync: it rewrites the hardcoded chart colors into theme tokens and is
+idempotent, so it can be re-run after an upstream release.
+---
+ client/index.html                      |  16 +-
+ client/src/components/Sidebar.tsx      |  36 +-
+ client/src/hooks/useTheme.ts           | 149 +++++++
+ client/src/i18n/locales/en/nav.json    |   4 +
+ client/src/i18n/locales/es/nav.json    |   4 +
+ client/src/i18n/locales/ko/nav.json    |   4 +
+ client/src/i18n/locales/vi/nav.json    |   4 +
+ client/src/i18n/locales/zh/nav.json    |   4 +
+ client/src/index.css                   |  28 +-
+ client/src/lib/__tests__/theme.test.ts | 179 ++++++++
+ client/src/lib/theme.ts                | 196 +++++++++
+ client/src/main.tsx                    |   9 +
+ client/src/theme.css                   | 556 +++++++++++++++++++++++++
+ client/tailwind.config.js              | 225 +++++++++-
+ scripts/apply-chart-theme.cjs          | 384 +++++++++++++++++
+ 15 files changed, 1769 insertions(+), 29 deletions(-)
+ create mode 100644 client/src/hooks/useTheme.ts
+ create mode 100644 client/src/lib/__tests__/theme.test.ts
+ create mode 100644 client/src/lib/theme.ts
+ create mode 100644 client/src/theme.css
+ create mode 100644 scripts/apply-chart-theme.cjs
+
+diff --git a/client/index.html b/client/index.html
+index fbbd5bbf..16f711d8 100644
+--- a/client/index.html
++++ b/client/index.html
+@@ -1,6 +1,20 @@
+ <!doctype html>
+-<html lang="en" class="dark">
++<html lang="en" class="light">
+   <head>
++    <script>
++      // Apply the persisted theme before the first paint to avoid a flash of the wrong palette.
++      (function () {
++        try {
++          var stored = window.localStorage.getItem("ccam.theme");
++          var light = stored !== "dark";
++          document.documentElement.classList.toggle("light", light);
++          document.documentElement.classList.toggle("dark", !light);
++          document.documentElement.style.colorScheme = light ? "light" : "dark";
++        } catch (e) {
++          document.documentElement.classList.add("light");
++        }
++      })();
++    </script>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+diff --git a/client/src/components/Sidebar.tsx b/client/src/components/Sidebar.tsx
+index 401023b4..fdb0e01d 100644
+--- a/client/src/components/Sidebar.tsx
++++ b/client/src/components/Sidebar.tsx
+@@ -29,6 +29,8 @@
+  *   server truth.
+  *
+  * ## Local dependency edges
++ * - `../hooks/useTheme` — repository-local contract consumed by this module; review its exports
++ *   before changing assumptions here.
+  * - `../lib/api` — repository-local contract consumed by this module; review its exports before
+  *   changing assumptions here.
+  * - `../lib/appEvents` — repository-local contract consumed by this module; review its exports
+@@ -129,6 +131,8 @@
+  *   and cleanup semantics.
+  * - `useState` — lifecycle/state dependency detected in this module; preserve dependency freshness
+  *   and cleanup semantics.
++ * - `useTheme` — lifecycle/state dependency detected in this module; preserve dependency freshness
++ *   and cleanup semantics.
+  * - `useTranslation` — lifecycle/state dependency detected in this module; preserve dependency
+  *   freshness and cleanup semantics.
+  *
+@@ -272,6 +276,8 @@ import {
+   Check,
+   ChevronUp,
+   ChevronDown,
++  Sun,
++  Moon,
+ } from "lucide-react";
+ import type { LucideIcon } from "lucide-react";
+ import { api } from "../lib/api";
+@@ -279,6 +285,7 @@ import { eventBus } from "../lib/eventBus";
+ import type { UpdateStatusPayload, WSMessage } from "../lib/types";
+ import { Select } from "./Select";
+ import { UPDATE_CHECK_EVENT } from "../lib/appEvents";
++import { useTheme } from "../hooks/useTheme";
+ 
+ /**
+  * Type guard for an `update_status` WebSocket payload.
+@@ -824,6 +831,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
+         : updateStatus
+           ? t("nav:upToDate")
+           : t("nav:checkForUpdates");
++  const { isLight, toggle: toggleTheme } = useTheme();
+   const currentLanguage = normalizeLanguage(i18n.resolvedLanguage ?? i18n.language);
+   const languageOptions = SUPPORTED_LANGUAGES.map((language) => ({
+     value: language,
+@@ -942,6 +950,32 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
+         )}
+       </div>
+ 
++      {/* Theme toggle */}
++      <div className="px-2 pb-2 flex-shrink-0">
++        <button
++          type="button"
++          onClick={toggleTheme}
++          aria-label={isLight ? t("nav:switchToDark") : t("nav:switchToLight")}
++          title={isLight ? t("nav:switchToDark") : t("nav:switchToLight")}
++          className={`w-full h-10 rounded-lg border border-border bg-surface-2 transition-colors ${
++            collapsed
++              ? "flex items-center justify-center text-gray-400 hover:text-gray-200 hover:bg-surface-3"
++              : "flex items-center gap-2.5 px-3 text-gray-300 hover:text-gray-100 hover:bg-surface-3"
++          }`}
++        >
++          {isLight ? (
++            <Moon className="w-4 h-4 flex-shrink-0" />
++          ) : (
++            <Sun className="w-4 h-4 flex-shrink-0" />
++          )}
++          {!collapsed && (
++            <span className="text-[11px] font-semibold uppercase tracking-wide">
++              {isLight ? t("nav:themeDark") : t("nav:themeLight")}
++            </span>
++          )}
++        </button>
++      </div>
++
+       {/* Collapse toggle */}
+       <div className="px-2 py-2 flex-shrink-0">
+         <button
+@@ -1514,7 +1548,7 @@ function Sparkline({
+   });
+   const linePath = points.length > 0 ? `M ${points.join(" L ")}` : "";
+   const areaPath = points.length > 0 ? `M 0,${H} L ${points.join(" L ")} L ${W},${H} Z` : "";
+-  const stroke = connected ? "#34d399" : "#6b7280";
++  const stroke = connected ? "rgb(var(--c-ch-t-emerald-2))" : "rgb(var(--c-ch-muted))";
+ 
+   return (
+     <div className="rounded-lg border border-border bg-surface-2 p-2.5">
+diff --git a/client/src/hooks/useTheme.ts b/client/src/hooks/useTheme.ts
+new file mode 100644
+index 00000000..ed8cf555
+--- /dev/null
++++ b/client/src/hooks/useTheme.ts
+@@ -0,0 +1,149 @@
++﻿/**
++ * @file useTheme.ts
++ * @description React hook exposing the dashboard's light/dark theme state.
++ *
++ * Wraps the plain functions in `lib/theme` with React state so components can
++ * render a toggle without touching `localStorage` or the DOM themselves.
++ * @author Son Nguyen <hoangson091104@gmail.com>
++ */
++/*
++ * GENERATED_MAINTAINER_REFERENCE:BEGIN
++ *
++ * AUTO-GENERATED MAINTAINER REFERENCE — DO NOT EDIT THIS BLOCK BY HAND.
++ * It is derived from the current TypeScript AST and repository-area contracts.
++ * Regenerate after structural edits so imports, exports, landmarks, and checks stay current.
++ *
++ * **Module:** client/src/hooks/useTheme.ts
++ * **Area:** client hook
++ * **Responsibility:**
++ * React hook exposing the dashboard's light/dark theme state. Wraps the plain functions in
++ * `lib/theme` with React state so components can render a toggle without touching `localStorage` or
++ * the DOM themselves.
++ *
++ * ## Architectural boundary
++ * - Owns a reusable React side-effect or stateful subscription while exposing a small declarative
++ *   interface.
++ * - The hook is responsible for setup, freshness, cleanup, and race handling; consumers should not
++ *   duplicate that lifecycle.
++ * - Shared transport and API semantics remain in library modules rather than being hidden inside
++ *   component-specific closures.
++ *
++ * ## Local dependency edges
++ * - `../lib/theme` — repository-local contract consumed by this module; review its exports before
++ *   changing assumptions here.
++ *
++ * ## Package dependency edges
++ * - `react` — external package boundary; keep usage within the installed version and the
++ *   repository's existing adapter patterns.
++ *
++ * ## Public surface
++ * - `useTheme` (function) — exported contract; search downstream imports and tests before changing
++ *   its name, shape, or timing.
++ * - `UseThemeResult` (interface) — exported contract; search downstream imports and tests before
++ *   changing its name, shape, or timing.
++ *
++ * ## Top-level implementation landmarks
++ * - `useTheme` (function) — top-level declaration that helps orient code review and focused test
++ *   selection.
++ * - `UseThemeResult` (interface) — top-level declaration that helps orient code review and focused
++ *   test selection.
++ *
++ * ## React and framework hooks
++ * - `useCallback` — lifecycle/state dependency detected in this module; preserve dependency
++ *   freshness and cleanup semantics.
++ * - `useState` — lifecycle/state dependency detected in this module; preserve dependency freshness
++ *   and cleanup semantics.
++ *
++ * ## Area invariants
++ * - List every reactive dependency honestly or use stable refs intentionally with an explanatory
++ *   comment.
++ * - Clean up timers, sockets, observers, media objects, DOM listeners, and event-bus subscriptions
++ *   on every exit path.
++ * - Prevent stale async completions from updating state after unmount, reconnection, or parameter
++ *   changes.
++ * - Keep StrictMode mount-cleanup-remount behavior free of duplicate subscriptions and duplicate
++ *   messages.
++ * - Use functional state updates when the next value depends on the previous value across
++ *   asynchronous callbacks.
++ * - Keep callbacks stable only when consumers benefit; unnecessary memoization makes dependency
++ *   contracts harder to audit.
++ * - Surface recoverable status to consumers rather than swallowing failures into a permanently
++ *   stale state.
++ * - Do not expose mutable internal refs as if they were stable public state.
++ * - Keep browser-only globals inside effect or capability checks so tests and non-browser tooling
++ *   can load the module.
++ * - Test mount, update, cleanup, failure, and retry behavior with the narrowest realistic
++ *   dependency boundary.
++ *
++ * ## Change-review checklist
++ * - Read the file header and this generated index before changing code; both describe the intended
++ *   ownership boundary.
++ * - Trace every local import listed here to distinguish data contracts from presentation helpers
++ *   and avoid circular dependencies.
++ * - Search every exported symbol before changing its signature; callers may live in tests, route
++ *   components, desktop code, or MCP wiring.
++ * - Keep observable behavior stable unless the task explicitly requests a behavior change and
++ *   includes regression coverage.
++ * - Prefer the repository's existing helpers and types over parallel abstractions that encode the
++ *   same contract twice.
++ * - Keep failure behavior explicit: recoverable local failures should degrade visibly without
++ *   hiding actionable diagnostics.
++ * - Preserve deterministic ordering for lists, maps, serialized values, snapshots, and generated
++ *   output where this module participates.
++ * - Treat identifiers, API paths, event names, translation keys, and persisted field names as
++ *   compatibility surfaces.
++ * - Update the truthful file overview when the module's responsibility changes; never let the
++ *   header become historical fiction.
++ * - Run the narrowest relevant test first, then the area gate, then the full repository
++ *   verification before merging.
++ *
++ * ## Focused validation
++ * - Run `npm run typecheck:client` and resolve failures before widening the verification scope.
++ * - Run `npm run test:client` and resolve failures before widening the verification scope.
++ * - Run `npm run verify` and resolve failures before widening the verification scope.
++ *
++ * ## Reference maintenance
++ * - Regenerate all tracked references with `node scripts/maintain-typescript-docs.ts --write` .
++ * - Check this module without writing via
++ *   `node scripts/maintain-typescript-docs.ts --check client/src/hooks/useTheme.ts` .
++ * - Prove existing-file edits are comments/trivia only with
++ *   `node scripts/verify-typescript-comment-only.ts origin/master` .
++ * - Review the regenerated diff: generated structure is evidence, not a substitute for
++ *   understanding runtime behavior.
++ *
++ * GENERATED_MAINTAINER_REFERENCE:END
++ */
++
++import { useCallback, useState } from "react";
++import { applyTheme, readStoredTheme, storeTheme, type ThemeMode } from "../lib/theme";
++
++/** Theme state and a toggle callback for the current window. */
++export interface UseThemeResult {
++  /** Palette currently rendered. */
++  mode: ThemeMode;
++  /** Whether the light palette is active. */
++  isLight: boolean;
++  /** Switch to the other palette and remember the choice. */
++  toggle: () => void;
++}
++
++/**
++ * Track the active theme and expose a toggle. The DOM class and the persisted
++ * preference are updated together with the React state so the two never drift.
++ *
++ * @returns The current theme, whether it is light, and a toggle callback.
++ */
++export function useTheme(): UseThemeResult {
++  const [mode, setMode] = useState<ThemeMode>(() => readStoredTheme());
++
++  const toggle = useCallback(() => {
++    setMode((previous) => {
++      const next: ThemeMode = previous === "light" ? "dark" : "light";
++      applyTheme(next);
++      storeTheme(next);
++      return next;
++    });
++  }, []);
++
++  return { mode, isLight: mode === "light", toggle };
++}
+diff --git a/client/src/i18n/locales/en/nav.json b/client/src/i18n/locales/en/nav.json
+index 4e4c2f1e..3704ab9e 100644
+--- a/client/src/i18n/locales/en/nav.json
++++ b/client/src/i18n/locales/en/nav.json
+@@ -12,6 +12,10 @@
+   "run": "Run Agent",
+   "settings": "Settings",
+   "language": "Language",
++  "themeDark": "Dark",
++  "themeLight": "Light",
++  "switchToDark": "Switch to dark theme",
++  "switchToLight": "Switch to light theme",
+   "github": "GitHub",
+   "website": "Website",
+   "notFound": "Not found",
+diff --git a/client/src/i18n/locales/es/nav.json b/client/src/i18n/locales/es/nav.json
+index c8ab5ed0..b9070d2d 100644
+--- a/client/src/i18n/locales/es/nav.json
++++ b/client/src/i18n/locales/es/nav.json
+@@ -12,6 +12,10 @@
+   "run": "Ejecutar agente",
+   "settings": "Configuración",
+   "language": "Idioma",
++  "themeDark": "Oscuro",
++  "themeLight": "Claro",
++  "switchToDark": "Cambiar al tema oscuro",
++  "switchToLight": "Cambiar al tema claro",
+   "github": "GitHub",
+   "website": "Sitio web",
+   "notFound": "No encontrado",
+diff --git a/client/src/i18n/locales/ko/nav.json b/client/src/i18n/locales/ko/nav.json
+index 56b2379e..22a5c34d 100644
+--- a/client/src/i18n/locales/ko/nav.json
++++ b/client/src/i18n/locales/ko/nav.json
+@@ -12,6 +12,10 @@
+   "run": "Agent 실행",
+   "settings": "설정",
+   "language": "언어",
++  "themeDark": "다크",
++  "themeLight": "라이트",
++  "switchToDark": "다크 테마로 전환",
++  "switchToLight": "라이트 테마로 전환",
+   "github": "GitHub",
+   "website": "웹사이트",
+   "notFound": "페이지를 찾을 수 없음",
+diff --git a/client/src/i18n/locales/vi/nav.json b/client/src/i18n/locales/vi/nav.json
+index d0d7b1b6..c2e42fca 100644
+--- a/client/src/i18n/locales/vi/nav.json
++++ b/client/src/i18n/locales/vi/nav.json
+@@ -12,6 +12,10 @@
+   "run": "Chạy Agent",
+   "settings": "Cài đặt",
+   "language": "Ngôn ngữ",
++  "themeDark": "Tối",
++  "themeLight": "Sáng",
++  "switchToDark": "Chuyển sang giao diện tối",
++  "switchToLight": "Chuyển sang giao diện sáng",
+   "github": "GitHub",
+   "website": "Website",
+   "notFound": "Không tìm thấy",
+diff --git a/client/src/i18n/locales/zh/nav.json b/client/src/i18n/locales/zh/nav.json
+index 1332d4de..85711fc0 100644
+--- a/client/src/i18n/locales/zh/nav.json
++++ b/client/src/i18n/locales/zh/nav.json
+@@ -12,6 +12,10 @@
+   "run": "运行 Agent",
+   "settings": "设置",
+   "language": "语言",
++  "themeDark": "深色",
++  "themeLight": "浅色",
++  "switchToDark": "切换到深色主题",
++  "switchToLight": "切换到浅色主题",
+   "github": "GitHub",
+   "website": "网站",
+   "notFound": "未找到页面",
+diff --git a/client/src/index.css b/client/src/index.css
+index d8a0490d..1b25ff38 100644
+--- a/client/src/index.css
++++ b/client/src/index.css
+@@ -1,4 +1,4 @@
+-/**
++﻿/**
+  * @file index.css
+  * @description Global styles and Tailwind CSS configuration for the application.
+  * @author Son Nguyen <hoangson091104@gmail.com>
+@@ -11,7 +11,7 @@
+ @layer base {
+   * {
+     scrollbar-width: thin;
+-    scrollbar-color: #2a2a3d #0c0c14;
++    scrollbar-color: rgb(var(--c-ch-border)) rgb(var(--c-b-surface-1));
+   }
+ 
+   *::-webkit-scrollbar {
+@@ -20,21 +20,21 @@
+   }
+ 
+   *::-webkit-scrollbar-track {
+-    background: #0c0c14;
++    background: rgb(var(--c-b-surface-1));
+   }
+ 
+   *::-webkit-scrollbar-thumb {
+-    background: #2a2a3d;
++    background: rgb(var(--c-ch-border));
+     border-radius: 3px;
+   }
+ 
+   *::-webkit-scrollbar-thumb:hover {
+-    background: #363650;
++    background: rgb(var(--c-bd-border-light));
+   }
+ 
+   ::selection {
+-    background: rgba(99, 102, 241, 0.3);
+-    color: #e4e4ed;
++    background: rgb(var(--c-b-accent) / 0.3);
++    color: rgb(var(--c-ch-text-strong));
+   }
+ 
+   ::-webkit-calendar-picker-indicator {
+@@ -44,6 +44,10 @@
+     transition: opacity 0.2s;
+   }
+ 
++  html.light ::-webkit-calendar-picker-indicator {
++    filter: none;
++  }
++
+   ::-webkit-calendar-picker-indicator:hover {
+     opacity: 1;
+   }
+@@ -90,7 +94,7 @@
+     display: none;
+   }
+ 
+-  /* Visually hidden until focused — first Tab lands here before the sidebar. */
++  /* Visually hidden until focused - first Tab lands here before the sidebar. */
+   .skip-to-content {
+     position: absolute;
+     left: 0.75rem;
+@@ -98,9 +102,9 @@
+     z-index: 100;
+     padding: 0.5rem 0.75rem;
+     border-radius: 0.5rem;
+-    border: 1px solid #363650;
+-    background: #15151f;
+-    color: #e4e4ed;
++    border: 1px solid rgb(var(--c-bd-border));
++    background: rgb(var(--c-b-surface-2));
++    color: rgb(var(--c-ch-text-strong));
+     font-size: 0.8125rem;
+     font-weight: 500;
+     text-decoration: none;
+@@ -109,7 +113,7 @@
+   }
+   .skip-to-content:focus {
+     transform: translateY(0);
+-    outline: 2px solid #6366f1;
++    outline: 2px solid rgb(var(--c-b-accent));
+     outline-offset: 2px;
+   }
+ }
+diff --git a/client/src/lib/__tests__/theme.test.ts b/client/src/lib/__tests__/theme.test.ts
+new file mode 100644
+index 00000000..2a6c189c
+--- /dev/null
++++ b/client/src/lib/__tests__/theme.test.ts
+@@ -0,0 +1,179 @@
++﻿/**
++ * @file theme.test.ts
++ * @description Verifies the light/dark theme contract: the default palette, the class swap on
++ * `<html>`, persistence in `localStorage`, and the React toggle exposed by `useTheme`.
++ * @author Son Nguyen <hoangson091104@gmail.com>
++ */
++/*
++ * GENERATED_MAINTAINER_REFERENCE:BEGIN
++ *
++ * AUTO-GENERATED MAINTAINER REFERENCE — DO NOT EDIT THIS BLOCK BY HAND.
++ * It is derived from the current TypeScript AST and repository-area contracts.
++ * Regenerate after structural edits so imports, exports, landmarks, and checks stay current.
++ *
++ * **Module:** client/src/lib/__tests__/theme.test.ts
++ * **Area:** client test
++ * **Responsibility:**
++ * Verifies the light/dark theme contract: the default palette, the class swap on `<html>` ,
++ * persistence in `localStorage` , and the React toggle exposed by `useTheme` .
++ *
++ * ## Architectural boundary
++ * - Protects an observable client contract using Vitest and, for UI, Testing Library semantics.
++ * - The test should fail for a meaningful production regression, not for harmless implementation
++ *   rearrangement.
++ * - Mocks isolate unavailable boundaries; they should not replace the behavior that the test claims
++ *   to prove.
++ *
++ * ## Local dependency edges
++ * - `../../hooks/useTheme` — repository-local contract consumed by this module; review its exports
++ *   before changing assumptions here.
++ * - `../theme` — repository-local contract consumed by this module; review its exports before
++ *   changing assumptions here.
++ *
++ * ## Package dependency edges
++ * - `@testing-library/react` — external package boundary; keep usage within the installed version
++ *   and the repository's existing adapter patterns.
++ * - `vitest` — external package boundary; keep usage within the installed version and the
++ *   repository's existing adapter patterns.
++ *
++ * ## React and framework hooks
++ * - `useTheme` — lifecycle/state dependency detected in this module; preserve dependency freshness
++ *   and cleanup semantics.
++ *
++ * ## Named test contracts
++ * - `applies the stored theme on startup` — executable behavior named by this suite; preserve the
++ *   observable contract or update the test with rationale.
++ * - `defaults to the light palette when nothing is stored` — executable behavior named by this
++ *   suite; preserve the observable contract or update the test with rationale.
++ * - `ignores a corrupt stored value and falls back to the default` — executable behavior named by
++ *   this suite; preserve the observable contract or update the test with rationale.
++ * - `round-trips a stored theme` — executable behavior named by this suite; preserve the observable
++ *   contract or update the test with rationale.
++ * - `swaps the light and dark classes on the document root` — executable behavior named by this
++ *   suite; preserve the observable contract or update the test with rationale.
++ * - `theme` — executable behavior named by this suite; preserve the observable contract or update
++ *   the test with rationale.
++ * - `toggles the theme and remembers the choice` — executable behavior named by this suite;
++ *   preserve the observable contract or update the test with rationale.
++ *
++ * ## Area invariants
++ * - Name the user-visible or contract-level behavior in each test title so failures explain the
++ *   regression.
++ * - Query rendered UI by role, accessible name, or meaningful text before reaching for
++ *   implementation selectors.
++ * - Reset mocks, timers, globals, storage, and DOM state so execution order cannot change outcomes.
++ * - Await asynchronous rendering and user interactions instead of relying on arbitrary sleeps.
++ * - Keep fixtures minimal but structurally realistic, including provider and source fields used by
++ *   production branches.
++ * - Assert important negative behavior when duplicate events, stale responses, or absent data are
++ *   the known risk.
++ * - Avoid snapshots for volatile values unless serializers normalize them and review remains
++ *   readable.
++ * - Exercise keyboard and accessibility behavior for controls whose semantics matter beyond visual
++ *   output.
++ * - Do not assert internal hook state when the same contract can be observed through rendered
++ *   output or callbacks.
++ * - When fixing a regression, prove the test fails on the broken implementation before accepting
++ *   the fix.
++ *
++ * ## Change-review checklist
++ * - Read the file header and this generated index before changing code; both describe the intended
++ *   ownership boundary.
++ * - Trace every local import listed here to distinguish data contracts from presentation helpers
++ *   and avoid circular dependencies.
++ * - Search every exported symbol before changing its signature; callers may live in tests, route
++ *   components, desktop code, or MCP wiring.
++ * - Keep observable behavior stable unless the task explicitly requests a behavior change and
++ *   includes regression coverage.
++ * - Prefer the repository's existing helpers and types over parallel abstractions that encode the
++ *   same contract twice.
++ * - Keep failure behavior explicit: recoverable local failures should degrade visibly without
++ *   hiding actionable diagnostics.
++ * - Preserve deterministic ordering for lists, maps, serialized values, snapshots, and generated
++ *   output where this module participates.
++ * - Treat identifiers, API paths, event names, translation keys, and persisted field names as
++ *   compatibility surfaces.
++ * - Update the truthful file overview when the module's responsibility changes; never let the
++ *   header become historical fiction.
++ * - Run the narrowest relevant test first, then the area gate, then the full repository
++ *   verification before merging.
++ *
++ * ## Focused validation
++ * - Run `npm run test:client` and resolve failures before widening the verification scope.
++ * - Run `npm run typecheck:client` and resolve failures before widening the verification scope.
++ * - Run `npm run verify` and resolve failures before widening the verification scope.
++ *
++ * ## Reference maintenance
++ * - Regenerate all tracked references with `node scripts/maintain-typescript-docs.ts --write` .
++ * - Check this module without writing via
++ *   `node scripts/maintain-typescript-docs.ts --check client/src/lib/__tests__/theme.test.ts` .
++ * - Prove existing-file edits are comments/trivia only with
++ *   `node scripts/verify-typescript-comment-only.ts origin/master` .
++ * - Review the regenerated diff: generated structure is evidence, not a substitute for
++ *   understanding runtime behavior.
++ *
++ * GENERATED_MAINTAINER_REFERENCE:END
++ */
++
++import { act, renderHook } from "@testing-library/react";
++import { beforeEach, describe, expect, it } from "vitest";
++import {
++  DEFAULT_THEME,
++  THEME_STORAGE_KEY,
++  applyTheme,
++  initTheme,
++  readStoredTheme,
++  storeTheme,
++} from "../theme";
++import { useTheme } from "../../hooks/useTheme";
++
++beforeEach(() => {
++  localStorage.clear();
++  document.documentElement.className = "";
++});
++
++describe("theme", () => {
++  it("defaults to the light palette when nothing is stored", () => {
++    expect(DEFAULT_THEME).toBe("light");
++    expect(readStoredTheme()).toBe("light");
++  });
++
++  it("swaps the light and dark classes on the document root", () => {
++    applyTheme("light");
++    expect(document.documentElement.classList.contains("light")).toBe(true);
++    expect(document.documentElement.classList.contains("dark")).toBe(false);
++
++    applyTheme("dark");
++    expect(document.documentElement.classList.contains("light")).toBe(false);
++    expect(document.documentElement.classList.contains("dark")).toBe(true);
++  });
++
++  it("ignores a corrupt stored value and falls back to the default", () => {
++    localStorage.setItem(THEME_STORAGE_KEY, "sepia");
++    expect(readStoredTheme()).toBe("light");
++  });
++
++  it("round-trips a stored theme", () => {
++    storeTheme("dark");
++    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
++    expect(readStoredTheme()).toBe("dark");
++  });
++
++  it("applies the stored theme on startup", () => {
++    storeTheme("dark");
++    expect(initTheme()).toBe("dark");
++    expect(document.documentElement.classList.contains("dark")).toBe(true);
++  });
++
++  it("toggles the theme and remembers the choice", () => {
++    const { result } = renderHook(() => useTheme());
++    expect(result.current.mode).toBe("light");
++    expect(result.current.isLight).toBe(true);
++
++    act(() => result.current.toggle());
++
++    expect(result.current.mode).toBe("dark");
++    expect(document.documentElement.classList.contains("dark")).toBe(true);
++    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
++  });
++});
+diff --git a/client/src/lib/theme.ts b/client/src/lib/theme.ts
+new file mode 100644
+index 00000000..914836b8
+--- /dev/null
++++ b/client/src/lib/theme.ts
+@@ -0,0 +1,196 @@
++﻿/**
++ * @file theme.ts
++ * @description Light/dark theme switching for the dashboard.
++ *
++ * The whole UI is driven by CSS custom properties declared in `theme.css`: the
++ * `:root` block holds the dark palette and `html.light` overrides every token
++ * with its light-mode counterpart. Switching themes therefore only toggles a
++ * class on `<html>`; no component needs to re-render.
++ *
++ * The chosen mode is persisted in `localStorage` so it survives reloads and
++ * restarts, and the initial paint is protected against a flash of the wrong
++ * palette by an inline script in `index.html` that applies the stored mode
++ * before the first render.
++ * @author Son Nguyen <hoangson091104@gmail.com>
++ */
++/*
++ * GENERATED_MAINTAINER_REFERENCE:BEGIN
++ *
++ * AUTO-GENERATED MAINTAINER REFERENCE — DO NOT EDIT THIS BLOCK BY HAND.
++ * It is derived from the current TypeScript AST and repository-area contracts.
++ * Regenerate after structural edits so imports, exports, landmarks, and checks stay current.
++ *
++ * **Module:** client/src/lib/theme.ts
++ * **Area:** client library
++ * **Responsibility:**
++ * Light/dark theme switching for the dashboard. The whole UI is driven by CSS custom properties
++ * declared in `theme.css` : the `:root` block holds the dark palette and `html.light` overrides
++ * every token with its light-mode counterpart. Switching themes therefore only toggles a class on
++ * `<html>` ; no component needs to re-render. The chosen mode is persisted in `localStorage` so it
++ * survives reloads and restarts, and the initial paint is protected against a flash of the wrong
++ * palette by an inline script in `index.html` that applies the stored mode before the first render.
++ *
++ * ## Architectural boundary
++ * - Provides shared typed behavior or wire contracts consumed by multiple client screens and
++ *   components.
++ * - Keep functions deterministic and side effects explicit; central helpers amplify both correct
++ *   behavior and regressions.
++ * - Types mirroring server payloads must stay aligned with serializers, OpenAPI descriptions, and
++ *   WebSocket messages.
++ *
++ * ## Public surface
++ * - `applyTheme` (function) — exported contract; search downstream imports and tests before
++ *   changing its name, shape, or timing.
++ * - `DEFAULT_THEME` (variable) — exported contract; search downstream imports and tests before
++ *   changing its name, shape, or timing.
++ * - `initTheme` (function) — exported contract; search downstream imports and tests before changing
++ *   its name, shape, or timing.
++ * - `readStoredTheme` (function) — exported contract; search downstream imports and tests before
++ *   changing its name, shape, or timing.
++ * - `storeTheme` (function) — exported contract; search downstream imports and tests before
++ *   changing its name, shape, or timing.
++ * - `THEME_STORAGE_KEY` (variable) — exported contract; search downstream imports and tests before
++ *   changing its name, shape, or timing.
++ * - `ThemeMode` (type) — exported contract; search downstream imports and tests before changing its
++ *   name, shape, or timing.
++ *
++ * ## Top-level implementation landmarks
++ * - `applyTheme` (function) — top-level declaration that helps orient code review and focused test
++ *   selection.
++ * - `DEFAULT_THEME` (variable) — top-level declaration that helps orient code review and focused
++ *   test selection.
++ * - `initTheme` (function) — top-level declaration that helps orient code review and focused test
++ *   selection.
++ * - `readStoredTheme` (function) — top-level declaration that helps orient code review and focused
++ *   test selection.
++ * - `storeTheme` (function) — top-level declaration that helps orient code review and focused test
++ *   selection.
++ * - `THEME_STORAGE_KEY` (variable) — top-level declaration that helps orient code review and
++ *   focused test selection.
++ * - `ThemeMode` (type) — top-level declaration that helps orient code review and focused test
++ *   selection.
++ *
++ * ## Area invariants
++ * - Preserve null, undefined, zero, and empty distinctions when they carry different server or
++ *   presentation meaning.
++ * - Do not mutate caller-owned collections in formatters, mergers, grouping helpers, or selectors.
++ * - Keep stable sorting and tie-breakers explicit so live updates do not reorder equal records
++ *   unpredictably.
++ * - Use exhaustive checks for discriminated unions when new providers, messages, or statuses can be
++ *   added.
++ * - Keep URL construction encoded and route through shared auth/source-scope behavior.
++ * - Return errors with enough context for the UI to explain the failed action without leaking
++ *   secrets.
++ * - Avoid browser globals at module evaluation time unless the module is deliberately browser-only
++ *   and tested as such.
++ * - Keep formatting locale-aware where the chosen UI language, not the browser default, owns the
++ *   output.
++ * - Document non-obvious thresholds, unit conversions, and compatibility fallbacks beside their
++ *   definitions.
++ * - Add table-driven tests for boundary values because library helpers often serve many visually
++ *   unrelated screens.
++ *
++ * ## Change-review checklist
++ * - Read the file header and this generated index before changing code; both describe the intended
++ *   ownership boundary.
++ * - Trace every local import listed here to distinguish data contracts from presentation helpers
++ *   and avoid circular dependencies.
++ * - Search every exported symbol before changing its signature; callers may live in tests, route
++ *   components, desktop code, or MCP wiring.
++ * - Keep observable behavior stable unless the task explicitly requests a behavior change and
++ *   includes regression coverage.
++ * - Prefer the repository's existing helpers and types over parallel abstractions that encode the
++ *   same contract twice.
++ * - Keep failure behavior explicit: recoverable local failures should degrade visibly without
++ *   hiding actionable diagnostics.
++ * - Preserve deterministic ordering for lists, maps, serialized values, snapshots, and generated
++ *   output where this module participates.
++ * - Treat identifiers, API paths, event names, translation keys, and persisted field names as
++ *   compatibility surfaces.
++ * - Update the truthful file overview when the module's responsibility changes; never let the
++ *   header become historical fiction.
++ * - Run the narrowest relevant test first, then the area gate, then the full repository
++ *   verification before merging.
++ *
++ * ## Focused validation
++ * - Run `npm run typecheck:client` and resolve failures before widening the verification scope.
++ * - Run `npm run test:client` and resolve failures before widening the verification scope.
++ * - Run `npm run verify` and resolve failures before widening the verification scope.
++ *
++ * ## Reference maintenance
++ * - Regenerate all tracked references with `node scripts/maintain-typescript-docs.ts --write` .
++ * - Check this module without writing via
++ *   `node scripts/maintain-typescript-docs.ts --check client/src/lib/theme.ts` .
++ * - Prove existing-file edits are comments/trivia only with
++ *   `node scripts/verify-typescript-comment-only.ts origin/master` .
++ * - Review the regenerated diff: generated structure is evidence, not a substitute for
++ *   understanding runtime behavior.
++ *
++ * GENERATED_MAINTAINER_REFERENCE:END
++ */
++
++/** The two palettes the dashboard can render. */
++export type ThemeMode = "light" | "dark";
++
++/** `localStorage` key holding the user's last explicit theme choice. */
++export const THEME_STORAGE_KEY = "ccam.theme";
++
++/** Palette used when the user has not picked one yet. */
++export const DEFAULT_THEME: ThemeMode = "light";
++
++/**
++ * Apply a theme to the document by toggling the `light` / `dark` classes on
++ * `<html>`. The `light` class is what `theme.css` keys its overrides on.
++ *
++ * @param mode - Palette to render.
++ */
++export function applyTheme(mode: ThemeMode): void {
++  if (typeof document === "undefined") return;
++  const root = document.documentElement;
++  root.classList.toggle("light", mode === "light");
++  root.classList.toggle("dark", mode === "dark");
++  root.style.colorScheme = mode;
++}
++
++/**
++ * Read the persisted theme choice, falling back to {@link DEFAULT_THEME} when
++ * nothing is stored or `localStorage` is unavailable (private mode, disabled
++ * storage, sandboxed iframe).
++ *
++ * @returns The stored theme, or the default.
++ */
++export function readStoredTheme(): ThemeMode {
++  try {
++    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
++    if (stored === "light" || stored === "dark") return stored;
++  } catch {
++    // Storage unavailable - fall through to the default theme.
++  }
++  return DEFAULT_THEME;
++}
++
++/**
++ * Persist a theme choice. Failures are ignored: the in-memory theme still
++ * applies for the current session.
++ *
++ * @param mode - Theme to remember.
++ */
++export function storeTheme(mode: ThemeMode): void {
++  try {
++    window.localStorage.setItem(THEME_STORAGE_KEY, mode);
++  } catch {
++    // Storage unavailable - the theme still applies until the page reloads.
++  }
++}
++
++/**
++ * Resolve the startup theme and apply it to the document. Called once before
++ * React mounts so the first paint already uses the right palette.
++ *
++ * @returns The theme that was applied.
++ */
++export function initTheme(): ThemeMode {
++  const mode = readStoredTheme();
++  applyTheme(mode);
++  return mode;
++}
+diff --git a/client/src/main.tsx b/client/src/main.tsx
+index 9f219a94..7b68c1cf 100644
+--- a/client/src/main.tsx
++++ b/client/src/main.tsx
+@@ -49,6 +49,10 @@
+  *   changing assumptions here.
+  * - `./index.css` — repository-local contract consumed by this module; review its exports before
+  *   changing assumptions here.
++ * - `./lib/theme` — repository-local contract consumed by this module; review its exports before
++ *   changing assumptions here.
++ * - `./theme.css` — repository-local contract consumed by this module; review its exports before
++ *   changing assumptions here.
+  *
+  * ## Package dependency edges
+  * - `@fontsource/inter/latin-400.css` — external package boundary; keep usage within the installed
+@@ -171,7 +175,9 @@ import "@fontsource/inter/latin-700.css";
+ import "@fontsource/jetbrains-mono/latin-400.css";
+ import "@fontsource/jetbrains-mono/latin-500.css";
+ import App from "./App";
++import { initTheme } from "./lib/theme";
+ import "./i18n";
++import "./theme.css";
+ import "./index.css";
+ 
+ if ("serviceWorker" in navigator) {
+@@ -198,6 +204,9 @@ if ("serviceWorker" in navigator) {
+     .catch(() => {});
+ }
+ 
++/** Apply the stored theme before the first paint so the dashboard never flashes the wrong palette. */
++initTheme();
++
+ /** Mount point for the React app in `index.html`. */
+ const root = document.getElementById("root");
+ if (!root) throw new Error("Root element not found");
+diff --git a/client/src/theme.css b/client/src/theme.css
+new file mode 100644
+index 00000000..3f18f1fd
+--- /dev/null
++++ b/client/src/theme.css
+@@ -0,0 +1,556 @@
++/**
++ * @file theme.css
++ * @description Role-aware color tokens for the dashboard. Every token stores space-separated sRGB
++ * channels so Tailwind's `<alpha-value>` placeholder can compose opacity modifiers (for example
++ * `bg-surface-2/60`). The dark theme is the default; `html.light` overrides every token with its
++ * light-mode counterpart.
++ * @author Son Nguyen <hoangson091104@gmail.com>
++ */
++
++:root {
++  color-scheme: dark;
++
++  --c-t-gray-50: 249 250 251;
++  --c-t-gray-100: 243 244 246;
++  --c-t-gray-200: 229 231 235;
++  --c-t-gray-300: 209 213 219;
++  --c-t-gray-400: 156 163 175;
++  --c-t-gray-500: 107 114 128;
++  --c-t-gray-600: 75 85 99;
++  --c-t-gray-700: 55 65 81;
++  --c-t-slate-300: 203 213 225;
++  --c-t-slate-400: 148 163 184;
++  --c-t-amber-100: 254 243 199;
++  --c-t-amber-200: 253 230 138;
++  --c-t-amber-300: 252 211 77;
++  --c-t-amber-400: 251 191 36;
++  --c-t-amber-500: 245 158 11;
++  --c-t-blue-200: 191 219 254;
++  --c-t-blue-300: 147 197 253;
++  --c-t-blue-400: 96 165 250;
++  --c-t-cyan-200: 165 243 252;
++  --c-t-cyan-300: 103 232 249;
++  --c-t-cyan-400: 34 211 238;
++  --c-t-emerald-100: 209 250 229;
++  --c-t-emerald-200: 167 243 208;
++  --c-t-emerald-300: 110 231 183;
++  --c-t-emerald-400: 52 211 153;
++  --c-t-emerald-500: 16 185 129;
++  --c-t-fuchsia-300: 240 171 252;
++  --c-t-green-200: 187 247 208;
++  --c-t-green-400: 74 222 128;
++  --c-t-indigo-200: 199 210 254;
++  --c-t-indigo-300: 165 180 252;
++  --c-t-indigo-400: 129 140 248;
++  --c-t-orange-300: 253 186 116;
++  --c-t-pink-300: 249 168 212;
++  --c-t-red-100: 254 226 226;
++  --c-t-red-200: 254 202 202;
++  --c-t-red-300: 252 165 165;
++  --c-t-red-400: 248 113 113;
++  --c-t-rose-200: 254 205 211;
++  --c-t-rose-300: 253 164 175;
++  --c-t-rose-400: 251 113 133;
++  --c-t-rose-500: 244 63 94;
++  --c-t-sky-300: 125 211 252;
++  --c-t-sky-400: 56 189 248;
++  --c-t-teal-200: 153 246 228;
++  --c-t-teal-300: 94 234 212;
++  --c-t-violet-200: 221 214 254;
++  --c-t-violet-300: 196 181 253;
++  --c-t-violet-400: 167 139 250;
++  --c-t-yellow-200: 254 240 138;
++  --c-t-yellow-300: 253 224 71;
++  --c-t-yellow-400: 250 204 21;
++  --c-b-gray-400: 156 163 175;
++  --c-b-gray-500: 107 114 128;
++  --c-b-gray-600: 75 85 99;
++  --c-b-gray-700: 55 65 81;
++  --c-b-gray-800: 31 41 55;
++  --c-b-gray-900: 17 24 39;
++  --c-b-slate-400: 148 163 184;
++  --c-b-slate-500: 100 116 139;
++  --c-bd-gray-500: 107 114 128;
++  --c-bd-gray-600: 75 85 99;
++  --c-bd-gray-700: 55 65 81;
++  --c-bd-gray-800: 31 41 55;
++  --c-bd-slate-500: 100 116 139;
++  --c-b-amber-400: 251 191 36;
++  --c-b-amber-500: 245 158 11;
++  --c-b-blue-400: 96 165 250;
++  --c-b-blue-500: 59 130 246;
++  --c-b-cyan-400: 34 211 238;
++  --c-b-cyan-500: 6 182 212;
++  --c-b-emerald-400: 52 211 153;
++  --c-b-emerald-500: 16 185 129;
++  --c-b-fuchsia-500: 217 70 239;
++  --c-b-green-500: 34 197 94;
++  --c-b-indigo-400: 129 140 248;
++  --c-b-indigo-500: 99 102 241;
++  --c-b-orange-400: 251 146 60;
++  --c-b-orange-500: 249 115 22;
++  --c-b-pink-400: 244 114 182;
++  --c-b-pink-500: 236 72 153;
++  --c-b-red-400: 248 113 113;
++  --c-b-red-500: 239 68 68;
++  --c-b-red-600: 220 38 38;
++  --c-b-red-950: 69 10 10;
++  --c-b-rose-500: 244 63 94;
++  --c-b-sky-500: 14 165 233;
++  --c-b-teal-500: 20 184 166;
++  --c-b-violet-400: 167 139 250;
++  --c-b-violet-500: 139 92 246;
++  --c-b-violet-600: 124 58 237;
++  --c-b-yellow-400: 250 204 21;
++  --c-b-yellow-500: 234 179 8;
++  --c-ph-gray-500: 107 114 128;
++  --c-ph-gray-600: 75 85 99;
++  --c-fl-gray-100: 243 244 246;
++  --c-fl-gray-300: 209 213 219;
++  --c-fl-gray-600: 75 85 99;
++  --c-de-amber-300: 252 211 77;
++  --c-de-violet-300: 196 181 253;
++  --c-de-violet-400: 167 139 250;
++  --c-r-blue-400: 96 165 250;
++  --c-r-teal-400: 45 212 191;
++  --c-r-amber-400: 251 191 36;
++  --c-r-violet-400: 167 139 250;
++  --c-r-indigo-500: 99 102 241;
++  --c-r-sky-500: 14 165 233;
++  --c-r-emerald-500: 16 185 129;
++  --c-r-cyan-500: 6 182 212;
++  --c-r-pink-500: 236 72 153;
++  --c-r-rose-500: 244 63 94;
++  --c-r-orange-500: 249 115 22;
++  --c-r-fuchsia-500: 217 70 239;
++  --c-r-slate-400: 148 163 184;
++  --c-r-slate-500: 100 116 139;
++  --c-b-surface-0: 6 6 10;
++  --c-b-surface-1: 12 12 20;
++  --c-b-surface-2: 19 19 30;
++  --c-b-surface-3: 26 26 40;
++  --c-b-surface-4: 34 34 51;
++  --c-b-surface-5: 42 42 61;
++  --c-bd-surface-1: 12 12 20;
++  --c-bd-surface-3: 26 26 40;
++  --c-bd-surface-4: 34 34 51;
++  --c-dv-surface-4: 34 34 51;
++  --c-b-border: 42 42 61;
++  --c-bd-border: 42 42 61;
++  --c-dv-border: 42 42 61;
++  --c-bd-border-light: 54 54 80;
++  --c-bd-border-strong: 61 61 92;
++  --c-t-accent: 99 102 241;
++  --c-b-accent: 99 102 241;
++  --c-bd-accent: 99 102 241;
++  --c-r-accent: 99 102 241;
++  --c-g-accent: 99 102 241;
++  --c-b-accent-hover: 129 140 248;
++  --c-t-accent-hover: 129 140 248;
++  --c-b-accent-muted: 99 102 241;
++  --c-b-overlay: 15 23 42;
++  --c-t-fg-strong: 255 255 255;
++  --c-b-tint: 255 255 255;
++  --c-b-code-panel: 8 8 12;
++  --c-b-code-header: 5 5 6;
++  --c-b-code-row: 6 6 9;
++  --c-b-code-pre: 15 15 25;
++  --c-b-code-inline: 9 9 16;
++  --c-brand-slack: 224 30 90;
++  --c-brand-discord: 88 101 242;
++  --c-brand-teams: 98 100 167;
++  --c-brand-google-chat: 26 115 232;
++  --c-brand-mattermost: 0 88 204;
++  --c-brand-rocketchat: 245 69 92;
++  --c-brand-telegram: 38 165 228;
++  --c-brand-pagerduty: 6 172 56;
++  --c-brand-opsgenie: 38 132 255;
++  --c-brand-splunk-oncall: 249 157 28;
++  --c-ch-canvas: 18 18 31;
++  --c-ch-panel: 30 30 46;
++  --c-ch-empty: 22 22 37;
++  --c-ch-grid: 42 42 74;
++  --c-ch-line: 42 42 61;
++  --c-ch-border: 54 54 80;
++  --c-ch-track: 48 48 68;
++  --c-ch-track-border: 48 48 77;
++  --c-ch-node: 26 26 40;
++  --c-ch-node-stroke: 31 31 48;
++  --c-ch-text: 226 232 240;
++  --c-ch-text-strong: 228 228 237;
++  --c-ch-text-2: 203 213 225;
++  --c-ch-text-2b: 209 213 219;
++  --c-ch-text-3: 148 163 184;
++  --c-ch-text-3b: 156 163 175;
++  --c-ch-text-4: 55 65 81;
++  --c-ch-axis: 100 116 139;
++  --c-ch-muted: 107 114 128;
++  --c-ch-ok-bg: 5 46 22;
++  --c-ch-ok-stroke: 22 163 74;
++  --c-ch-ok-text: 74 222 128;
++  --c-ch-err-bg: 31 8 8;
++  --c-ch-err-stroke: 220 38 38;
++  --c-ch-err-text: 248 113 113;
++  --c-ch-err-deep: 127 29 29;
++  --c-ch-warn-bg: 28 26 4;
++  --c-ch-warn-stroke: 202 138 4;
++  --c-ch-warn-text: 250 204 21;
++  --c-ch-grad-indigo: 49 46 129;
++  --c-ch-grad-indigo-2: 67 56 202;
++  --c-ch-grad-indigo-3: 79 70 229;
++  --c-ch-grad-violet-2: 55 48 163;
++  --c-ch-grad-blue: 30 58 95;
++  --c-ch-grad-blue-2: 29 78 216;
++  --c-ch-grad-green: 22 101 52;
++  --c-ch-grad-teal: 19 78 74;
++  --c-ch-grad-violet: 30 27 75;
++  --c-ch-grad-emerald: 6 95 70;
++  --c-ch-grad-pale: 224 231 255;
++  --c-ch-grad-teal-2: 15 118 110;
++  --c-ch-splash-bg: 6 6 10;
++  --c-ch-splash-bg2: 7 7 13;
++  --c-ch-splash-bg3: 5 5 10;
++  --c-ch-splash-deep: 36 35 75;
++  --c-ch-splash-panel: 31 31 53;
++  --c-ch-splash-panel2: 20 20 33;
++  --c-ch-cat-1: 91 91 134;
++  --c-ch-cat-2: 67 67 106;
++  --c-ch-cat-3: 52 51 82;
++  --c-ch-t-fuchsia: 233 213 255;
++  --c-ch-t-blue: 191 219 254;
++  --c-ch-t-emerald: 167 243 208;
++  --c-ch-t-teal: 94 234 212;
++  --c-ch-t-violet: 196 181 253;
++  --c-ch-t-violet-2: 167 139 250;
++  --c-ch-t-blue-2: 147 197 253;
++  --c-ch-t-green: 134 239 172;
++  --c-ch-t-indigo: 165 180 252;
++  --c-ch-t-indigo-2: 199 210 254;
++  --c-ch-t-indigo-3: 229 231 255;
++  --c-ch-t-indigo-4: 115 117 185;
++  --c-ch-t-indigo-5: 116 119 247;
++  --c-ch-t-indigo-6: 236 236 255;
++  --c-ch-t-indigo-7: 227 228 255;
++  --c-ch-t-amber: 251 191 36;
++  --c-ch-t-amber-2: 245 158 11;
++  --c-ch-t-amber-3: 245 205 114;
++  --c-ch-t-amber-4: 245 217 145;
++  --c-ch-t-amber-deep: 180 105 15;
++  --c-ch-t-cyan: 34 211 238;
++  --c-ch-t-emerald-2: 52 211 153;
++  --c-ch-t-blue-3: 96 165 250;
++  --c-ch-t-gold: 247 201 72;
++  --c-ch-t-gold-2: 245 190 80;
++  --c-ch-t-mint: 168 226 196;
++  --c-ch-t-mint-2: 186 230 209;
++  --c-ch-t-red-pale: 254 202 202;
++  --c-ch-t-white: 244 244 248;
++  --c-ch-t-white-2: 233 233 243;
++  --c-ch-t-white-3: 231 231 244;
++  --c-ch-t-white-4: 240 240 250;
++  --c-ch-t-slate-1: 139 139 162;
++  --c-ch-t-slate-2: 154 154 176;
++  --c-ch-t-slate-3: 111 111 134;
++  --c-ch-t-slate-4: 74 74 96;
++  --c-ch-t-slate-5: 123 123 147;
++  --c-ch-t-slate-6: 157 157 178;
++  --c-ch-t-slate-7: 126 126 149;
++  --c-ch-t-slate-8: 195 195 214;
++  --c-ch-t-slate-9: 157 157 180;
++  --c-ch-t-slate-10: 169 169 188;
++  --c-ch-t-slate-11: 143 143 165;
++  --c-ch-c-green: 34 197 94;
++  --c-ch-c-blue: 59 130 246;
++  --c-ch-c-purple: 168 85 247;
++  --c-ch-c-pink: 236 72 153;
++  --c-ch-c-orange: 249 115 22;
++  --c-ch-c-red: 239 68 68;
++  --c-ch-c-yellow: 234 179 8;
++  --c-ch-c-teal: 20 184 166;
++  --c-ch-c-violet: 139 92 246;
++  --c-ch-c-violet-2: 124 58 237;
++  --c-ch-c-lime: 132 204 22;
++  --c-ch-c-purple-2: 192 132 252;
++  --c-ch-c-pink-2: 244 114 182;
++  --c-ch-c-orange-2: 251 146 60;
++  --c-ch-c-teal-2: 45 212 191;
++  --c-ch-c-emerald: 16 185 129;
++  --c-ch-c-indigo: 99 102 241;
++  --c-ch-c-indigo-2: 129 140 248;
++  --c-ch-c-cyan: 6 182 212;
++  --c-ch-c-rose: 244 63 94;
++}
++
++html.light {
++  color-scheme: light;
++
++  --c-t-gray-50: 2 6 23;
++  --c-t-gray-100: 15 23 42;
++  --c-t-gray-200: 31 41 55;
++  --c-t-gray-300: 55 65 81;
++  --c-t-gray-400: 75 85 99;
++  --c-t-gray-500: 107 114 128;
++  --c-t-gray-600: 156 163 175;
++  --c-t-gray-700: 203 213 225;
++  --c-t-slate-300: 51 65 85;
++  --c-t-slate-400: 71 85 105;
++  --c-t-amber-100: 146 64 14;
++  --c-t-amber-200: 180 83 9;
++  --c-t-amber-300: 180 83 9;
++  --c-t-amber-400: 180 83 9;
++  --c-t-amber-500: 180 83 9;
++  --c-t-blue-200: 29 78 216;
++  --c-t-blue-300: 37 99 235;
++  --c-t-blue-400: 37 99 235;
++  --c-t-cyan-200: 14 116 144;
++  --c-t-cyan-300: 14 116 144;
++  --c-t-cyan-400: 14 116 144;
++  --c-t-emerald-100: 6 95 70;
++  --c-t-emerald-200: 4 120 87;
++  --c-t-emerald-300: 4 120 87;
++  --c-t-emerald-400: 4 120 87;
++  --c-t-emerald-500: 4 120 87;
++  --c-t-fuchsia-300: 192 38 211;
++  --c-t-green-200: 21 128 61;
++  --c-t-green-400: 21 128 61;
++  --c-t-indigo-200: 67 56 202;
++  --c-t-indigo-300: 79 70 229;
++  --c-t-indigo-400: 79 70 229;
++  --c-t-orange-300: 194 65 12;
++  --c-t-pink-300: 219 39 119;
++  --c-t-red-100: 153 27 27;
++  --c-t-red-200: 185 28 28;
++  --c-t-red-300: 220 38 38;
++  --c-t-red-400: 220 38 38;
++  --c-t-rose-200: 190 18 60;
++  --c-t-rose-300: 225 29 72;
++  --c-t-rose-400: 225 29 72;
++  --c-t-rose-500: 225 29 72;
++  --c-t-sky-300: 3 105 161;
++  --c-t-sky-400: 3 105 161;
++  --c-t-teal-200: 15 118 110;
++  --c-t-teal-300: 15 118 110;
++  --c-t-violet-200: 109 40 217;
++  --c-t-violet-300: 124 58 237;
++  --c-t-violet-400: 124 58 237;
++  --c-t-yellow-200: 161 98 7;
++  --c-t-yellow-300: 161 98 7;
++  --c-t-yellow-400: 161 98 7;
++  --c-b-gray-400: 148 163 184;
++  --c-b-gray-500: 100 116 139;
++  --c-b-gray-600: 71 85 105;
++  --c-b-gray-700: 209 213 219;
++  --c-b-gray-800: 226 232 240;
++  --c-b-gray-900: 226 232 240;
++  --c-b-slate-400: 100 116 139;
++  --c-b-slate-500: 100 116 139;
++  --c-bd-gray-500: 100 116 139;
++  --c-bd-gray-600: 100 116 139;
++  --c-bd-gray-700: 203 213 225;
++  --c-bd-gray-800: 226 232 240;
++  --c-bd-slate-500: 100 116 139;
++  --c-b-amber-400: 245 158 11;
++  --c-b-amber-500: 217 119 6;
++  --c-b-blue-400: 59 130 246;
++  --c-b-blue-500: 37 99 235;
++  --c-b-cyan-400: 6 182 212;
++  --c-b-cyan-500: 8 145 178;
++  --c-b-emerald-400: 16 185 129;
++  --c-b-emerald-500: 5 150 105;
++  --c-b-fuchsia-500: 192 38 211;
++  --c-b-green-500: 22 163 74;
++  --c-b-indigo-400: 99 102 241;
++  --c-b-indigo-500: 79 70 229;
++  --c-b-orange-400: 249 115 22;
++  --c-b-orange-500: 234 88 12;
++  --c-b-pink-400: 236 72 153;
++  --c-b-pink-500: 219 39 119;
++  --c-b-red-400: 239 68 68;
++  --c-b-red-500: 220 38 38;
++  --c-b-red-600: 220 38 38;
++  --c-b-red-950: 254 226 226;
++  --c-b-rose-500: 225 29 72;
++  --c-b-sky-500: 2 132 199;
++  --c-b-teal-500: 13 148 136;
++  --c-b-violet-400: 139 92 246;
++  --c-b-violet-500: 124 58 237;
++  --c-b-violet-600: 124 58 237;
++  --c-b-yellow-400: 234 179 8;
++  --c-b-yellow-500: 202 138 4;
++  --c-ph-gray-500: 156 163 175;
++  --c-ph-gray-600: 182 188 198;
++  --c-fl-gray-100: 31 41 55;
++  --c-fl-gray-300: 51 65 85;
++  --c-fl-gray-600: 71 85 105;
++  --c-de-amber-300: 180 83 9;
++  --c-de-violet-300: 109 40 217;
++  --c-de-violet-400: 124 58 237;
++  --c-r-blue-400: 37 99 235;
++  --c-r-teal-400: 13 148 136;
++  --c-r-amber-400: 217 119 6;
++  --c-r-violet-400: 124 58 237;
++  --c-r-indigo-500: 79 70 229;
++  --c-r-sky-500: 2 132 199;
++  --c-r-emerald-500: 5 150 105;
++  --c-r-cyan-500: 8 145 178;
++  --c-r-pink-500: 219 39 119;
++  --c-r-rose-500: 225 29 72;
++  --c-r-orange-500: 234 88 12;
++  --c-r-fuchsia-500: 192 38 211;
++  --c-r-slate-400: 71 85 105;
++  --c-r-slate-500: 71 85 105;
++  --c-b-surface-0: 241 245 249;
++  --c-b-surface-1: 255 255 255;
++  --c-b-surface-2: 255 255 255;
++  --c-b-surface-3: 255 255 255;
++  --c-b-surface-4: 238 242 247;
++  --c-b-surface-5: 226 232 240;
++  --c-bd-surface-1: 226 232 240;
++  --c-bd-surface-3: 226 232 240;
++  --c-bd-surface-4: 203 213 225;
++  --c-dv-surface-4: 203 213 225;
++  --c-b-border: 226 232 240;
++  --c-bd-border: 226 232 240;
++  --c-dv-border: 226 232 240;
++  --c-bd-border-light: 203 213 225;
++  --c-bd-border-strong: 203 213 225;
++  --c-t-accent: 79 70 229;
++  --c-b-accent: 79 70 229;
++  --c-bd-accent: 79 70 229;
++  --c-r-accent: 79 70 229;
++  --c-g-accent: 79 70 229;
++  --c-b-accent-hover: 99 102 241;
++  --c-t-accent-hover: 67 56 202;
++  --c-b-accent-muted: 79 70 229;
++  --c-b-overlay: 15 23 42;
++  --c-t-fg-strong: 15 23 42;
++  --c-b-tint: 15 23 42;
++  --c-b-code-panel: 241 245 249;
++  --c-b-code-header: 226 232 240;
++  --c-b-code-row: 248 250 252;
++  --c-b-code-pre: 241 245 249;
++  --c-b-code-inline: 241 245 249;
++  --c-brand-slack: 200 30 81;
++  --c-brand-discord: 76 86 216;
++  --c-brand-teams: 86 88 154;
++  --c-brand-google-chat: 19 95 191;
++  --c-brand-mattermost: 0 80 179;
++  --c-brand-rocketchat: 214 48 72;
++  --c-brand-telegram: 14 143 184;
++  --c-brand-pagerduty: 10 143 47;
++  --c-brand-opsgenie: 26 111 212;
++  --c-brand-splunk-oncall: 198 124 10;
++  --c-ch-canvas: 255 255 255;
++  --c-ch-panel: 248 250 252;
++  --c-ch-empty: 241 245 249;
++  --c-ch-grid: 226 232 240;
++  --c-ch-line: 229 231 235;
++  --c-ch-border: 203 213 225;
++  --c-ch-track: 238 242 247;
++  --c-ch-track-border: 203 213 225;
++  --c-ch-node: 255 255 255;
++  --c-ch-node-stroke: 203 213 225;
++  --c-ch-text: 31 41 55;
++  --c-ch-text-strong: 31 41 55;
++  --c-ch-text-2: 51 65 85;
++  --c-ch-text-2b: 51 65 85;
++  --c-ch-text-3: 100 116 139;
++  --c-ch-text-3b: 100 116 139;
++  --c-ch-text-4: 148 163 184;
++  --c-ch-axis: 100 116 139;
++  --c-ch-muted: 107 114 128;
++  --c-ch-ok-bg: 220 252 231;
++  --c-ch-ok-stroke: 22 163 74;
++  --c-ch-ok-text: 22 101 52;
++  --c-ch-err-bg: 254 226 226;
++  --c-ch-err-stroke: 220 38 38;
++  --c-ch-err-text: 185 28 28;
++  --c-ch-err-deep: 153 27 27;
++  --c-ch-warn-bg: 254 252 232;
++  --c-ch-warn-stroke: 202 138 4;
++  --c-ch-warn-text: 161 98 7;
++  --c-ch-grad-indigo: 224 231 255;
++  --c-ch-grad-indigo-2: 199 210 254;
++  --c-ch-grad-indigo-3: 79 70 229;
++  --c-ch-grad-violet-2: 199 210 254;
++  --c-ch-grad-blue: 219 234 254;
++  --c-ch-grad-blue-2: 191 219 254;
++  --c-ch-grad-green: 187 247 208;
++  --c-ch-grad-teal: 204 251 241;
++  --c-ch-grad-violet: 224 231 255;
++  --c-ch-grad-emerald: 167 243 208;
++  --c-ch-grad-pale: 238 242 255;
++  --c-ch-grad-teal-2: 94 234 212;
++  --c-ch-splash-bg: 255 255 255;
++  --c-ch-splash-bg2: 248 250 252;
++  --c-ch-splash-bg3: 238 242 247;
++  --c-ch-splash-deep: 238 242 255;
++  --c-ch-splash-panel: 255 255 255;
++  --c-ch-splash-panel2: 248 250 252;
++  --c-ch-cat-1: 199 210 254;
++  --c-ch-cat-2: 165 180 252;
++  --c-ch-cat-3: 129 140 248;
++  --c-ch-t-fuchsia: 109 40 217;
++  --c-ch-t-blue: 29 78 216;
++  --c-ch-t-emerald: 4 120 87;
++  --c-ch-t-teal: 15 118 110;
++  --c-ch-t-violet: 109 40 217;
++  --c-ch-t-violet-2: 109 40 217;
++  --c-ch-t-blue-2: 29 78 216;
++  --c-ch-t-green: 22 163 74;
++  --c-ch-t-indigo: 67 56 202;
++  --c-ch-t-indigo-2: 79 70 229;
++  --c-ch-t-indigo-3: 49 46 129;
++  --c-ch-t-indigo-4: 67 56 202;
++  --c-ch-t-indigo-5: 79 70 229;
++  --c-ch-t-indigo-6: 49 46 129;
++  --c-ch-t-indigo-7: 49 46 129;
++  --c-ch-t-amber: 180 83 9;
++  --c-ch-t-amber-2: 180 83 9;
++  --c-ch-t-amber-3: 146 64 14;
++  --c-ch-t-amber-4: 161 98 7;
++  --c-ch-t-amber-deep: 146 64 14;
++  --c-ch-t-cyan: 14 116 144;
++  --c-ch-t-emerald-2: 4 120 87;
++  --c-ch-t-blue-3: 29 78 216;
++  --c-ch-t-gold: 161 98 7;
++  --c-ch-t-gold-2: 146 64 14;
++  --c-ch-t-mint: 4 120 87;
++  --c-ch-t-mint-2: 6 95 70;
++  --c-ch-t-red-pale: 185 28 28;
++  --c-ch-t-white: 15 23 42;
++  --c-ch-t-white-2: 31 41 55;
++  --c-ch-t-white-3: 51 65 85;
++  --c-ch-t-white-4: 71 85 105;
++  --c-ch-t-slate-1: 71 85 105;
++  --c-ch-t-slate-2: 75 85 99;
++  --c-ch-t-slate-3: 100 116 139;
++  --c-ch-t-slate-4: 148 163 184;
++  --c-ch-t-slate-5: 100 116 139;
++  --c-ch-t-slate-6: 100 116 139;
++  --c-ch-t-slate-7: 100 116 139;
++  --c-ch-t-slate-8: 71 85 105;
++  --c-ch-t-slate-9: 100 116 139;
++  --c-ch-t-slate-10: 100 116 139;
++  --c-ch-t-slate-11: 100 116 139;
++  --c-ch-c-green: 22 163 74;
++  --c-ch-c-blue: 37 99 235;
++  --c-ch-c-purple: 147 51 234;
++  --c-ch-c-pink: 219 39 119;
++  --c-ch-c-orange: 234 88 12;
++  --c-ch-c-red: 220 38 38;
++  --c-ch-c-yellow: 202 138 4;
++  --c-ch-c-teal: 13 148 136;
++  --c-ch-c-violet: 124 58 237;
++  --c-ch-c-violet-2: 109 40 217;
++  --c-ch-c-lime: 101 163 13;
++  --c-ch-c-purple-2: 168 85 247;
++  --c-ch-c-pink-2: 219 39 119;
++  --c-ch-c-orange-2: 234 88 12;
++  --c-ch-c-teal-2: 13 148 136;
++  --c-ch-c-emerald: 5 150 105;
++  --c-ch-c-indigo: 79 70 229;
++  --c-ch-c-indigo-2: 99 102 241;
++  --c-ch-c-cyan: 8 145 178;
++  --c-ch-c-rose: 225 29 72;
++}
+diff --git a/client/tailwind.config.js b/client/tailwind.config.js
+index f628261b..dfa482e5 100644
+--- a/client/tailwind.config.js
++++ b/client/tailwind.config.js
+@@ -1,32 +1,227 @@
+-/**
++﻿/**
+  * @file tailwind.config.js
+- * @description Tailwind CSS configuration — content globs and the dashboard's dark-theme design tokens.
++ * @description Tailwind CSS configuration - content globs and the dashboard's role-aware design
++ * tokens. Every color resolves to a CSS variable defined in `src/theme.css`, so the same utility
++ * class renders correctly in both the dark (default) and light themes.
+  * @author Son Nguyen <hoangson091104@gmail.com>
+  */
+ 
++/** Resolve a theme token stored as space-separated sRGB channels. */
++const token = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
++
++/**
++ * Build a color group for one Tailwind role from `family -> shades` pairs.
++ * Only the shades listed here are overridden; every other shade keeps the Tailwind default.
++ */
++const group = (prefix, families) =>
++  Object.fromEntries(
++    families.map(([family, shades]) => [
++      family,
++      Object.fromEntries(shades.map((shade) => [shade, token(`${prefix}-${family}-${shade}`)])),
++    ])
++  );
++
++/* Foreground ramp: neutral shades are inverted in light mode so emphasis is preserved. */
++const textFamilies = [
++  ["gray", [50, 100, 200, 300, 400, 500, 600, 700]],
++  ["slate", [300, 400]],
++  ["amber", [100, 200, 300, 400, 500]],
++  ["blue", [200, 300, 400]],
++  ["cyan", [200, 300, 400]],
++  ["emerald", [100, 200, 300, 400, 500]],
++  ["fuchsia", [300]],
++  ["green", [200, 400]],
++  ["indigo", [200, 300, 400]],
++  ["orange", [300]],
++  ["pink", [300]],
++  ["red", [100, 200, 300, 400]],
++  ["rose", [200, 300, 400, 500]],
++  ["sky", [300, 400]],
++  ["teal", [200, 300]],
++  ["violet", [200, 300, 400]],
++  ["yellow", [200, 300, 400]],
++];
++
++/* Surface ramp: pale steps are deepened in light mode so they stay visible on white. */
++const bgFamilies = [
++  ["gray", [400, 500, 600, 700, 800, 900]],
++  ["slate", [400, 500]],
++  ["amber", [400, 500]],
++  ["blue", [400, 500]],
++  ["cyan", [400, 500]],
++  ["emerald", [400, 500]],
++  ["fuchsia", [500]],
++  ["green", [500]],
++  ["indigo", [400, 500]],
++  ["orange", [400, 500]],
++  ["pink", [400, 500]],
++  ["red", [400, 500, 600, 950]],
++  ["rose", [500]],
++  ["sky", [500]],
++  ["teal", [500]],
++  ["violet", [400, 500, 600]],
++  ["yellow", [400, 500]],
++];
++
++const borderFamilies = [
++  ["gray", [500, 600, 700, 800]],
++  ["slate", [500]],
++  ["amber", [400, 500]],
++  ["blue", [400, 500]],
++  ["cyan", [500]],
++  ["emerald", [400, 500]],
++  ["fuchsia", [500]],
++  ["green", [500]],
++  ["indigo", [500]],
++  ["orange", [500]],
++  ["pink", [500]],
++  ["red", [500]],
++  ["rose", [500]],
++  ["sky", [500]],
++  ["teal", [400, 500]],
++  ["violet", [400, 500]],
++  ["yellow", [500]],
++];
++
++const ringFamilies = [
++  ["amber", [400, 500]],
++  ["blue", [400]],
++  ["cyan", [500]],
++  ["emerald", [500]],
++  ["fuchsia", [500]],
++  ["indigo", [500]],
++  ["orange", [500]],
++  ["pink", [500]],
++  ["rose", [500]],
++  ["sky", [500]],
++  ["slate", [400, 500]],
++  ["teal", [400, 500]],
++  ["violet", [400, 500]],
++];
++
++/** Gradient stops reuse the surface ramp so `from-*`/`to-*` track the panel colors. */
++const stopFamilies = [
++  ["amber", [500]],
++  ["blue", [500]],
++  ["cyan", [500]],
++  ["emerald", [500]],
++  ["fuchsia", [500]],
++  ["gray", [500]],
++  ["indigo", [500]],
++  ["orange", [500]],
++  ["red", [500]],
++  ["slate", [500]],
++  ["teal", [500]],
++  ["violet", [500]],
++];
++
++/** Provider brand accents, kept recognizable but darkened for light-mode legibility. */
++const brandColors = {
++  slack: token("brand-slack"),
++  discord: token("brand-discord"),
++  teams: token("brand-teams"),
++  "google-chat": token("brand-google-chat"),
++  mattermost: token("brand-mattermost"),
++  rocketchat: token("brand-rocketchat"),
++  telegram: token("brand-telegram"),
++  pagerduty: token("brand-pagerduty"),
++  opsgenie: token("brand-opsgenie"),
++  "splunk-oncall": token("brand-splunk-oncall"),
++};
++
++/** Chart palette exposed as Tailwind colors for the few arbitrary-value call sites. */
++const chartColors = {
++  canvas: token("ch-canvas"),
++  panel: token("ch-panel"),
++  empty: token("ch-empty"),
++  grid: token("ch-grid"),
++  border: token("ch-border"),
++  "track-border": token("ch-track-border"),
++  node: token("ch-node"),
++  "node-stroke": token("ch-node-stroke"),
++  text: token("ch-text"),
++  "text-2": token("ch-text-2"),
++  "text-3": token("ch-text-3"),
++  muted: token("ch-muted"),
++};
++
+ /** @type {import('tailwindcss').Config} */
+ export default {
+   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+   theme: {
+     extend: {
+-      colors: {
++      textColor: {
++        ...group("t", textFamilies),
++        accent: { DEFAULT: token("t-accent"), hover: token("t-accent-hover") },
++        "fg-strong": token("t-fg-strong"),
++        brand: brandColors,
++        ch: chartColors,
++      },
++      backgroundColor: {
++        ...group("b", bgFamilies),
+         surface: {
+-          0: "#06060a",
+-          1: "#0c0c14",
+-          2: "#13131e",
+-          3: "#1a1a28",
+-          4: "#222233",
+-          5: "#2a2a3d",
++          0: token("b-surface-0"),
++          1: token("b-surface-1"),
++          2: token("b-surface-2"),
++          3: token("b-surface-3"),
++          4: token("b-surface-4"),
++          5: token("b-surface-5"),
++        },
++        border: token("b-border"),
++        accent: {
++          DEFAULT: token("b-accent"),
++          hover: token("b-accent-hover"),
++          muted: "rgb(var(--c-b-accent) / 0.15)",
+         },
++        tint: token("b-tint"),
++        "code-panel": token("b-code-panel"),
++        "code-header": token("b-code-header"),
++        "code-row": token("b-code-row"),
++        "code-pre": token("b-code-pre"),
++        "code-inline": token("b-code-inline"),
++        brand: brandColors,
++        ch: chartColors,
++      },
++      borderColor: {
++        ...group("bd", borderFamilies),
+         border: {
+-          DEFAULT: "#2a2a3d",
+-          light: "#363650",
++          DEFAULT: token("bd-border"),
++          light: token("bd-border-light"),
++          strong: token("bd-border-strong"),
+         },
+-        accent: {
+-          DEFAULT: "#6366f1",
+-          hover: "#818cf8",
+-          muted: "rgba(99, 102, 241, 0.15)",
++        surface: {
++          1: token("bd-surface-1"),
++          3: token("bd-surface-3"),
++          4: token("bd-surface-4"),
++        },
++        accent: { DEFAULT: token("bd-accent") },
++        tint: token("b-tint"),
++        brand: brandColors,
++        ch: chartColors,
++      },
++      ringColor: {
++        ...group("r", ringFamilies),
++        accent: { DEFAULT: token("r-accent") },
++        tint: token("b-tint"),
++      },
++      divideColor: {
++        border: token("dv-border"),
++        surface: { 4: token("dv-surface-4") },
++      },
++      placeholderColor: {
++        ...group("ph", [["gray", [500, 600]]]),
++      },
++      fill: {
++        ...group("fl", [["gray", [100, 300, 600]]]),
++      },
++      gradientColorStops: {
++        ...group("b", stopFamilies),
++        surface: {
++          1: token("b-surface-1"),
++          2: token("b-surface-2"),
++          3: token("b-surface-3"),
+         },
++        accent: { DEFAULT: token("b-accent") },
+       },
+       fontFamily: {
+         sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+diff --git a/scripts/apply-chart-theme.cjs b/scripts/apply-chart-theme.cjs
+new file mode 100644
+index 00000000..6c100998
+--- /dev/null
++++ b/scripts/apply-chart-theme.cjs
+@@ -0,0 +1,384 @@
++﻿/**
++ * @file apply-chart-theme.cjs
++ * @description Rewrites the dashboard's hardcoded chart colors into theme tokens so the light
++ * and dark palettes both work.
++ *
++ * The charts (D3 graphs, Sankey flows, tooltips, the splash screen) paint with literal hex and
++ * `rgba()` values, which cannot follow a CSS-variable driven theme. This codemod maps each of
++ * those literals onto a `--c-ch-*` custom property declared in `client/src/theme.css`, and swaps
++ * the handful of dark-only Tailwind utilities (code panels, hover tints) for their themed
++ * equivalents.
++ *
++ * It is idempotent: literals that have already been converted are left alone, so it is safe to
++ * re-run after pulling a new upstream release.
++ *
++ * Usage: `node scripts/apply-chart-theme.cjs [--check] [--src <client/src dir>]`
++ *
++ * @author Son Nguyen <hoangson091104@gmail.com>
++ */
++"use strict";
++
++const fs = require("fs");
++const path = require("path");
++
++const ROOT = path.join(__dirname, "..");
++
++const sourceArgIndex = process.argv.indexOf("--src");
++const CLIENT_SRC =
++  sourceArgIndex > 0 && process.argv[sourceArgIndex + 1]
++    ? path.resolve(process.argv[sourceArgIndex + 1])
++    : path.join(ROOT, "client", "src");
++
++/** Literal hex color -> chart token name (without the `--c-` prefix). */
++const HEX_TOKENS = {
++  "#06060a": "ch-splash-bg",
++  "#07070d": "ch-splash-bg2",
++  "#05050a": "ch-splash-bg3",
++  "#12121f": "ch-canvas",
++  "#161625": "ch-empty",
++  "#1e1e2e": "ch-panel",
++  "#2a2a4a": "ch-grid",
++  "#2a2a3d": "ch-line",
++  "#363650": "ch-border",
++  "#303044": "ch-track",
++  "#30304d": "ch-track-border",
++  "#1a1a28": "ch-node",
++  "#1f1f30": "ch-node-stroke",
++  "#e2e8f0": "ch-text",
++  "#e4e4ed": "ch-text-strong",
++  "#cbd5e1": "ch-text-2",
++  "#d1d5db": "ch-text-2b",
++  "#94a3b8": "ch-text-3",
++  "#9ca3af": "ch-text-3b",
++  "#374151": "ch-text-4",
++  "#64748b": "ch-axis",
++  "#6b7280": "ch-muted",
++  "#052e16": "ch-ok-bg",
++  "#16a34a": "ch-ok-stroke",
++  "#4ade80": "ch-ok-text",
++  "#1f0808": "ch-err-bg",
++  "#dc2626": "ch-err-stroke",
++  "#f87171": "ch-err-text",
++  "#7f1d1d": "ch-err-deep",
++  "#1c1a04": "ch-warn-bg",
++  "#ca8a04": "ch-warn-stroke",
++  "#facc15": "ch-warn-text",
++  "#312e81": "ch-grad-indigo",
++  "#4338ca": "ch-grad-indigo-2",
++  "#4f46e5": "ch-grad-indigo-3",
++  "#3730a3": "ch-grad-violet-2",
++  "#1e3a5f": "ch-grad-blue",
++  "#1d4ed8": "ch-grad-blue-2",
++  "#166534": "ch-grad-green",
++  "#134e4a": "ch-grad-teal",
++  "#1e1b4b": "ch-grad-violet",
++  "#065f46": "ch-grad-emerald",
++  "#e0e7ff": "ch-grad-pale",
++  "#24234b": "ch-splash-deep",
++  "#1f1f35": "ch-splash-panel",
++  "#141421": "ch-splash-panel2",
++  "#5b5b86": "ch-cat-1",
++  "#43436a": "ch-cat-2",
++  "#343352": "ch-cat-3",
++  "#e9d5ff": "ch-t-fuchsia",
++  "#bfdbfe": "ch-t-blue",
++  "#a7f3d0": "ch-t-emerald",
++  "#5eead4": "ch-t-teal",
++  "#c4b5fd": "ch-t-violet",
++  "#a78bfa": "ch-t-violet-2",
++  "#93c5fd": "ch-t-blue-2",
++  "#86efac": "ch-t-green",
++  "#a5b4fc": "ch-t-indigo",
++  "#c7d2fe": "ch-t-indigo-2",
++  "#e5e7ff": "ch-t-indigo-3",
++  "#e3e4ff": "ch-t-indigo-7",
++  "#7375b9": "ch-t-indigo-4",
++  "#7477f7": "ch-t-indigo-5",
++  "#ececff": "ch-t-indigo-6",
++  "#fbbf24": "ch-t-amber",
++  "#f59e0b": "ch-t-amber-2",
++  "#f5cd72": "ch-t-amber-3",
++  "#f5d991": "ch-t-amber-4",
++  "#b4690f": "ch-t-amber-deep",
++  "#22d3ee": "ch-t-cyan",
++  "#34d399": "ch-t-emerald-2",
++  "#60a5fa": "ch-t-blue-3",
++  "#f7c948": "ch-t-gold",
++  "#f5be50": "ch-t-gold-2",
++  "#a8e2c4": "ch-t-mint",
++  "#bae6d1": "ch-t-mint-2",
++  "#fecaca": "ch-t-red-pale",
++  "#f4f4f8": "ch-t-white",
++  "#e9e9f3": "ch-t-white-2",
++  "#e7e7f4": "ch-t-white-3",
++  "#f0f0fa": "ch-t-white-4",
++  "#8b8ba2": "ch-t-slate-1",
++  "#9a9ab0": "ch-t-slate-2",
++  "#6f6f86": "ch-t-slate-3",
++  "#4a4a60": "ch-t-slate-4",
++  "#7b7b93": "ch-t-slate-5",
++  "#9d9db2": "ch-t-slate-6",
++  "#7e7e95": "ch-t-slate-7",
++  "#c3c3d6": "ch-t-slate-8",
++  "#9d9db4": "ch-t-slate-9",
++  "#a9a9bc": "ch-t-slate-10",
++  "#8f8fa5": "ch-t-slate-11",
++  "#22c55e": "ch-c-green",
++  "#3b82f6": "ch-c-blue",
++  "#a855f7": "ch-c-purple",
++  "#ec4899": "ch-c-pink",
++  "#f97316": "ch-c-orange",
++  "#ef4444": "ch-c-red",
++  "#eab308": "ch-c-yellow",
++  "#14b8a6": "ch-c-teal",
++  "#8b5cf6": "ch-c-violet",
++  "#7c3aed": "ch-c-violet-2",
++  "#84cc16": "ch-c-lime",
++  "#c084fc": "ch-c-purple-2",
++  "#f472b6": "ch-c-pink-2",
++  "#fb923c": "ch-c-orange-2",
++  "#2dd4bf": "ch-c-teal-2",
++  "#10b981": "ch-c-emerald",
++  "#6366f1": "ch-c-indigo",
++  "#818cf8": "ch-c-indigo-2",
++  "#06b6d4": "ch-c-cyan",
++  "#f43f5e": "ch-c-rose",
++};
++
++/** `rgba()` base color -> token name. Keys are the normalized channel list. */
++const RGBA_TOKENS = {
++  "165, 180, 252": "ch-t-indigo",
++  "129, 140, 248": "ch-c-indigo-2",
++  "99, 102, 241": "ch-c-indigo",
++  "180, 105, 15": "ch-t-amber-deep",
++  "245, 190, 80": "ch-t-gold-2",
++  "248, 113, 113": "ch-err-text",
++  "127, 29, 29": "ch-err-deep",
++  "6, 78, 59": "ch-grad-emerald",
++  "52, 211, 153": "ch-t-emerald-2",
++  "16, 185, 129": "ch-c-emerald",
++  "59, 130, 246": "ch-c-blue",
++  "168, 85, 247": "ch-c-purple",
++  "34, 197, 94": "ch-c-green",
++  "107, 114, 128": "ch-muted",
++  "67, 56, 202": "ch-grad-indigo-2",
++  "20, 184, 166": "ch-c-teal",
++  "255, 255, 255": "b-tint",
++  "224, 231, 255": "ch-grad-pale",
++  "79, 70, 229": "ch-grad-indigo-3",
++  "36, 35, 75": "ch-splash-deep",
++  "11, 11, 20": "ch-splash-bg",
++  "14, 14, 25": "ch-splash-bg",
++  "49, 46, 129": "ch-grad-indigo",
++  "20, 20, 33": "ch-splash-panel2",
++  "31, 31, 53": "ch-splash-panel",
++  "5, 5, 12": "ch-splash-bg3",
++  "3, 3, 8": "ch-splash-bg3",
++};
++
++/** Whitespace-insensitive lookup for {@link RGBA_TOKENS}. */
++const RGBA_LOOKUP = new Map(
++  Object.entries(RGBA_TOKENS).map(([key, token]) => [key.replace(/\s+/g, ""), token])
++);
++
++/** Provider brand accents, mapped to the themed `brand-*` utilities. */
++const BRAND_CLASSES = {
++  "#e01e5a": "slack",
++  "#5865f2": "discord",
++  "#6264a7": "teams",
++  "#1a73e8": "google-chat",
++  "#0058cc": "mattermost",
++  "#f5455c": "rocketchat",
++  "#26a5e4": "telegram",
++  "#06ac38": "pagerduty",
++  "#2684ff": "opsgenie",
++  "#f99d1c": "splunk-oncall",
++};
++
++/** Tailwind arbitrary-value classes carrying a literal chart color. */
++const ARBITRARY_CLASSES = {
++  "bg-[#12121f]": "bg-ch-canvas",
++  "border-[#2a2a4a]": "border-ch-border",
++  "border-[#30304d]": "border-ch-track-border",
++};
++
++/**
++ * Dark-only Tailwind utilities replaced by themed equivalents, scoped per file so modal scrims
++ * (`bg-black/60` on a `fixed inset-0` overlay) keep their dark backdrop.
++ */
++const CLASS_REPLACEMENTS = {
++  "client/src/components/event-views/primitives.tsx": [
++    [
++      "bg-black/70 border border-border rounded font-mono",
++      "bg-code-panel border border-border rounded font-mono",
++    ],
++    ["border-b border-border bg-black/40", "border-b border-border bg-code-header"],
++    ["bg-black/40 border-r border-border", "bg-code-row border-r border-border"],
++  ],
++  "client/src/components/EventDetail.tsx": [
++    [
++      "bg-black/70 border border-border rounded font-mono",
++      "bg-code-panel border border-border rounded font-mono",
++    ],
++    ["border-b border-border bg-black/40", "border-b border-border bg-code-header"],
++    [
++      "px-3 py-1 border-b border-border bg-black/20",
++      "px-3 py-1 border-b border-border bg-code-row",
++    ],
++  ],
++  "client/src/components/EventFiltersInfo.tsx": [
++    [
++      "bg-black/40 border border-border rounded p-2",
++      "bg-code-inline border border-border rounded p-2",
++    ],
++  ],
++  "client/src/components/workflows/WorkflowRunsPanel.tsx": [
++    ["bg-black/30 rounded p-2", "bg-code-inline rounded p-2"],
++  ],
++};
++
++/** Utilities that must follow the theme instead of staying hardcoded white/black. */
++const GLOBAL_CLASS_REPLACEMENTS = [
++  ["hover:bg-white/5", "hover:bg-tint/5"],
++  ["hover:bg-white/10", "hover:bg-tint/10"],
++  ["hover:border-white/10", "hover:border-tint/10"],
++  ["hover:text-white", "hover:text-fg-strong"],
++];
++
++/**
++ * Helper injected into the orchestration graph so a token color can carry an alpha channel.
++ * The upstream code appends a hex alpha suffix to a literal, which no longer works once the
++ * literal is a CSS variable.
++ */
++const WITH_ALPHA_HELPER = `/**
++ * Add an alpha channel to a token color so gradients and badges can fade out.
++ *
++ * @param color - Color built from a theme token, for example \`rgb(var(--c-ch-ok-stroke))\`.
++ * @param alpha - Opacity to apply, between 0 and 1.
++ * @returns The same color with the given alpha.
++ */
++function withAlpha(color: string, alpha: number): string {
++  return color.replace(/\\)$/, \`/\${alpha})\`);
++}
++
++`;
++
++/** Source-level rewrites that cannot be expressed as a literal swap. */
++const SOURCE_REWRITES = {
++  "client/src/components/workflows/OrchestrationDAG.tsx": [
++    [
++      '.attr("stop-color", colors.stroke + "55");',
++      '.attr("stop-color", withAlpha(colors.stroke, 0.33));',
++    ],
++    [
++      'return outcomeColorSet(status).stroke + "33";',
++      "return withAlpha(outcomeColorSet(status).stroke, 0.2);",
++    ],
++  ],
++};
++
++/** Collect every TypeScript/TSX source file below `client/src`, skipping tests. */
++function collectSourceFiles(dir) {
++  const out = [];
++  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
++    const full = path.join(dir, entry.name);
++    if (entry.isDirectory()) {
++      if (entry.name === "__tests__") continue;
++      out.push(...collectSourceFiles(full));
++    } else if (/\.(tsx?|jsx?)$/.test(entry.name)) {
++      out.push(full);
++    }
++  }
++  return out;
++}
++
++/**
++ * Rewrite one file's contents into its themed equivalent.
++ *
++ * @param {string} file - Absolute path to the source file.
++ * @param {string} source - Original file contents.
++ * @returns The rewritten contents.
++ */
++function convert(file, source) {
++  let out = source;
++  const relative = "client/src/" + path.relative(CLIENT_SRC, file).replace(/\\/g, "/");
++
++  for (const [from, to] of Object.entries(ARBITRARY_CLASSES)) {
++    out = out.split(from).join(to);
++  }
++
++  for (const [hex, slug] of Object.entries(BRAND_CLASSES)) {
++    const badge = new RegExp(`text-\\[${hex}\\] bg-\\[${hex}\\]/10 border-\\[${hex}\\]/20`, "gi");
++    out = out.replace(badge, `text-brand-${slug} bg-brand-${slug}/10 border-brand-${slug}/20`);
++  }
++
++  for (const [from, to] of CLASS_REPLACEMENTS[relative] ?? []) {
++    out = out.split(from).join(to);
++  }
++
++  for (const [from, to] of GLOBAL_CLASS_REPLACEMENTS) {
++    out = out.split(from).join(to);
++  }
++
++  for (const [from, to] of SOURCE_REWRITES[relative] ?? []) {
++    out = out.split(from).join(to);
++  }
++
++  if (out.includes("withAlpha(") && !out.includes("function withAlpha(")) {
++    const anchor = out.indexOf("const OUTCOME_COLORS");
++    if (anchor > 0) {
++      out = out.slice(0, anchor) + WITH_ALPHA_HELPER + out.slice(anchor);
++    }
++  }
++
++  out = out.replace(
++    /rgba\((\s*\d+\s*,\s*\d+\s*,\s*\d+\s*),\s*([0-9.]+)\)/g,
++    (match, rgb, alpha) => {
++      const key = rgb.replace(/\s+/g, "");
++      const token = RGBA_LOOKUP.get(key);
++      if (!token) return match;
++      if (parseFloat(alpha) === 0) return match;
++      return `rgb(var(--c-${token})/${alpha})`;
++    }
++  );
++
++  out = out.replace(/#[0-9a-fA-F]{6}\b/g, (match) => {
++    const token = HEX_TOKENS[match.toLowerCase()];
++    return token ? `var(--c-${token})` : match;
++  });
++
++  // A theme token stores space-separated sRGB channels, so it is only a valid color when it is
++  // wrapped in `rgb()`. Tokens that already sit inside `rgb(...)` are left alone.
++  out = out.replace(/var\(--c-[a-z0-9-]+\)/g, (match, offset) => {
++    const before = out.slice(Math.max(0, offset - 4), offset);
++    if (/rgb\($/.test(before)) return match;
++    return `rgb(${match})`;
++  });
++
++  return out;
++}
++
++function main() {
++  const checkOnly = process.argv.includes("--check");
++  const files = collectSourceFiles(CLIENT_SRC);
++  let changed = 0;
++
++  for (const file of files) {
++    const source = fs.readFileSync(file, "utf8");
++    const converted = convert(file, source);
++    if (converted === source) continue;
++    changed++;
++    const relative = path.relative(ROOT, file).replace(/\\/g, "/");
++    if (checkOnly) {
++      console.log(`pending: ${relative}`);
++    } else {
++      fs.writeFileSync(file, converted);
++      console.log(`updated: ${relative}`);
++    }
++  }
++
++  console.log(`scanned ${files.length} files, ${changed} ${checkOnly ? "pending" : "updated"}`);
++  if (checkOnly && changed > 0) process.exitCode = 1;
++}
++
++main();
+-- 
+2.48.1.windows.1
+
