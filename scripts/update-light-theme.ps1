@@ -97,6 +97,10 @@ if ($backup) {
     $push = Invoke-Git @("push", $backup, "feature/light-theme")
     if ($push.Code -eq 0) {
         Write-Ok "Theme branch pushed to $backup."
+        $forkUrl = (Invoke-Git @("remote", "get-url", $backup)).Output.Trim()
+        if ($forkUrl) {
+            Set-Content -LiteralPath (Join-Path $script:ToolRoot "fork-url.txt") -Value $forkUrl -Encoding UTF8
+        }
     } else {
         Write-Warn "Could not push to $backup (the build below still runs)."
     }

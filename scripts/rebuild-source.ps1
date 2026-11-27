@@ -26,31 +26,58 @@ if (Test-Path -LiteralPath $script:SourceDir) {
     [System.IO.Directory]::Delete((Resolve-Path -LiteralPath $script:SourceDir).Path, $true)
 }
 
-Write-Step "Cloning the official repository"
-& git clone "https://github.com/hoangsonww/Claude-Code-Agent-Monitor.git" $script:SourceDir
-if ($LASTEXITCODE -ne 0) {
-    Write-Err "Clone failed."
-    exit 1
+$forkFile = Join-Path $script:ToolRoot "fork-url.txt"
+$forkUrl = ""
+if (Test-Path -LiteralPath $forkFile) {
+    $forkUrl = (Get-Content -LiteralPath $forkFile -Raw).Trim()
 }
-Write-Ok "Cloned."
 
-Write-Step "Creating the theme branch"
+$usedFork = $false
+if ($forkUrl) {
+    Write-Step "Cloning the theme branch from your GitHub fork"
+    Write-Info $forkUrl
+    & git clone --branch feature/light-theme --single-branch $forkUrl $script:SourceDir
+    if ($LASTEXITCODE -eq 0) {
+        $usedFork = $true
+        Write-Ok "Cloned the themed branch straight from GitHub."
+    } else {
+        Write-Warn "The fork branch could not be cloned; falling back to the official repository."
+    }
+}
+
+if (-not $usedFork) {
+    Write-Step "Cloning the official repository"
+    & git clone "https://github.com/hoangsonww/Claude-Code-Agent-Monitor.git" $script:SourceDir
+    if ($LASTEXITCODE -ne 0) {
+        Write-Err "Clone failed."
+        exit 1
+    }
+    Write-Ok "Cloned."
+}
+
 Push-Location $script:SourceDir
 try {
     # A fresh clone has no committer identity, and the patch apply step needs one.
     & git config user.name "hoangson091104"
     & git config user.email "hoangson091104@gmail.com"
-    & git checkout -b feature/light-theme
-    Write-Step "Applying the theme patches"
-    $patchDir = Join-Path $script:ToolRoot "patches"
-    $patches = Get-ChildItem -LiteralPath $patchDir -Filter "*.patch" | Sort-Object Name
-    foreach ($patch in $patches) {
-        & git am --keep-non-patch "$($patch.FullName)"
-        if ($LASTEXITCODE -ne 0) {
-            Write-Err "Could not apply $($patch.Name). Resolve the conflict and run 'git am --continue'."
-            exit 1
+
+    if ($usedFork) {
+        Write-Step "Using the fork's theme branch as-is"
+        & git checkout feature/light-theme
+    } else {
+        Write-Step "Creating the theme branch"
+        & git checkout -b feature/light-theme
+        Write-Step "Applying the theme patches"
+        $patchDir = Join-Path $script:ToolRoot "patches"
+        $patches = Get-ChildItem -LiteralPath $patchDir -Filter "*.patch" | Sort-Object Name
+        foreach ($patch in $patches) {
+            & git am --keep-non-patch "$($patch.FullName)"
+            if ($LASTEXITCODE -ne 0) {
+                Write-Err "Could not apply $($patch.Name). Resolve the conflict and run 'git am --continue'."
+                exit 1
+            }
+            Write-Ok "Applied $($patch.Name)"
         }
-        Write-Ok "Applied $($patch.Name)"
     }
 } finally {
     Pop-Location
