@@ -147,6 +147,32 @@ try {
 }
 Write-Ok "Deployed to $($script:AppDist)"
 
+Write-Step "Installing the server add-ons"
+try {
+    $serverPatcher = Join-Path $script:ToolRoot "scripts\deploy-server-addons.cjs"
+    Invoke-Native -Exe "node" -NativeArgs @($serverPatcher, $script:AppRoot, $script:SourceDir) -WorkingDir $script:ToolRoot -Quiet | Out-Null
+    Write-Ok "Server add-ons installed."
+} catch {
+    Write-Warn "Server add-ons could not be installed: $_"
+}
+
+Write-Step "Pointing the dashboard at the memory repository"
+$memoryRoot = Join-Path (Split-Path -Parent (Split-Path -Parent $script:SourceDir)) "102_Codex_memory"
+if (Test-Path -LiteralPath $memoryRoot) {
+    try {
+        $envFile = Join-Path $script:AppRoot ".env"
+        $content = "# Written by the light-theme toolkit so the dashboard can find the Codex memory repository."
+        $content += "`nDASHBOARD_CODEX_MEMORY_ROOT=$memoryRoot"
+        $content += "`n"
+        Set-Content -LiteralPath $envFile -Value $content -Encoding UTF8
+        Write-Ok "Memory repository wired: $memoryRoot"
+    } catch {
+        Write-Warn "Could not write the memory-root env file: $_"
+    }
+} else {
+    Write-Warn "Memory repository not found; the memory tab will stay empty."
+}
+
 Start-MonitorApp
 
 Write-SourceState -Note "rebuilt from source and deployed"
