@@ -174,8 +174,30 @@ git am ..\patches\0002-*.patch
 补丁主要是留个后手，也是最方便备份的形式（两个文件加起来不到 400 KB）。
 
 **Q：这套改动会提交到官方仓库吗？**
-不会。它只存在于本机 `source` 这个 Git 仓库里，没有推送到任何远程服务器。
-如果你想长期保存，可以在 GitHub 上 fork 官方仓库，然后把 `source` 的 remote 换成你的 fork。
+不会。官方仓库（`hoangsonww/Claude-Code-Agent-Monitor`）一个字节都没碰过。
+
+改动推到了你自己的 GitHub 账号 `zxy-2025` 下：
+
+| 仓库 | 内容 | 地址 |
+| --- | --- | --- |
+| `Claude-Code-Agent-Monitor`（fork） | 浅色主题源码，分支 `feature/light-theme` | https://github.com/zxy-2025/Claude-Code-Agent-Monitor |
+| `Claude-Code-Monitor-Light-Toolkit` | 本工具箱（脚本、说明、补丁） | https://github.com/zxy-2025/Claude-Code-Monitor-Light-Toolkit |
+
+`source` 目录的远程是这样配的：
+
+```
+upstream  →  https://github.com/hoangsonww/Claude-Code-Agent-Monitor.git   (官方，用来拉更新)
+origin    →  https://github.com/zxy-2025/Claude-Code-Agent-Monitor.git   (你的 fork，用来备份)
+```
+
+所以 1 号脚本每次运行时，会**从 upstream 拉官方更新合并进来，再自动把结果推送到 origin 备份**。
+即使这台机器整个坏了，你的 fork 里也有完整的浅色版代码。
+
+**换一台电脑恢复**：
+1. fork 一个 `Claude-Code-Monitor-Light-Toolkit`（或直接 clone）；
+2. 把 `source` 目录克隆成 <https://github.com/zxy-2025/Claude-Code-Agent-Monitor.git>，
+   checkout `feature/light-theme` 分支；
+3. 按 `patches` 文件夹里的说明重新贴补丁。
 
 **Q：浅色主题会不会影响数据、接口、告警这些功能？**
 不会。这次改动只涉及颜色：CSS 变量、Tailwind 配置、以及把图表里的硬编码颜色换成变量。

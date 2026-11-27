@@ -29,16 +29,22 @@ Write-Ok "On feature/light-theme @ $head"
 
 if (-not $SkipUpdate) {
     Write-Step "Fetching upstream releases"
-    $fetch = Invoke-Git @("fetch", "origin", "--tags", "--prune")
+    $canonical = Get-CanonicalRemote
+    if (-not $canonical) {
+        Write-Err "No upstream remote is configured."
+        exit 1
+    }
+    Write-Info "Canonical remote: $canonical"
+    $fetch = Invoke-Git @("fetch", $canonical, "--tags", "--prune")
     if ($fetch.Code -ne 0) {
         Write-Warn "Could not reach GitHub. Continuing with the local checkout."
     } else {
-        $upstream = (Invoke-Git @("rev-parse", "--short", "origin/master")).Output.Trim()
+        $upstream = (Invoke-Git @("rev-parse", "--short", "$canonical/master")).Output.Trim()
         Write-Ok "Upstream master is at $upstream"
     }
 
     Write-Step "Merging upstream into the theme branch"
-    $merge = Invoke-Git @("merge", "origin/master", "--no-edit")
+    $merge = Invoke-Git @("merge", "$canonical/master", "--no-edit")
     if ($merge.Code -ne 0) {
         Write-Warn "Upstream changed files the theme also touches. Resolving automatically..."
 
@@ -83,6 +89,19 @@ if (-not $SkipUpdate) {
             Write-Ok "Merge recorded."
         }
     }
+}
+
+Write-Step "Backing the theme branch up to GitHub"
+$backup = Get-BackupRemote
+if ($backup) {
+    $push = Invoke-Git @("push", $backup, "feature/light-theme")
+    if ($push.Code -eq 0) {
+        Write-Ok "Theme branch pushed to $backup."
+    } else {
+        Write-Warn "Could not push to $backup (the build below still runs)."
+    }
+} else {
+    Write-Warn "No backup remote configured; skipping the GitHub backup."
 }
 
 Write-Step "Formatting and regenerating the generated reference blocks"

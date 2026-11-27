@@ -122,6 +122,37 @@ function Write-SourceState {
     Set-Content -LiteralPath (Join-Path $script:ToolRoot "source-state.txt") -Value $lines -Encoding UTF8
 }
 
+<#
+  Name the remote that tracks the canonical upstream repository.
+
+  In the fork workflow "upstream" points at hoangsonww/Claude-Code-Agent-Monitor
+  and "origin" points at the personal fork. Older checkouts only have "origin",
+  so fall back to it.
+
+  .OUTPUT
+  The remote name, or $null when no remote is configured.
+#>
+function Get-CanonicalRemote {
+    $remotes = (Invoke-Git @("remote")).Output -split "?
+" | Where-Object { $_ -ne "" }
+    if ($remotes -contains "upstream") { return "upstream" }
+    if ($remotes -contains "origin") { return "origin" }
+    return $null
+}
+
+<#
+  Name the remote that receives the theme branch as a backup.
+
+  .OUTPUT
+  The remote name, or $null when there is nowhere to push.
+#>
+function Get-BackupRemote {
+    $remotes = (Invoke-Git @("remote")).Output -split "?
+" | Where-Object { $_ -ne "" }
+    if ($remotes -contains "origin") { return "origin" }
+    return $null
+}
+
 function Invoke-Git {
     param([string[]]$GitArgs)
     Push-Location $script:SourceDir
