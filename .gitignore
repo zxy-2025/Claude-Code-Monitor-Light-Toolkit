@@ -7,3 +7,7 @@ source/
 
 # Local run logs.
 *.log
+# Local artifact folder: verification screenshots and the upstream installer.
+# The editable manual lives at the repository root, so the copies here are
+# share-only snapshots.
+交付物/

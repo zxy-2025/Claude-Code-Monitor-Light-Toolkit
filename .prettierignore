@@ -1,0 +1,9 @@
+node_modules/
+source/
+cached-dist/
+???/
+*.md
+*.pdf
+*.docx
+*.exe
+*.png
