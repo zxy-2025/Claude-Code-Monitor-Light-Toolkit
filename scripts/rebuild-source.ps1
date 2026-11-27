@@ -37,6 +37,9 @@ Write-Ok "Cloned."
 Write-Step "Creating the theme branch"
 Push-Location $script:SourceDir
 try {
+    # A fresh clone has no committer identity, and the patch apply step needs one.
+    & git config user.name "hoangson091104"
+    & git config user.email "hoangson091104@gmail.com"
     & git checkout -b feature/light-theme
     Write-Step "Applying the theme patches"
     $patchDir = Join-Path $script:ToolRoot "patches"
