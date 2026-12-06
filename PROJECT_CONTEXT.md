@@ -24,6 +24,8 @@
 - 已从原 `103_Codex_Zh-CN` 完整复制看板专项文件到本目录，文件数和总字节数一致。
 - 外层工具仓库和 `source/` 仓库在迁移后均为干净状态。
 - Markdown 操作文档中的旧工作区路径已改为 107。
+- 会话压缩包 `_external-107_Codex_kanban/2026-12-06_NOTASK_01a2493c-948fe2f7_v1.md` 已通过 DSH 轻审 `PASS_WITH_RISK`。
+- 当前 Codex 会话持有旧目录工作目录句柄；已启动隐藏等待器 `rename-when-released-v2.ps1`，进程 PID `25536`，会话释放后原子改名为 `107_Codex_kanban`，结果写入 `rename-when-released-result.json`。
 
 ## 常用命令
 
@@ -41,3 +43,4 @@ Invoke-WebRequest -Uri "http://127.0.0.1:4820/api/stats" -UseBasicParsing
 - 为本项目建立协作区正式项目登记与 receipt 流程。
 - 更新 `.docx` / `.pdf` 操作说明中的旧路径。
 - 将当前 4820 恢复流程纳入项目测试，避免只靠人工判断端口。
+- 会话释放后确认目录已改名，并检查新旧路径与两个 Git 仓库。
