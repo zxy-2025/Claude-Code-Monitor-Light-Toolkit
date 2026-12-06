@@ -1,9 +1,9 @@
-# 107_Code_kanban 当前状态
+# 107_Codex_kanban 当前状态
 
 | 字段 | 值 |
 |---|---|
 | 项目定位 | Codex 生态看板专项优化 |
-| 工作区 | `D:\20日常辅助应用\2010AI类\201013Codex\Codex_xm\107_Code_kanban` |
+| 工作区 | `D:\20日常辅助应用\2010AI类\201013Codex\Codex_xm\107_Codex_kanban` |
 | 看板地址 | `http://127.0.0.1:4820/` |
 | 当前状态 | 已恢复，运行中 |
 | 安装版本 | `2.5.0` |
@@ -28,7 +28,7 @@
 ## 常用命令
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\20日常辅助应用\2010AI类\201013Codex\Codex_xm\107_Code_kanban\scripts\start-dashboard.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\20日常辅助应用\2010AI类\201013Codex\Codex_xm\107_Codex_kanban\scripts\start-dashboard.ps1"
 ```
 
 ```powershell

@@ -1,4 +1,4 @@
-# 107_Code_kanban 项目约定
+# 107_Codex_kanban 项目约定
 
 本项目的唯一职责是维护 Codex 生态看板。根级规则见 `C:\Users\56211\.codex\AGENTS.md` 与 `D:\AITeam\constitution\`，本文件只补充项目边界。
 

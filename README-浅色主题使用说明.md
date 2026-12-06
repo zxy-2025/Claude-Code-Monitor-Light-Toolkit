@@ -77,7 +77,7 @@
 
 ### 这个工具箱本身也是一个 Git 仓库
 
-`107_Code_kanban` 这个文件夹自己也是一个 Git 仓库（分支 `main`），
+`107_Codex_kanban` 这个文件夹自己也是一个 Git 仓库（分支 `main`），
 用来保存上面的脚本、说明文档和补丁文件。
 `source/` 和 `cached-dist/` 被 `.gitignore` 排除在外：
 
@@ -123,7 +123,7 @@ git checkout feature/light-theme   # 切回浅色分支
 ## 五、目录结构
 
 ```
-107_Code_kanban\
+107_Codex_kanban\
 ├── 浅色主题工具箱.bat          菜单入口
 ├── 1-更新并恢复浅色主题.bat      拉新版 + 合并 + 编译 + 部署 + 重启
 ├── 2-仅恢复浅色主题.bat          用缓存秒级还原

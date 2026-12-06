@@ -1,4 +1,4 @@
-# 107_Code_kanban
+# 107_Codex_kanban
 
 Codex 生态看板专项工作区。看板源码、启动工具、补丁、构建缓存、交付文档和后续优化都集中在本目录维护。
 
@@ -9,7 +9,7 @@ Codex 生态看板专项工作区。看板源码、启动工具、补丁、构�
 - 命令行启动：
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\20日常辅助应用\2010AI类\201013Codex\Codex_xm\107_Code_kanban\scripts\start-dashboard.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\20日常辅助应用\2010AI类\201013Codex\Codex_xm\107_Codex_kanban\scripts\start-dashboard.ps1"
 ```
 
 - 当前安装版本：`2.5.0`
