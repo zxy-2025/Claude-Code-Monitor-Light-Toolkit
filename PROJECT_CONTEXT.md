@@ -1,0 +1,43 @@
+# 107_Code_kanban 当前状态
+
+| 字段 | 值 |
+|---|---|
+| 项目定位 | Codex 生态看板专项优化 |
+| 工作区 | `D:\20日常辅助应用\2010AI类\201013Codex\Codex_xm\107_Code_kanban` |
+| 看板地址 | `http://127.0.0.1:4820/` |
+| 当前状态 | 已恢复，运行中 |
+| 安装版本 | `2.5.0` |
+| 源码分支 | `feature/light-theme` |
+| 源码最新提交 | `7edd51e25cb41b387a145acf427ae3c6f72b0260` |
+| 外层仓库远程 | `https://github.com/zxy-2025/Claude-Code-Monitor-Light-Toolkit.git` |
+| 源码远程 | `origin=https://github.com/zxy-2025/Claude-Code-Agent-Monitor.git` |
+
+## 当前事实
+
+- 2026-12-06 检查时 4820 无监听，根页面连接失败。
+- 故障原因是桌面应用未运行，不是页面代码或端口冲突。
+- 通过 `scripts/start-dashboard.ps1` 启动桌面应用后，4820 恢复监听。
+- 根页面返回 HTTP 200，`/api/stats` 返回 HTTP 200。
+- 独立 Chrome 已加载页面，标题为 `仪表盘 · Claude Code Agent Monitor`，页面状态为 `complete`。
+- 页面验收入口：`http://127.0.0.1:4820/`；截图证据：`artifacts/dashboard-4820.png`。
+- 当日接口统计：37 个会话、10 个活跃会话、10 个活跃 Agent、44,536 个事件。
+- 已从原 `103_Codex_Zh-CN` 完整复制看板专项文件到本目录，文件数和总字节数一致。
+- 外层工具仓库和 `source/` 仓库在迁移后均为干净状态。
+- Markdown 操作文档中的旧工作区路径已改为 107。
+
+## 常用命令
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\20日常辅助应用\2010AI类\201013Codex\Codex_xm\107_Code_kanban\scripts\start-dashboard.ps1"
+```
+
+```powershell
+Invoke-WebRequest -Uri "http://127.0.0.1:4820/" -UseBasicParsing
+Invoke-WebRequest -Uri "http://127.0.0.1:4820/api/stats" -UseBasicParsing
+```
+
+## 后续待办
+
+- 为本项目建立协作区正式项目登记与 receipt 流程。
+- 更新 `.docx` / `.pdf` 操作说明中的旧路径。
+- 将当前 4820 恢复流程纳入项目测试，避免只靠人工判断端口。
