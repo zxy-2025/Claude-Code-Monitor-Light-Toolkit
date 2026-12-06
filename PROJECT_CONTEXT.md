@@ -26,6 +26,11 @@
 - Markdown 操作文档中的旧工作区路径已改为 107。
 - 会话压缩包 `_external-107_Codex_kanban/2026-12-06_NOTASK_01a2493c-948fe2f7_v1.md` 已通过 DSH 轻审 `PASS_WITH_RISK`。
 - 当前 Codex 会话持有旧目录工作目录句柄；已启动隐藏等待器 `rename-when-released-v2.ps1`，进程 PID `25536`，会话释放后原子改名为 `107_Codex_kanban`，结果写入 `rename-when-released-result.json`。
+- 2026-12-06 完成 WorkBuddy 风格全站视觉重构：壳层、256px 侧栏、44px 导航行、15px 主标签、中文优先字体、24–32px 页面边距和统一卡片/按钮/输入框。
+- 窄屏（≤767px）侧栏自动收为 68px 图标轨道，导航保留可访问名称，底部状态控件同步图标化。
+- Codex 生态页通过 `data-theme-preserved="true"` 锁定原主题：明色 `surface-0=241 245 249`、`surface-1=255 255 255`、`accent=79 70 229`；暗色 `surface-0=6 6 10`、`surface-1=12 12 20`、`accent=99 102 241`。
+- UI 设计提交：`a272cc96`、`ec731c9b`、`d988a6d3`、`e566cfb7`、`368e1b4f`、`48e80e6f`、`aa3e6d23`、`035ce27d`、`aaf326f6`。
+- UI 验证：`589` 个客户端测试通过，类型检查和生产构建通过；截图见 `artifacts/ui-workbuddy-*.png`。
 
 ## 常用命令
 
@@ -44,3 +49,4 @@ Invoke-WebRequest -Uri "http://127.0.0.1:4820/api/stats" -UseBasicParsing
 - 更新 `.docx` / `.pdf` 操作说明中的旧路径。
 - 将当前 4820 恢复流程纳入项目测试，避免只靠人工判断端口。
 - 会话释放后确认目录已改名，并检查新旧路径与两个 Git 仓库。
+- 继续优化各业务页的个体信息密度与 Codex 生态数据展示。
