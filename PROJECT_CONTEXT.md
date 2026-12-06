@@ -29,8 +29,8 @@
 - 2026-12-06 完成 WorkBuddy 风格全站视觉重构：壳层、256px 侧栏、44px 导航行、15px 主标签、中文优先字体、24–32px 页面边距和统一卡片/按钮/输入框。
 - 窄屏（≤767px）侧栏自动收为 68px 图标轨道，导航保留可访问名称，底部状态控件同步图标化。
 - Codex 生态页通过 `data-theme-preserved="true"` 锁定原主题：明色 `surface-0=241 245 249`、`surface-1=255 255 255`、`accent=79 70 229`；暗色 `surface-0=6 6 10`、`surface-1=12 12 20`、`accent=99 102 241`。
-- UI 设计提交：`a272cc96`、`ec731c9b`、`d988a6d3`、`e566cfb7`、`368e1b4f`、`48e80e6f`、`aa3e6d23`、`035ce27d`、`aaf326f6`。
-- UI 验证：`589` 个客户端测试通过，类型检查和生产构建通过；截图见 `artifacts/ui-workbuddy-*.png`。
+- UI 设计提交：`a272cc96`、`ec731c9b`、`d988a6d3`、`e566cfb7`、`368e1b4f`、`48e80e6f`、`aa3e6d23`、`035ce27d`、`aaf326f6`、`3119638c`、`0e1c4e45`。
+- UI 验证：`590` 个客户端测试通过，类型检查、Prettier 和生产构建通过；截图见 `artifacts/ui-workbuddy-*.png`。
 
 ## 常用命令
 
