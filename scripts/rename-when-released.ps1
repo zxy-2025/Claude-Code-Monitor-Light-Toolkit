@@ -65,7 +65,17 @@ while ((Get-Date) -lt $deadline) {
     try {
         [System.IO.Directory]::Move($OldPath, $NewPath)
         Write-Log "renamed ok"
-        Write-Result "renamed" "directory moved successfully"
+        $detail = "directory moved successfully"
+        try {
+            New-Item -ItemType Junction -Path $OldPath -Target $NewPath -ErrorAction Stop | Out-Null
+            Write-Log "junction created: $OldPath -> $NewPath"
+            $detail = "moved; compatibility junction kept at old path so the running project still resolves"
+        }
+        catch {
+            Write-Log ("junction failed: " + $_.Exception.Message)
+            $detail = "moved; junction not created"
+        }
+        Write-Result "renamed" $detail
         $finished = $true
         break
     }
