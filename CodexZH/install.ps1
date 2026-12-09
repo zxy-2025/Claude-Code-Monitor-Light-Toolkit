@@ -234,7 +234,7 @@ Write-Host '   * taskbar / start menu / MSIX icon  -> caught by the guard (~3.5s
 Write-Host '   * the "Codex 中文" shortcut          -> Chinese from the first frame' -ForegroundColor Gray
 Write-Host ''
 Write-Step 'Applying Chinese skill & plugin descriptions...'
-$localeMjs = Join-Path $InstallDir 'app\localepply.mjs'
+$localeMjs = Join-Path (Join-Path (Join-Path $InstallDir 'app') 'locale') 'apply.mjs'
 if (Test-Path $localeMjs) {
     $env:CODEXZH_LOCALE_QUIET = '1'
     & $nodeExe $localeMjs 2>&1 | Out-Null

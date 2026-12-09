@@ -150,7 +150,7 @@ Write-Ok "Deployed to $($script:AppDist)"
 Write-Step "Installing the server add-ons"
 try {
     $serverPatcher = Join-Path $script:ToolRoot "scripts\deploy-server-addons.cjs"
-    Invoke-Native -Exe "node" -NativeArgs @($serverPatcher, $script:AppRoot, $script:SourceDir) -WorkingDir $script:ToolRoot -Quiet | Out-Null
+    Invoke-Native -Exe "node" -NativeArgs @($serverPatcher, $script:AppMain, $script:SourceDir) -WorkingDir $script:ToolRoot -Quiet | Out-Null
     Write-Ok "Server add-ons installed."
 } catch {
     Write-Warn "Server add-ons could not be installed: $_"

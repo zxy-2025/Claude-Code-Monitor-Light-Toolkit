@@ -14,7 +14,7 @@ if (-not (Test-Path -LiteralPath $src)) {
 }
 
 if ([string]::IsNullOrWhiteSpace($OutFile)) {
-    $OutFile = "D:\20日常辅助应用\2010AI类\201013Codex\CodexZH-portable（汉化包）v3.zip"
+    $OutFile = "D:\20日常辅助应用\2010AI类\201013Codex\CodexZH-portable（汉化包）v5.zip"
 }
 
 if (Test-Path -LiteralPath $OutFile) {
@@ -37,7 +37,9 @@ $entries = @(
     "app\locale\apply.mjs",
     "app\locale\plugins.json",
     "app\locale\skills.json",
-    "app\locale\skill-interfaces.json",
+    "app\locale\skill-cards.tsv",
+    "app\locale\skill-icons.json",
+    "app\locale\icons\LICENSE-lucide.txt",
     "app\mock\cert.pem",
     "app\mock\CodexZH-Mock.cmd",
     "app\mock\daemon.mjs",
@@ -48,6 +50,14 @@ $entries = @(
     "app\mock\spki.txt",
     "app\mock\startup.mjs"
 )
+
+# 技能图标 svg 由 scripts/gen-skill-icons.mjs 生成，数量会变，按目录收进来
+$iconDir = Join-Path $src "app\locale\icons"
+if (Test-Path -LiteralPath $iconDir) {
+    Get-ChildItem -LiteralPath $iconDir -File -Filter "*.svg" |
+        Sort-Object Name |
+        ForEach-Object { $entries += "app\locale\icons\$($_.Name)" }
+}
 
 $missing = @()
 foreach ($rel in $entries) {

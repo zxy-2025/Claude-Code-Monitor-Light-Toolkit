@@ -236,7 +236,9 @@ CodexZH-portable/
     │   ├── apply.mjs             ← 词条替换（界面 / 技能卡 / 插件）
     │   ├── skills.json           ← 技能说明词库
     │   ├── plugins.json          ← 插件与连接器词库
-    │   └── skill-interfaces.json ← 技能卡 short_description 词库
+    │   ├── skill-cards.tsv       ← 技能卡标题 / 短描述 / 提示词词库
+    │   ├── skill-icons.json      ← 技能卡图标与配色词表
+    │   └── icons/                ← 技能图标 svg（含 Lucide 许可）
     └── mock/
         ├── server.mjs
         ├── daemon.mjs
@@ -250,22 +252,58 @@ CodexZH-portable/
 
 ---
 
-## 九、技能卡与插件汉化（v3 新增）
+## 九、技能卡与插件汉化（v5）
 
-界面词条中文化之外，技能卡描述、插件列表和连接器说明也一并汉化了。
+界面词条中文化之外，技能卡标题、短描述、默认提示词、插件列表和连接器说明
+也一并汉化。v5 覆盖当前可见的全部 `172` 个技能，包括 13 个 `bailian-*`
+Junction 技能和 14 个 `superpowers` 技能。
 
 ### 数据来源
 
 | 界面元素 | 实际读取位置 | 词库 |
 |---|---|---|
-| 技能卡描述（卡片标题下面那行） | `<技能目录>/agents/openai.yaml` → `interface.short_description` | `app/locale/skill-interfaces.json` |
+| 技能卡标题 / 短描述 / 默认提示词 | `<技能目录>/agents/openai.yaml` → `interface.*` | `app/locale/skill-cards.tsv` |
 | 技能名称与说明 | `<技能目录>/SKILL.md` frontmatter | `app/locale/skills.json` |
 | 插件 / 连接器 | 插件清单与 `plugin.json` | `app/locale/plugins.json` |
 
-`skill-interfaces.json` 以**英文原文精确匹配**为键，与目录名、版本号无关。
+`skill-cards.tsv` 每行四段，用 `|` 分隔：
 
-> 坑：Zoom 系列插件的描述在 YAML 里是无引号的跨行普通标量，采集时必须取
-> 折行后的完整句子。只取首行会得到半句键，页面会一直显示英文。
+```
+技能路径键|中文标题|中文短描述|中文默认提示词
+```
+
+路径键与 `skills/list` 一致（`skills/<目录>` 或 `plugins/<插件>/<技能>`）。
+提示词由 `apply.mjs` 自动补上 `$调用名: ` 前缀，调用名取 `SKILL.md` 的
+`name` 最后一段（例如 `superpowers:brainstorming` 用 `$brainstorming:`）。
+
+### 技能图标（v5）
+
+Codex 的技能卡只认 `agents/openai.yaml` 里的 `icon_small`，缺这个字段的卡片
+会统一退回成同一个默认方块。技能本身不自带图标，所以汉化包按技能用途补一套
+统一风格的图标：
+
+| 界面元素 | 实际读取位置 | 词库 / 产物 |
+|---|---|---|
+| 技能卡图标 | `<技能目录>/agents/openai.yaml` → `interface.icon_small` | `<技能目录>/assets/codexzh-<icon>.svg` |
+| 技能卡配色 | 同上 → `interface.brand_color` | `app/locale/skill-icons.json` 的 `palette` |
+
+- 字形来自 `lucide-react`（ISC 许可，见 `icons/LICENSE-lucide.txt`），统一排成
+  32×32 圆角方块 + 白色线条，颜色按分类注入。
+- `skill-icons.json` 里 `skills` 是显式映射，`rules` 只给将来新装的技能兜底；
+  改完跑 `node scripts/gen-skill-icons.mjs` 重新生成 svg。
+- 只有 `codexzh-*.svg` 这种本包产物会被覆盖或改名；CodeQL、Semgrep、Remotion
+  等第三方品牌图标一律原样保留。
+
+### 写入与还原策略
+
+- 技能目录按真实路径去重，Windows Junction（如 `~/.codex/skills/bailian-*`）
+  直接写真实目标目录，不穿越 `CODEX_HOME`。
+- 缺失的 `agents/openai.yaml` 自动创建；已有文件只替换仍是英文、或标题以
+  `/` 开头的字段，`icon_small`、`icon_large`、`brand_color`、`policy` 原样保留。
+- 旧版工具可能写出重复的 `interface:` 顶层块，YAML 会整份判为无效。v5 会
+  合并重复块并保留嵌套字段，同时兼容带 BOM 的文件。
+- 备份在 `backup/locale/index.json`，按**真实绝对路径 + SHA-256** 记录。
+  `--restore` 只还原仍是汉化包写入内容的文件；用户后来改过的文件会跳过。
 
 ### 常用命令
 
@@ -280,12 +318,28 @@ node "$env:LOCALAPPDATA\CodexZH\app\locale\apply.mjs"
 node "$env:LOCALAPPDATA\CodexZH\app\locale\apply.mjs" --dump-missing
 ```
 
-健康状态的判定标准：`skill-cards: changed=0 ... unmatched=0`，且 `no-field`
-只剩 `.system/create-statusline` 这一处正常例外（它本来就没有 `interface`）。
+健康状态的判定标准：
+
+```
+skills:      changed=0 already-zh=172 unmatched=0
+plugins:     changed=0 already-zh=79  unmatched=0
+skill-cards: created=0 updated=0 kept=172 unmatched=0 errors=0 total=172 dict=172
+skill-icons: updated=0 kept=149 brand=23 errors=0 total=172 distinct=119
+```
 
 ### 注意
 
 - 技能列表在启动时加载进内存，**改完必须重启 Codex** 才能看到效果。
 - Codex 官方同步插件时会把 `openai.yaml` 写回英文，重跑一次 `apply.mjs` 即可。
-- `display_name` 与 `SKILL.md` 的 `name` 保持英文原样，否则 `/remotion-*`、
-  `$skill-name` 这类调用标识会失效。
+- 标题可以中文化；调用标识保留在 `SKILL.md` 的 `name` 和提示词的
+  `$技能名:` 中，不要改动 `name` 字段。
+
+---
+
+## 十、更新记录
+
+| 版本 | 内容 |
+|---|---|
+| v5 | 技能图标覆盖 172/172（115 个新 SVG，23 个品牌图标保留），修复配色解析与升级覆盖策略、`install.ps1` 路径转义；独立部署包 142 个条目 |
+| v4.1 | 补全 172 个技能卡图标（149 个新增、23 个品牌图标保留），按用途分 15 类配色；修复安装脚本定位 `apply.mjs` 的路径转义错误 |
+| v4 | 技能卡标题 / 短描述 / 默认提示词中文化，插件与连接器词条中文化，独立部署包 |

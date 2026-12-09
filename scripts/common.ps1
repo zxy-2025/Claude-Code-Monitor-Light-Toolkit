@@ -8,7 +8,8 @@ $script:SourceDir = Join-Path $script:ToolRoot "source"
 $script:CacheDir = Join-Path $script:ToolRoot "cached-dist"
 $script:AppRoot = Join-Path $env:LOCALAPPDATA "Programs\Claude Code Monitor"
 $script:AppExe = Join-Path $script:AppRoot "Claude Code Monitor.exe"
-$script:AppDist = Join-Path $script:AppRoot "resources\app\client\dist"
+$script:AppMain = Join-Path $script:AppRoot "resources\app"
+$script:AppDist = Join-Path $script:AppMain "client\dist"
 $script:AppPackage = Join-Path $script:AppRoot "resources\app\package.json"
 
 function Write-Step { param([string]$Message) Write-Host "`n==> $Message" -ForegroundColor Cyan }

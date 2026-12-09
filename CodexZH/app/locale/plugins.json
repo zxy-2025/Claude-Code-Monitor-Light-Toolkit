@@ -1,7 +1,7 @@
 {
   "_meta": {
     "version": 2,
-    "note": "Codex 插件商店文案中文化。键为插件目录名（不含版本号）；displayName 保留品牌名，通用名称译为中文。",
+    "note": "Codex 插件商店与插件卡文案中文化。键为插件目录名（不含版本号）；通用名称译为中文，仅保留 Superpowers / HyperFrames 等品牌名。",
     "source": "OpenAI Codex 官方插件市场快照（api_marketplace.json / marketplace.json / plugin.json）"
   },
   "categories": {
@@ -332,17 +332,17 @@
       "longDescription": "把 Codex 连接到你的 Zotero 桌面文献库：查找已收藏的论文、导出 BibTeX、为草稿添加引用键、在你要求时读取已索引的附件文本，并在你同意后把新的参考文献记录导入 Zotero。"
     },
     "browser": {
-      "displayName": "Browser",
+      "displayName": "浏览器",
       "shortDescription": "控制应用内浏览器",
       "longDescription": "Browser 让 ChatGPT 打开并控制应用内浏览器，主要用于本地开发页面与文件。可以在 ChatGPT 内测试页面的同时导航、检查、点击、输入并截图。"
     },
     "chrome": {
-      "displayName": "Chrome",
+      "displayName": "Chrome 浏览器",
       "shortDescription": "用 ChatGPT 控制 Chrome",
       "longDescription": "Chrome 让 ChatGPT 使用你的 Chrome 浏览器完成需要现有浏览器状态的任务，包括已打开的标签页、页面内容以及你已登录的网站。工作中可以导航、查看、点击、输入与截图；你始终掌控：ChatGPT 在接触新站点前会先询问，你随时可以中止操作，也可以在设置里管理或移除 Chrome 访问权限。浏览器内容可能包含登录站点的敏感信息；使用该插件产生的浏览器数据可能用于训练，具体以你的 OpenAI 账号数据控制设置为准。"
     },
     "computer-use": {
-      "displayName": "Computer Use",
+      "displayName": "电脑操作",
       "shortDescription": "控制 Windows 应用",
       "longDescription": "Windows Computer Use 让 ChatGPT 使用你电脑上的任意应用，包括你的网页浏览器和你授权访问的文件。工作时它可能截取屏幕或读取页面内容。你始终掌控：由你决定允许访问哪些应用，随时可以中止操作，并可控制是否使用截图进行训练。"
     },
@@ -352,9 +352,19 @@
       "longDescription": "面向 Codex 的 LaTeX 工作流：简单项目优先使用内置 Tectonic，复杂项目回退到检测到的 TeX Live 或 MacTeX，校验本地 LaTeX 就绪状态；仅在没有任何可用系统安装时，才按需安装由 Codex 托管的完整 TeX Live 运行时。"
     },
     "visualize": {
-      "displayName": "Visualize",
+      "displayName": "可视化",
       "shortDescription": "创建交互式可视化",
       "longDescription": "直接在对话中创建交互式图表、地图、示意图、仿真、3D 模型、数据浏览器与界面预览：可以筛选数据、选择细节、对比场景并调整输入，观察结果如何变化。"
+    },
+    "codex-app-tools": {
+      "displayName": "Codex 桌面工具",
+      "shortDescription": "通过本地 MCP 服务器提供桌面应用工具",
+      "longDescription": "把 Codex 桌面应用的内置能力（工作区、自动化、界面控制等）通过一个本地 MCP 服务器暴露给对话使用，无需额外配置即可调用。"
+    },
+    "unified-computer-use": {
+      "displayName": "统一电脑操作",
+      "shortDescription": "应用托管的浏览器自动化运行时",
+      "longDescription": "由应用统一托管的电脑操作运行时，为浏览器与桌面自动化提供同一套控制通道：按需启动、隔离权限，并在你授权后才执行操作。"
     }
   }
 }

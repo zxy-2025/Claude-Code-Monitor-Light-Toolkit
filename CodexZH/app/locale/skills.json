@@ -149,6 +149,9 @@
   "skills/codeql": {
    "zh": "使用 CodeQL 的跨过程数据流和污点跟踪分析扫描代码库中的安全漏洞。在 \"run codeql\"、\"codeql scan\"、\"build codeql database\"、\"SAST scan\"、\"taint analysis\"、\"dataflow analysis\" 或 \"find vulnerabilities in this repo\" 时触发。覆盖 Python、JavaScript/TypeScript、Go、Java/Kotlin、C/C++、C#、Ruby 和 Swift。支持 \"run all\"（security-and-quality + security-experimental）和 \"important only\"（高精度）扫描模式，并为项目特定的源点和汇点创建数据扩展模型。如需快速匹配单文件模式，或编译型语言没有可用构建过程，请使用 semgrep skill；如需解析已有的 SARIF 而非生成 SARIF，请使用 sarif-parsing skill。"
   },
+  "skills/codex-ppt": {
+   "zh": "从文章、报告、论文、笔记或大纲生成风格统一的图片型 PPT/PPTX 演示文稿，适合需要整页视觉设计与成套版式的场景。"
+  },
   "skills/competitive-ads-extractor": {
    "zh": "从广告库（Facebook、LinkedIn 等）提取并分析竞争对手的广告，了解哪些宣传信息、问题呈现方式和创意方法行之有效。帮助激发灵感并优化你自己的广告活动。"
   },

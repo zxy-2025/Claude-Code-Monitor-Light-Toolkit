@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="message-square-quote">
+  <title>message-square-quote</title>
+  <rect width="32" height="32" rx="9" fill="__COLOR__"/>
+  <g transform="translate(5.6 5.6) scale(0.8667)" fill="none" stroke="#FFFFFF" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    <path d="M8 12a2 2 0 0 0 2-2V8H8"/>
+    <path d="M14 12a2 2 0 0 0 2-2V8h-2"/>
+  </g>
+</svg>

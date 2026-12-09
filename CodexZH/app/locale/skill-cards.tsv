@@ -1,0 +1,179 @@
+# CodexZH 技能卡片词库（v4）
+# 每行四段，用 | 分隔：
+#   1. 技能路径键（与 skills/list 的 skills/<目录> 或 plugins/<插件>/<技能> 一致）
+#   2. 卡片标题（中文，不要以 / 开头）
+#   3. 卡片第二行的短描述（中文，建议 24 字以内）
+#   4. 点击技能时预填的提示词（中文；脚本会自动加上 $调用名: 前缀）
+# 以 # 开头的行和空行会被忽略。
+skills/accessibility-engineering|无障碍工程|审计并修复界面的无障碍问题|检查这个页面的无障碍问题并给出修复方案
+skills/anysearch|联网搜索|网页与垂直领域的实时搜索|搜索最新资料并整理成要点
+skills/api-and-interface-design|API 与接口设计|设计稳定的 API 与模块边界|帮我设计这个功能的 API 和类型契约
+skills/apple-design-skill|Apple 设计规范|按 Apple 人机界面指南评审 UI|按 Apple 规范评审这个界面的设计
+skills/archify|架构图生成|生成可交互的架构与流程图|把这个系统的架构画成可交互的图
+skills/archify-pr|变更架构图|用图示讲解代码变更与 PR|用架构图解释这次 PR 改了什么
+skills/artifacts-builder|工件构建器|用 React 技术栈构建复杂页面|用 React 和 Tailwind 搭一个多组件页面
+skills/bailian-cli|百炼 CLI|管理与调用百炼平台资源|用 bl 命令管理我的百炼应用
+skills/bailian-docs-llm-wiki|百炼文档库|查询百炼与 DashScope 文档|查一下百炼平台的相关文档
+skills/bailian-finetune|百炼模型精调|发起 SFT、LoRA 或 DPO 训练|帮我精调一个百炼模型
+skills/bailian-ft|百炼训练数据集|数据集、部署、评测与费用|整理这份数据集并估算训练费用
+skills/bailian-gen|百炼内容生成|生成图片、视频与语音|用百炼生成一组产品配图
+skills/bailian-knowledge|百炼知识库|接入个人资料与知识库|用我的历史资料准备这次会议
+skills/bailian-managed-agent|百炼托管 Agent|声明式创建与管理 Agent|帮我创建并部署一个托管 Agent
+skills/bailian-memory|百炼长期记忆|管理个人长期记忆|记住我的出行偏好
+skills/bailian-model-recommend|百炼模型选型|推荐与对比模型|根据我的场景推荐合适的模型
+skills/bailian-opd|百炼 OPD 蒸馏|端到端纯模型 OPD 蒸馏|帮我做一次 OPD 蒸馏
+skills/bailian-protocol|百炼执行协议|bl 命令族的共享执行规范|执行 bl 命令前的协议检查
+skills/bailian-sandbox|百炼沙箱|管理沙箱实例与模版|创建一个百炼沙箱并连接上去
+skills/bailian-web-search|百炼联网搜索|调用百炼联网搜索|用百炼搜索最新的行业资讯
+skills/brainstorming|头脑风暴|动手前先探索需求与设计|和我一起头脑风暴这个功能
+skills/brand-guidelines|品牌规范|应用 Anthropic 品牌视觉|按 Anthropic 品牌规范做这份材料
+skills/browser-testing-with-devtools|浏览器调试测试|用 DevTools 在真实浏览器测试|用 DevTools 验证这个页面的行为
+plugins/browser/control-in-app-browser|应用内浏览器|打开并操作应用内浏览器|打开这个页面并帮我检查显示效果
+skills/canvas-design|视觉画布设计|制作海报与静态视觉作品|设计一张活动海报
+skills/caveman|极简穴居人|去废话、只留结论与事实|用穴居人风格解释这个问题
+skills/changelog-generator|更新日志生成|从提交生成面向用户的更新说明|根据最近的提交写一版更新日志
+plugins/chrome/control-chrome|Chrome 浏览器控制|操作已登录的 Chrome|用 Chrome 打开这个后台并抓取数据
+skills/ci-cd-and-automation|CI/CD 与自动化|搭建构建、测试与发布流水线|给这个项目配一套 CI 流水线
+skills/cloudmail|云邮件|收发与管理邮件|帮我起草并发送这封邮件
+skills/code-improver|代码改进|审查并改进现有代码|改进这段代码的可读性和健壮性
+skills/code-review-and-quality|代码审查与质量|系统性审查代码质量|审查这次改动并指出问题
+skills/code-simplification|代码简化|不改变行为地精简代码|把这段代码简化一下
+skills/codeql|CodeQL 安全分析|用 CodeQL 分析代码漏洞|用 CodeQL 扫描这个仓库的安全问题
+skills/competitive-ads-extractor|竞品广告提取|提取并分析竞品广告|分析这些竞品广告的卖点
+skills/composio-skill-creator|Composio 技能创建|创建 Composio 技能|帮我做一个 Composio 技能
+plugins/computer-use/computer-use|桌面应用控制|通过 ChatGPT 控制 Windows 应用|帮我操作这个桌面应用完成登录
+skills/constraint-driven-development|约束驱动开发|先定约束再写实现|先梳理这个需求的硬约束
+skills/content-research-writer|内容调研写作|调研资料并写成文章|调研这个主题并写一篇长文
+skills/context-engineering|上下文工程|设计给模型的上下文|帮我设计这个任务的上下文结构
+skills/context7-mcp|Context7 文档|查库与框架的最新文档|查一下这个库的最新用法
+skills/debugging-and-error-recovery|调试与错误恢复|定位故障并规划恢复|排查这个报错的根因
+skills/deprecation-and-migration|弃用与迁移|平滑下线旧接口与迁移|规划这次接口的下线与迁移
+skills/taste-skill|设计品味|给出有辨识度的界面设计|把这个页面做得更有设计感
+skills/developer-growth-analysis|开发者成长分析|分析提交记录与成长路径|分析我最近的开发习惯
+skills/diagnosing-superpowers|Superpowers 诊断|诊断 Superpowers 技能问题|检查 Superpowers 为什么没生效
+skills/dispatching-parallel-agents|并行代理调度|并行拆分独立任务|把这些独立任务并行分配给多个代理
+skills/document-docx|Word 文档|创建与编辑 docx|按这份大纲生成 Word 文档
+skills/document-pdf|PDF 文档|读取与生成 PDF|把这份内容导出成 PDF
+skills/document-pptx|PowerPoint 演示|制作可编辑的 PPT|把这套内容做成 PPT
+skills/document-xlsx|Excel 表格|处理表格与公式|把这份数据整理成 Excel
+skills/documentation-and-adrs|文档与 ADR|编写文档与架构决策记录|为这个模块补一份 ADR
+skills/domain-name-brainstormer|域名创意|构思可用的域名|给这个产品想几个域名
+skills/doubt-driven-development|怀疑驱动开发|用反证检验实现假设|找出这个方案最可能失败的地方
+skills/executing-plans|执行计划|按检查点执行书面计划|按这份计划开始实施
+skills/figma|Figma 转视频|把 Figma 设计做成视频|把这个 Figma 页面做成动态视频
+skills/file-organizer|文件整理|整理文件、去重与归类|帮我整理这个文件夹
+skills/find-docs|技术文档检索|检索库与 SDK 的最新文档|查这个 SDK 的最新文档
+skills/find-skills|技能检索|找到适合当前任务的技能|有没有适合这个任务的技能
+skills/finishing-a-development-branch|收尾开发分支|合并前决定集成方式|这个分支做完了，怎么合并
+skills/frontend-design|前端设计|把控界面的美学方向|给这个新界面定一个设计方向
+skills/frontend-ui-engineering|前端界面工程|构建无障碍响应式界面|实现这个响应式的无障碍页面
+skills/git-workflow-and-versioning|Git 工作流|提交、分支与冲突处理|把这堆改动拆成几个干净的提交
+skills/gsap-core|GSAP 核心|GSAP 核心 API 用法|用 GSAP 做一个入场动画
+skills/gsap-frameworks|GSAP 框架集成|Vue、Svelte 中的 GSAP|在 Vue 里正确使用 GSAP
+skills/gsap-performance|GSAP 性能|GSAP 动画性能优化|优化这段 GSAP 动画的流畅度
+skills/gsap-plugins|GSAP 插件|GSAP 插件注册与使用|用 ScrollSmoother 做平滑滚动
+skills/gsap-react|GSAP React 动画|React 中的 useGSAP 用法|在 React 组件里用 GSAP 做动画
+skills/gsap-scrolltrigger|GSAP 滚动动画|ScrollTrigger 滚动联动|做一个滚动视差效果
+skills/gsap-timeline|GSAP 时间线|时间线与动画编排|用时间线编排这组动画
+skills/gsap-utils|GSAP 工具函数|gsap.utils 常用函数|用 gsap.utils 做数值映射
+skills/humanizer-zh|中文文风润色|去掉中文里的空话与模板腔|把这段中文改得更自然
+skills/humanizer|去 AI 味改写|让文字读起来像作者本人|改写这段文字，去掉 AI 味
+skills/hyperframes|HyperFrames 视频|用 HTML 制作视频|把这个脚本做成一支视频
+skills/hyperframes-cli|HyperFrames 命令行|脚手架、预览与渲染命令|初始化一个 HyperFrames 项目
+skills/hyperframes-registry|HyperFrames 组件库|安装现成的模块与组件|从组件库安装一个字幕模块
+plugins/hyperframes/gsap|GSAP 动画参考|HyperFrames 中的 GSAP 用法|在 HyperFrames 里写 GSAP 动画
+plugins/hyperframes/hyperframes|HyperFrames 合成|在 HTML 中合成视频画面|做一个带转场的视频合成
+plugins/hyperframes/hyperframes-cli|HyperFrames CLI 插件|命令行预览与渲染|用 hyperframes 命令渲染这支视频
+plugins/hyperframes/hyperframes-registry|HyperFrames 组件注册|安装区块并接入合成|安装这个区块并接入时间线
+plugins/hyperframes/website-to-hyperframes|网站转视频|抓取网站生成 HyperFrames 视频|把这个网站变成一支宣传视频
+skills/hypit|Hypit 视频制作|用 Hypit 制作与生成视频|用 Hypit 做一支产品视频
+skills/i-have-adhd|ADHD 友好输出|先给行动、编号、控长度|用 ADHD 友好的方式讲这件事
+skills/idea-refine|创意打磨|把模糊想法收敛成方案|帮我把这个想法想清楚
+skills/image-enhancer|图像增强|提升截图与图片清晰度|把这张截图处理得更清晰
+skills/incremental-implementation|增量实现|小步可验证地交付|把这个改动拆成小步逐步完成
+skills/internal-comms|内部沟通|按公司格式写内部材料|写一份本周的状态报告
+skills/interview-me|需求访谈|一次一问挖出真实需求|先访谈我，弄清我到底要什么
+skills/invoice-organizer|发票整理|归集发票并自动重命名|整理这些发票并归档
+skills/langsmith-fetch|LangSmith 追踪|拉取执行追踪排查问题|拉一下这次运行的追踪记录
+skills/lead-research-assistant|潜在客户调研|找到高质量潜在客户|帮我调研一批潜在客户
+skills/manage-skills|技能库管理|安装与共享团队技能|把这个技能安装给团队
+skills/media-use|视频素材处理|找素材、配音与调色|给这支视频配乐和配音
+skills/meeting-insights-analyzer|会议洞察分析|分析会议录音的行为模式|分析这次会议的沟通问题
+skills/observability-and-instrumentation|可观测性改造|加日志、指标与追踪|给这个服务加上监控指标
+skills/patching-bugs|Bug 修复补丁|给出补丁与证据报告|修复这个 bug 并给出验证证据
+skills/performance-optimization|性能优化|优化前后端与数据库性能|这个页面加载太慢，帮我优化
+skills/planning-and-task-breakdown|任务拆解|把大任务拆成可执行清单|把这个需求拆成可执行的步骤
+skills/playwright|Playwright 浏览器自动化|从终端驱动真实浏览器|用 Playwright 自动填这个表单
+skills/ppt-master|PPT 生成|生成可编辑的演示文稿|把这份报告做成演示文稿
+skills/prompt-master|提示词生成|为 AI 工具写优化提示词|给这个任务写一条提示词
+skills/raffle-winner-picker|抽奖抽取|公平随机抽取获奖者|从这个名单里抽三个中奖者
+skills/receiving-code-review|接收代码评审|核实反馈后再生效|评审意见来了，帮我判断对错
+skills/remotion|Remotion 视频|用 React 逐帧渲染视频|用 Remotion 做一个片头
+skills/remotion-best-practices|Remotion 最佳实践|为 Remotion 任务选对流程|我要用 Remotion 做视频，先帮我选流程
+skills/remotion-captions|Remotion 字幕|转录并动画化字幕|给这支视频加字幕
+skills/remotion-create|Remotion 新建项目|创建新的 Remotion 视频|新建一个 Remotion 项目
+skills/remotion-docs|Remotion 文档|检索 Remotion 文档|查一下 Remotion 的这个 API
+skills/remotion-elements|Remotion 元素库|安装可复用的视频组件|装几套 Remotion 标题组件
+skills/remotion-interactivity|Remotion 交互编辑|让图层可在 Studio 编辑|把这个合成改成可编辑图层
+skills/remotion-license|Remotion 许可|查询许可条款与购买|Remotion 商用需要什么许可
+skills/remotion-maps|Remotion 地图动画|地图动画制作|做一个地图路线动画
+skills/remotion-markup|Remotion 标记规范|内容、动画与特效规范|按规范写这个合成的标记
+skills/remotion-multimedia|Remotion 多媒体|与 Mediabunny 交互|处理这支视频的音视频轨道
+skills/remotion-render|Remotion 渲染导出|导出视频、静帧与时间线|把这个合成渲染成 mp4
+skills/remotion-saas|Remotion 应用开发|用 Remotion 构建应用|做一个基于 Remotion 的剪辑应用
+skills/remotion-studio|Remotion Studio 预览|在 Studio 里预览视频|在 Studio 里预览这个合成
+skills/remotion-to-hyperframes|Remotion 转 HyperFrames|把视频代码迁移到 HyperFrames|把这段 Remotion 代码迁到 HyperFrames
+skills/remotion-upgrade|Remotion 升级|升级 Remotion 及依赖|把项目升级到最新 Remotion
+skills/requesting-code-review|发起代码评审|合并前验证工作成果|帮我发起一次代码评审
+skills/reverse-any-video|视频逆向重建|把视频重建为可编辑工程|把这条视频还原成可编辑工程
+skills/security-and-hardening|安全加固|防漏洞的代码加固|检查这个接口的安全风险
+skills/semgrep|Semgrep 安全扫描|规则化扫描代码安全问题|用 Semgrep 扫一遍这个仓库
+skills/sharp-edges|易错设计审查|找出危险的 API 与配置|审查这套 API 的易错点
+skills/shipping-and-launch|上线发布|上线清单与灰度回滚|帮我准备这次上线的检查清单
+skills/skill-share|技能分享|创建并分享技能到 Slack|把这个技能分享给团队
+skills/slack-gif-creator|Slack GIF 制作|制作适配 Slack 的 GIF|做一个 Slack 用的表情 GIF
+skills/slideshow|幻灯片演示|带演讲者模式的现场演示|把这个方案做成现场演示
+skills/source-driven-development|文档驱动开发|用官方文档支撑每个决定|按官方文档实现这个功能
+skills/spec-driven-development|规格驱动开发|编码前先写规格|先帮我写这份功能的规格说明
+skills/style-sampling|视频风格借鉴|按成熟风格做一集节目|照这个风格做一期节目
+skills/subagent-driven-development|子代理驱动开发|用子代理执行独立任务|把这几个独立任务交给子代理
+skills/supply-chain-risk-auditor|供应链风险审计|审查依赖的安全公告|审计这个项目的依赖风险
+skills/systematic-debugging|系统化调试|定位根因后再提修复|系统性排查这个 bug
+skills/tailored-resume-generator|定制简历|按职位描述定制简历|按这份 JD 改我的简历
+skills/template-skill|技能模板|新建技能的空白模板|用模板创建一个新技能
+skills/test-driven-development|测试驱动开发|先写测试再写实现|用 TDD 实现这个功能
+skills/theme-factory|主题工厂|给工件套用成套主题|给这份幻灯片套一个主题
+skills/twitter-algorithm-optimizer|推文算法优化|按推荐算法优化推文|帮我改写这条推文提高互动
+skills/unslop|去模板化设计|修掉 AI 感的界面细节|把这个页面的 AI 感去掉
+skills/using-agent-skills|技能使用指南|如何发现并调用技能|告诉我这个任务该用哪个技能
+skills/using-git-worktrees|Git 工作树|用 worktree 隔离开发|给这个功能开一个 worktree
+skills/using-superpowers|Superpowers 使用指南|技能查找与调用的总规则|按 Superpowers 规则开始这次任务
+skills/verification-before-completion|完成前验证|声明完成前先跑验证|在说完成之前把验证跑一遍
+skills/video-downloader|视频下载|下载 YouTube 视频|下载这条 YouTube 视频
+skills/webapp-testing|Web 应用测试|用 Playwright 测本地应用|测一下这个本地 Web 应用的流程
+skills/writing-plans|编写计划|把需求写成实施计划|把这份需求写成实施计划
+skills/writing-skills|编写技能|创建、修改与校验技能|帮我写一个新的技能
+plugins/visualize/visualize|可视化|在对话中画图与做交互工具|把这个原理画成可交互的图
+skills/.system/create-statusline|状态栏生成|配置终端底部状态栏|帮我配置 CLI 状态栏
+skills/.system/imagegen|图像生成|生成与编辑位图图像|画一张产品概念图
+skills/.system/openai-docs|OpenAI 文档|OpenAI API 入门答疑|OpenAI API 怎么接入
+skills/.system/review-agent|评审代理|对代码改动做只读评审|评审这批未提交的改动
+skills/.system/skill-creator|技能创建器|创建或更新技能|用技能创建器做一个新技能
+skills/.system/skill-installer|技能安装器|从精选列表安装技能|有哪些技能可以安装
+skills/codex-ppt|PPT 生成|从文章生成图片型 PPT|把这篇文章做成一套风格统一的 PPT
+skills/product-launch-ppt|产品发布会 PPT|按卖点做可编辑发布会页|根据这张产品图和一个卖点做一页发布会 PPT
+skills/web-motion-prompting|网页动效提示词|把动效想法写成可执行提示词|给这个按钮设计一个磁吸动效并给出实现方案
+plugins/superpowers/brainstorming|头脑风暴|先理清需求与设计再动手|在实现之前帮我把这个想法梳理成完整设计
+plugins/superpowers/dispatching-parallel-agents|并行派发代理|把独立任务分给多个代理|把这些互相独立的任务并行分发处理
+plugins/superpowers/executing-plans|执行实施计划|按检查点逐步执行书面计划|按这份实施计划的检查点开始执行
+plugins/superpowers/finishing-a-development-branch|收尾开发分支|决定如何整合已完成的工作|代码已完成，帮我决定并执行整合方式
+plugins/superpowers/receiving-code-review|接收代码评审|严谨核实评审意见再修改|收到这些评审意见，帮我核实并逐条处理
+plugins/superpowers/requesting-code-review|发起代码评审|合并前请评审代理检查|在合并前安排一次代码评审
+plugins/superpowers/subagent-driven-development|子代理驱动开发|每个任务派一个新代理实施|用子代理逐个任务地实施这份计划
+plugins/superpowers/systematic-debugging|系统化调试|先定位根因再提出修复|按系统化调试流程定位这个 bug 的根因
+plugins/superpowers/test-driven-development|测试驱动开发|先写测试再写实现|用 TDD 方式实现这个功能
+plugins/superpowers/using-git-worktrees|Git 工作树|用隔离工作区开展开发|用 git worktree 创建一个隔离的开发工作区
+plugins/superpowers/using-superpowers|Superpowers 入口|技能查找与调用的总规则|按 Superpowers 规则开始这次任务
+plugins/superpowers/verification-before-completion|完成前验证|先跑验证再声称完成|在声称完成前先运行验证并给出证据
+plugins/superpowers/writing-plans|编写实施计划|把需求拆成可执行计划|把这份需求写成可执行的实施计划
+plugins/superpowers/writing-skills|编写技能|创建并校验新技能|帮我按规范写一个新技能
