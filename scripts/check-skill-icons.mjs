@@ -85,6 +85,24 @@ function iconField(text, field) {
   return null;
 }
 
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+// 后端只接受 assets/ 下的相对路径，data: URL 会被拒收（日志：icon path must be
+// under assets/）并回落默认图标，所以 v4 遗留的 data: 图标一律算异常。
+function isDataUrl(value) {
+  return value.startsWith('data:');
+}
+
+// 自有图标必须是真 PNG：扩展名对了但内容不是 PNG，页面会显示裂图。
+function pngState(file) {
+  try {
+    const head = fs.readFileSync(file).subarray(0, PNG_SIGNATURE.length);
+    return head.equals(PNG_SIGNATURE) ? 'ok' : 'broken';
+  } catch {
+    return 'broken';
+  }
+}
+
 const rows = [];
 for (const target of collect()) {
   const yaml = path.join(target.dir, 'agents', 'openai.yaml');
@@ -98,14 +116,29 @@ for (const target of collect()) {
     rows.push({ key: target.key, icon: null, state: 'missing' });
     continue;
   }
+  if (isDataUrl(icon)) {
+    rows.push({ key: target.key, icon: icon.slice(0, 40) + '...', kind: 'data', state: 'bad-data' });
+    continue;
+  }
   const abs = path.resolve(target.dir, icon);
-  rows.push({ key: target.key, icon, state: fs.existsSync(abs) ? 'ok' : 'broken' });
+  if (!fs.existsSync(abs)) {
+    rows.push({ key: target.key, icon, kind: 'path', state: 'broken' });
+    continue;
+  }
+  // 前端把「assets/*.svg」当单色掩膜渲染（mask-image + currentColor），彩色圆角
+  // 底会被压成一整块纯色方块；PNG 走 <img> 彩色分支，后端也照收。
+  if (/(^|\/)codexzh-[a-z0-9-]+\.png$/i.test(icon)) {
+    rows.push({ key: target.key, icon, kind: 'path', state: pngState(abs) });
+    continue;
+  }
+  const masked = /(^|\/)codexzh-[a-z0-9-]+\.svg$/i.test(icon);
+  rows.push({ key: target.key, icon, kind: 'path', state: masked ? 'masked' : 'ok' });
 }
 
 const count = (state) => rows.filter((r) => r.state === state).length;
 const icons = new Map();
 for (const row of rows) {
-  if (!row.icon) continue;
+  if (!row.icon || row.kind === 'data') continue;
   icons.set(row.icon, (icons.get(row.icon) || 0) + 1);
 }
 const duplicates = [...icons.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]);
@@ -113,10 +146,13 @@ const duplicates = [...icons.entries()].filter(([, n]) => n > 1).sort((a, b) => 
 if (process.argv.includes('--json')) {
   process.stdout.write(JSON.stringify({ rows, duplicates }, null, 2) + '\n');
 } else {
-  console.log(`total=${rows.length} ok=${count('ok')} missing=${count('missing')} broken=${count('broken')} no-yaml=${count('no-yaml')}`);
+  console.log(`total=${rows.length} ok=${count('ok')} masked=${count('masked')} missing=${count('missing')} broken=${count('broken')} bad-data=${count('bad-data')} no-yaml=${count('no-yaml')}`);
   console.log(`distinct-icons=${icons.size}`);
-  for (const row of rows.filter((r) => r.state === 'missing' || r.state === 'broken')) {
+  for (const row of rows.filter((r) => ['masked', 'missing', 'broken', 'bad-data'].includes(r.state))) {
     console.log(`${row.state}: ${row.key} -> ${row.icon || '(none)'}`);
   }
   for (const [icon, n] of duplicates.slice(0, 12)) console.log(`shared-icon (${n}): ${icon}`);
 }
+
+const bad = rows.filter((r) => ['masked', 'missing', 'broken', 'bad-data'].includes(r.state)).length;
+if (bad > 0) process.exitCode = 1;

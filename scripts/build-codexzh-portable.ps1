@@ -14,7 +14,7 @@ if (-not (Test-Path -LiteralPath $src)) {
 }
 
 if ([string]::IsNullOrWhiteSpace($OutFile)) {
-    $OutFile = "D:\20日常辅助应用\2010AI类\201013Codex\CodexZH-portable（汉化包）v5.zip"
+    $OutFile = "D:\20日常辅助应用\2010AI类\201013Codex\CodexZH-portable（汉化包）v6.zip"
 }
 
 if (Test-Path -LiteralPath $OutFile) {
@@ -57,6 +57,15 @@ if (Test-Path -LiteralPath $iconDir) {
     Get-ChildItem -LiteralPath $iconDir -File -Filter "*.svg" |
         Sort-Object Name |
         ForEach-Object { $entries += "app\locale\icons\$($_.Name)" }
+}
+
+# 技能卡实际使用的是预渲染 PNG（scripts/gen-skill-icon-png.mjs 生成），
+# 安装端不跑 Chrome，所以必须随包分发，缺一个就会回落默认图标。
+$iconPngDir = Join-Path $src "app\locale\icons-png"
+if (Test-Path -LiteralPath $iconPngDir) {
+    Get-ChildItem -LiteralPath $iconPngDir -File -Filter "*.png" |
+        Sort-Object Name |
+        ForEach-Object { $entries += "app\locale\icons-png\$($_.Name)" }
 }
 
 $missing = @()

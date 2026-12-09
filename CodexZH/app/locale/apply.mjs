@@ -758,10 +758,31 @@ function applyPlugins(dict, write) {
 // 页面会统一回退成同一个橙紫色方块，看不出技能之间的差别。
 //
 // v4.1：skill-icons.json 是唯一图标词表（按路径键显式指定 + 正则规则兜底），
-// icons/*.svg 是随包分发的图标原文件。安装时把图标复制进技能目录
-// assets/codexzh-<name>.svg，只在字段缺失时补写，已有品牌图标一律保留。
+// icons/*.svg 是图标原文件，icons-png/*.png 是预渲染好的成品图标。安装时把
+// PNG 复制进技能目录 assets/codexzh-<name>.png，已有品牌图标一律保留。
 
-const ICON_DIR = path.join(HERE, 'icons');
+const ICON_PNG_DIR = path.join(HERE, 'icons-png');
+
+// 两条硬约束决定了技能图标只能用 PNG：
+//   1. 后端只认 assets/ 下的相对路径，data: URL 会被拒绝并回落到默认图标
+//      （日志：ignoring interface.icon_small: icon path must be under assets/）；
+//   2. 前端把「assets/*.svg」当单色掩膜（mask-image + currentColor）渲染，
+//      彩色圆角底会被压成一整块纯色方块。
+// .png 同时绕开这两点：后端照样接受，前端走 <img> 彩色分支。PNG 由
+// scripts/gen-skill-icon-png.mjs 预渲染后随包分发，安装端不需要 Chrome。
+const LEGACY_DATA_PREFIX = 'data:image/svg+xml;base64,';
+const LEGACY_MARKER = 'data-codexzh="skill"';
+
+/** v4 旧版把图标写成 data: URL，识别出来以便升级时覆盖 */
+function isLegacyOwnData(value) {
+  if (typeof value !== 'string' || !value.startsWith(LEGACY_DATA_PREFIX)) return false;
+  try {
+    const svg = Buffer.from(value.slice(LEGACY_DATA_PREFIX.length), 'base64').toString('utf8');
+    return svg.includes(LEGACY_MARKER);
+  } catch {
+    return false;
+  }
+}
 
 function loadIconRegistry() {
   const data = readJson(path.join(HERE, 'skill-icons.json'));
@@ -816,28 +837,28 @@ function resolveSkillIcon(reg, key) {
 }
 
 /** 图标是随包资源：内容相同就不重写，避免把自己的产物当成“原件”备份 */
-function writeAsset(dest, content) {
+function writeAsset(dest, buffer) {
   if (fs.existsSync(dest)) {
     let same = false;
     try {
-      same = fs.readFileSync(dest, 'utf8') === content;
+      same = fs.readFileSync(dest).equals(buffer);
     } catch {
       same = false;
     }
     if (same) return;
     backupFile(dest);
-    fs.writeFileSync(dest, content, 'utf8');
+    fs.writeFileSync(dest, buffer);
     markApplied(dest);
     return;
   }
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, content, 'utf8');
+  fs.writeFileSync(dest, buffer);
   recordCreated(dest);
 }
 
-// 自己写入的图标文件都叫 codexzh-<icon>.svg，与第三方品牌图标区分开，
-// 这样只有「我们自己的产物」会被升级或改名，品牌图标永远原样保留。
-const OWN_ICON = /^assets\/codexzh-([a-z0-9-]+)\.svg$/;
+// 自己写入的图标文件都叫 codexzh-<icon>.png（v4 历史版本是 .svg），与第三方
+// 品牌图标区分开，这样只有「我们自己的产物」会被升级或清理，品牌图标永不动。
+const OWN_ICON = /^assets\/codexzh-([a-z0-9-]+)\.(?:png|svg)$/;
 
 function applySkillIcons(reg, write) {
   const stats = {
@@ -866,7 +887,8 @@ function applySkillIcons(reg, write) {
     }
     const fields = readInterfaceFields(before);
     const own = OWN_ICON.exec(fields.icon_small || '');
-    if (fields.icon_small && !own) {
+    const legacy = isLegacyOwnData(fields.icon_small);
+    if (fields.icon_small && !own && !legacy) {
       // CodeQL、Remotion 等第三方品牌图标一律保留
       stats.brands++;
       continue;
@@ -874,22 +896,24 @@ function applySkillIcons(reg, write) {
 
     const { icon, color } = resolveSkillIcon(reg, target.key);
     stats.icons.add(icon);
-    const src = path.join(ICON_DIR, `${icon}.svg`);
+    const pngName = `${icon}-${String(color).replace('#', '').toLowerCase()}.png`;
+    const src = path.join(ICON_PNG_DIR, pngName);
     if (!fs.existsSync(src)) {
-      stats.missing.add(icon);
+      stats.missing.add(pngName);
       stats.errors++;
       continue;
     }
 
-    const rel = `assets/codexzh-${icon}.svg`;
-    const svg = fs.readFileSync(src, 'utf8').replace(/__COLOR__/g, color);
-    const assetPath = path.join(target.dir, 'assets', `codexzh-${icon}.svg`);
+    const png = fs.readFileSync(src);
+    const relIcon = `assets/codexzh-${icon}.png`;
+    const assetPath = path.join(target.dir, 'assets', `codexzh-${icon}.png`);
 
     const desired = [];
-    if (fields.icon_small !== rel) desired.push(['icon_small', rel]);
-    if (!fields.icon_large || OWN_ICON.test(fields.icon_large)) {
-      if (fields.icon_large !== rel) desired.push(['icon_large', rel]);
-    }
+    if (fields.icon_small !== relIcon) desired.push(['icon_small', relIcon]);
+    const largeIsOurs = !fields.icon_large
+      || OWN_ICON.test(fields.icon_large)
+      || isLegacyOwnData(fields.icon_large);
+    if (largeIsOurs && fields.icon_large !== relIcon) desired.push(['icon_large', relIcon]);
     const colorIsOurs = !fields.brand_color
       || paletteValues.has(String(fields.brand_color).toLowerCase());
     if (colorIsOurs && String(fields.brand_color || '').toLowerCase() !== color.toLowerCase()) {
@@ -906,7 +930,7 @@ function applySkillIcons(reg, write) {
 
     let assetStale = true;
     try {
-      assetStale = !fs.existsSync(assetPath) || fs.readFileSync(assetPath, 'utf8') !== svg;
+      assetStale = !fs.existsSync(assetPath) || !fs.readFileSync(assetPath).equals(png);
     } catch {
       assetStale = true;
     }
@@ -917,12 +941,16 @@ function applySkillIcons(reg, write) {
 
     if (write) {
       try {
-        writeAsset(assetPath, svg);
-        if (own && own[1] !== icon) {
-          try {
-            fs.unlinkSync(path.join(target.dir, 'assets', `codexzh-${own[1]}.svg`));
-          } catch {}
-        }
+        writeAsset(assetPath, png);
+        // 清掉本包历史遗留的图标文件（v4 的 .svg、改名前的 .png），品牌图标不动
+        try {
+          const assetsDir = path.join(target.dir, 'assets');
+          for (const name of fs.readdirSync(assetsDir)) {
+            if (name === `codexzh-${icon}.png`) continue;
+            if (!/^codexzh-[a-z0-9-]+\.(?:png|svg)$/.test(name)) continue;
+            fs.unlinkSync(path.join(assetsDir, name));
+          }
+        } catch {}
         if (result.changed) writeWithBackup(yamlFile, result.text);
       } catch {
         stats.errors++;

@@ -52,6 +52,12 @@
 - 构建并验证独立部署包 v5：D:\20日常辅助应用\2010AI类\201013Codex\CodexZH-portable（汉化包）v5.zip，142 个条目、149,682 字节，解压后 apply.mjs --status 通过；v1–v4 旧包已移入 artifacts/archive/packages/。
 - 定向检查全部通过：4 个 .mjs 通过 node --check；install.ps1、构建/部署/改名等 6 个 PowerShell 脚本通过语法解析；check-skill-localization.py 报告技能卡 172/172 ok、插件 79/79 zh、问题 0。
 
+- 2026-12-10 技能图标改为预渲染 PNG（v6）：定位到两个硬约束——后端只接受 assets/ 下的相对路径（data: URL 被拒收，日志 `ignoring interface.icon_small: icon path must be under assets/`），前端又把 `assets/*.svg` 当单色掩膜渲染（mask-image + currentColor），所以 v4 的彩色 SVG 和 v4 遗留的 data URL 都显示成整块纯色方块。
+- 新增 `scripts/gen-skill-icon-png.mjs`：用本机 Google Chrome 把 `icons/*.svg` 栅格化成 128x128 透明 PNG，输出 `CodexZH/app/locale/icons-png/<icon>-<颜色>.png`（当前 137 个，516,212 字节）；`apply.mjs` 部署为 `assets/codexzh-<icon>.png`，并清理本包历史的 `.svg`/改名前的 `.png`，第三方品牌图标不动。安装端不需要 Chrome。
+- 部署结果：`skill-icons: added=0 updated=149 kept=0 brand=23 errors=0 total=172`；`node scripts/check-skill-icons.mjs` 输出 `total=172 ok=172 masked=0 missing=0 broken=0 bad-data=0`；独立 app-server `skills/list` 返回 172 个技能，其中 149 个为 `codexzh-*.png`、23 个保留品牌路径，不再出现 `icon path must be under assets/` 告警。
+- 构建独立部署包 v6：`D:\20日常辅助应用\2010AI类\201013Codex\CodexZH-portable（汉化包）v6.zip`，279 个条目、688,197 字节；解压后含 137 个 PNG 与 115 个 SVG，`apply.mjs --status` 通过（kept=149 brand=23 errors=0）。
+- Ctrl+R 无反应的原因：该快捷键绑定的是 `reloadBrowserPage`（重新加载内置浏览器页面），只在右侧浏览器标签存在时才可用；应用窗口的 `Reload Window` 菜单项只在非正式构建出现（allowWindowReload = buildFlavor !== prod），快捷键写作 Command+Control+R，Windows 上没有 Command 键。刷新技能用 Ctrl+K 命令面板执行 “Force reload skills”，或完全退出 Codex 后重开。
+
 ## 常用命令
 
 ```powershell

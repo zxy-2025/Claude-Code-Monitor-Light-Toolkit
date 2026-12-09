@@ -57,9 +57,16 @@ for (const [key, title] of cards) {
   const text = fs.existsSync(yamlFile) ? fs.readFileSync(yamlFile, 'utf8') : '';
   const icon = yamlField(text, 'icon_small');
   const color = yamlField(text, 'brand_color');
-  const abs = icon ? path.resolve(dir, icon) : null;
-  const ok = abs && fs.existsSync(abs);
-  rows.push({ key, title, icon, color, src: ok ? `file:///${abs.replace(/\\/g, '/')}` : null });
+  const isData = icon.startsWith('data:');
+  const abs = icon && !isData ? path.resolve(dir, icon) : null;
+  const ok = isData || (abs && fs.existsSync(abs));
+  rows.push({
+    key,
+    title,
+    icon: isData ? `${icon.slice(0, 24)}...` : icon,
+    color,
+    src: ok ? (isData ? icon : `file:///${abs.replace(/\\/g, '/')}`) : null,
+  });
 }
 
 const cell = (row) => `
