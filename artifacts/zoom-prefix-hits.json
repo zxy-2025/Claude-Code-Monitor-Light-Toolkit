@@ -1,0 +1,152 @@
+[
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\contact-center\\android\\agents\\openai.yaml",
+    "prefix": "Zoom Contact Center SDK for Android. Use for native Android chat/video/ZVA/scheduled",
+    "joined": "Zoom Contact Center SDK for Android. Use for native Android chat/video/ZVA/scheduled callback integrations, campaign mode, service lifecycle, and rejoin handling.",
+    "zh": "Zoom Contact Center Android SDK，用于安卓原生聊天/视频/ZVA/预约"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\contact-center\\ios\\agents\\openai.yaml",
+    "prefix": "Zoom Contact Center SDK for iOS. Use for native iOS chat/video/ZVA/scheduled",
+    "joined": "Zoom Contact Center SDK for iOS. Use for native iOS chat/video/ZVA/scheduled callback integrations, app lifecycle bridging, rejoin flow, and callback handling.",
+    "zh": "Zoom Contact Center iOS SDK，用于 iOS 原生聊天/视频/ZVA/预约"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\contact-center\\web\\agents\\openai.yaml",
+    "prefix": "Zoom Contact Center SDK for Web. Use for web chat/video/campaign",
+    "joined": "Zoom Contact Center SDK for Web. Use for web chat/video/campaign embeds, engagement event handling, app-context integrations, and Smart Embed postMessage workflows.",
+    "zh": "Zoom Contact Center Web SDK，用于网页聊天/视频/营销活动"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\meeting-sdk\\android\\agents\\openai.yaml",
+    "prefix": "Zoom Meeting SDK for Android native apps. Use when embedding",
+    "joined": "Zoom Meeting SDK for Android native apps. Use when embedding Zoom meetings in Android with default/custom UI, PKCE + SDK auth, join/start flows, and Meeting SDK API integration.",
+    "zh": "Zoom Meeting SDK（安卓原生应用），用于嵌入 Zoom"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\meeting-sdk\\electron\\agents\\openai.yaml",
+    "prefix": "Zoom Meeting SDK for Electron desktop applications. Use when",
+    "joined": "Zoom Meeting SDK for Electron desktop applications. Use when embedding Zoom meetings in an Electron app with the Node addon wrapper, JWT auth, join/start flows, settings controllers, and raw data integration.",
+    "zh": "Zoom Meeting SDK（Electron 桌面应用），用于嵌入 Zoom"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\meeting-sdk\\ios\\agents\\openai.yaml",
+    "prefix": "Zoom Meeting SDK for iOS native apps. Use when embedding Zoom",
+    "joined": "Zoom Meeting SDK for iOS native apps. Use when embedding Zoom meetings in iOS with default/custom UI, PKCE + SDK auth, host start with ZAK, and mobile lifecycle handling.",
+    "zh": "Zoom Meeting SDK（iOS 原生应用），用于嵌入 Zoom"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\meeting-sdk\\linux\\agents\\openai.yaml",
+    "prefix": "Zoom Meeting SDK for Linux - C++ headless meeting bots with raw",
+    "joined": "Zoom Meeting SDK for Linux - C++ headless meeting bots with raw audio/video access, transcription, recording, and AI integration for server-side automation",
+    "zh": "Zoom Meeting SDK（Linux），构建可获取原始音视频的无界面会议机器人"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\meeting-sdk\\macos\\agents\\openai.yaml",
+    "prefix": "Zoom Meeting SDK for macOS native apps. Use when embedding Zoom",
+    "joined": "Zoom Meeting SDK for macOS native apps. Use when embedding Zoom meetings in macOS with default/custom UI, PKCE + SDK auth, host start/join flows, and desktop meeting feature controllers.",
+    "zh": "Zoom Meeting SDK（macOS 原生应用），用于嵌入 Zoom"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\meeting-sdk\\react-native\\agents\\openai.yaml",
+    "prefix": "Zoom Meeting SDK for React Native. Use when embedding Zoom meetings",
+    "joined": "Zoom Meeting SDK for React Native. Use when embedding Zoom meetings in React Native iOS/Android apps with @zoom/meetingsdk-react-native, JWT auth, join/start flows, platform setup, and native bridge troubleshooting.",
+    "zh": "Zoom Meeting SDK（React Native），用于嵌入 Zoom 会议"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\meeting-sdk\\unreal\\agents\\openai.yaml",
+    "prefix": "Zoom Meeting SDK for Unreal Engine wrapper integrations. Use",
+    "joined": "Zoom Meeting SDK for Unreal Engine wrapper integrations. Use when building Unreal projects that embed Zoom meetings with C++ and Blueprint wrappers, including wrapper-to-SDK mapping concerns.",
+    "zh": "Zoom Meeting SDK（Unreal Engine 封装集成），用于接入 Zoom"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\meeting-sdk\\web\\client-view\\agents\\openai.yaml",
+    "prefix": "Zoom Meeting SDK Web - Client View. Full-page Zoom meeting experience",
+    "joined": "Zoom Meeting SDK Web - Client View. Full-page Zoom meeting experience with the familiar Zoom interface. Uses ZoomMtg global singleton with callback-based API. Ideal for quick integration with minimal customization. Provides the same UI as Zoom Web Client.",
+    "zh": "Zoom Meeting SDK Web（Client View），整页式 Zoom 会议体验"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\meeting-sdk\\web\\component-view\\agents\\openai.yaml",
+    "prefix": "Zoom Meeting SDK Web - Component View. Embeddable Zoom meeting",
+    "joined": "Zoom Meeting SDK Web - Component View. Embeddable Zoom meeting components with Promise-based API for flexible integration. Ideal for React/Vue/Angular apps and custom layouts. Uses ZoomMtgEmbedded with async/await patterns and embeddable UI containers.",
+    "zh": "Zoom Meeting SDK Web（Component View），可嵌入的 Zoom 会议组件"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\meeting-sdk\\windows\\agents\\openai.yaml",
+    "prefix": "Zoom Meeting SDK for Windows - Native C++ SDK for embedding Zoom",
+    "joined": "Zoom Meeting SDK for Windows - Native C++ SDK for embedding Zoom meetings into Windows desktop applications. Supports custom UI architecture with raw video/audio data, headless bots, and deep integration with meeting features. Includes SDK architecture patterns and Windows message loop handling.",
+    "zh": "Zoom Meeting SDK（Windows），用于嵌入 Zoom 的原生 C++ SDK"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\video-sdk\\android\\agents\\openai.yaml",
+    "prefix": "Zoom Video SDK for Android native apps. Use when building custom",
+    "joined": "Zoom Video SDK for Android native apps. Use when building custom Android video experiences with full UI control, session tokens, raw media options, and event-driven participant state.",
+    "zh": "Zoom Video SDK（安卓原生应用），用于构建自定义视频应用"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\video-sdk\\flutter\\agents\\openai.yaml",
+    "prefix": "Zoom Video SDK for Flutter. Use when building custom video session",
+    "joined": "Zoom Video SDK for Flutter. Use when building custom video session apps in Flutter with flutter_zoom_videosdk, event-driven architecture, session lifecycle handling, and mobile platform integration patterns.",
+    "zh": "Zoom Video SDK（Flutter），用于构建自定义视频会话"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\video-sdk\\ios\\agents\\openai.yaml",
+    "prefix": "Zoom Video SDK for iOS native apps. Use when building custom",
+    "joined": "Zoom Video SDK for iOS native apps. Use when building custom iOS video sessions with full UI control, token-based session auth, and event-driven media/participant flows.",
+    "zh": "Zoom Video SDK（iOS 原生应用），用于构建自定义视频应用"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\video-sdk\\linux\\agents\\openai.yaml",
+    "prefix": "Zoom Video SDK for Linux - C++ headless bots, raw audio/video",
+    "joined": "Zoom Video SDK for Linux - C++ headless bots, raw audio/video capture/injection, Qt/GTK integration, Docker support",
+    "zh": "Zoom Video SDK（Linux），无界面机器人及原始音视频"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\video-sdk\\macos\\agents\\openai.yaml",
+    "prefix": "Zoom Video SDK for macOS native desktop apps. Use when building",
+    "joined": "Zoom Video SDK for macOS native desktop apps. Use when building custom macOS video sessions with native UI control, tokenized join, and desktop-oriented media/device workflows.",
+    "zh": "Zoom Video SDK（macOS 原生桌面应用），用于构建…"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\video-sdk\\react-native\\agents\\openai.yaml",
+    "prefix": "Zoom Video SDK for React Native. Use when building custom mobile",
+    "joined": "Zoom Video SDK for React Native. Use when building custom mobile video session experiences with @zoom/react-native-videosdk, event listeners, helper-based APIs, and backend JWT token flows.",
+    "zh": "Zoom Video SDK（React Native），用于构建自定义移动端视频应用"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\video-sdk\\unity\\agents\\openai.yaml",
+    "prefix": "Zoom Video SDK for Unity wrapper integrations. Use when building",
+    "joined": "Zoom Video SDK for Unity wrapper integrations. Use when building custom Unity-based video session experiences and mapping Unity scene/UI state to Video SDK events.",
+    "zh": "Zoom Video SDK（Unity 封装集成），用于构建…"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\video-sdk\\web\\agents\\openai.yaml",
+    "prefix": "Zoom Video SDK for Web - JavaScript/TypeScript integration for",
+    "joined": "Zoom Video SDK for Web - JavaScript/TypeScript integration for browser-based video sessions, real-time communication, screen sharing, recording, and live transcription",
+    "zh": "Zoom Video SDK（Web），JavaScript/TypeScript 集成"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\video-sdk\\windows\\agents\\openai.yaml",
+    "prefix": "Zoom Video SDK for Windows - C++ integration for video sessions,",
+    "joined": "Zoom Video SDK for Windows - C++ integration for video sessions, raw audio/video capture, screen sharing, recording, and real-time communication",
+    "zh": "Zoom Video SDK（Windows），用于视频会话的 C++ 集成"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\virtual-agent\\android\\agents\\openai.yaml",
+    "prefix": "Zoom Virtual Agent Android integration via WebView. Use for Java/Kotlin",
+    "joined": "Zoom Virtual Agent Android integration via WebView. Use for Java/Kotlin bridge callbacks, native URL handling, support_handoff relay, and lifecycle-safe embedding.",
+    "zh": "Zoom Virtual Agent 安卓集成（WebView），适用于 Java/Kotlin"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\virtual-agent\\ios\\agents\\openai.yaml",
+    "prefix": "Zoom Virtual Agent iOS integration via WKWebView. Use for Swift/Objective-C",
+    "joined": "Zoom Virtual Agent iOS integration via WKWebView. Use for Swift/Objective-C script injection, message handlers, support_handoff relay, and URL routing policies.",
+    "zh": "Zoom Virtual Agent iOS 集成（WKWebView），适用于 Swift/Objective-C"
+  },
+  {
+    "file": "~\\.tmp\\plugins\\plugins\\zoom\\skills\\virtual-agent\\web\\agents\\openai.yaml",
+    "prefix": "Zoom Virtual Agent SDK for web embeds. Use for campaign or entry",
+    "joined": "Zoom Virtual Agent SDK for web embeds. Use for campaign or entry ID chat launch, event-driven controls, user context updates, and CSP-safe deployment.",
+    "zh": "Zoom Virtual Agent Web SDK，用于营销活动或入口页嵌入"
+  }
+]

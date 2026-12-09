@@ -11,3 +11,11 @@ source/
 # The editable manual lives at the repository root, so the copies here are
 # share-only snapshots.
 交付物/
+
+# 本地排障草稿与临时数据，不入库。
+artifacts/_trash-*/
+artifacts/skill-test-home/
+artifacts/skill-translation-work/
+artifacts/_patch_probe*.txt
+artifacts/enc-test.txt
+artifacts/*.before-zoom.json

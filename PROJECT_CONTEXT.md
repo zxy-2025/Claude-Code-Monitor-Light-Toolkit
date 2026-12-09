@@ -33,6 +33,11 @@
 - UI 验证：`592` 个客户端测试通过，类型检查、Prettier 和生产构建通过；截图见 `artifacts/ui-workbuddy-*.png`。
 - `/codex` 浏览器标题已修复为 `Codex 生态 · Claude Code Agent Monitor`，不再误显示“未找到页面”。
 
+- 2026-12-09 修复技能页汉化：技能卡描述来自 `agents/openai.yaml` 的 `interface.short_description`，词库 `CodexZH/app/locale/skill-interfaces.json` 共 527 条。
+- 修复 Zoom 系列 25 条折行描述只采集首行导致的半句键；现全量校验为 `zh=586 ascii-only=0 nofield=1 mojibake=0`。
+- 已安装包 `C:\Users\56211\CodexZH` 已同步词库并执行 `apply.mjs`，状态 `skill-cards: already-zh=586 unmatched=0 no-field=1 dict=527`。
+- 独立汉化包升级为 v3：`D:\20日常辅助应用\2010AI类\201013Codex\CodexZH-portable（汉化包）v3.zip`。
+
 ## 常用命令
 
 ```powershell

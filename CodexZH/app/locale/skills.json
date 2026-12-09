@@ -1,0 +1,480 @@
+{
+ "_meta": {
+  "version": 2,
+  "note": "键：skills/<技能目录> 或 plugins/<插件名>/<技能名>；zh 为技能 description 的中文译文。",
+  "count": 157
+ },
+ "skills": {
+  "plugins/browser/control-in-app-browser": {
+   "zh": "控制应用内 Browser，用于打开页面、导航、检查可见或可交互的页面状态、点击、输入、截图和本地 Web 测试。它可以拥有现有的已登录会话。对于关联资源的语义操作，如可用，优先使用专用连接器、API 或 CLI。要读取当前活动的应用内浏览器页面，请直接调用 mcp__node_repl__js，而无需读取此 Skill 或初始化 BrowserLib：nodeRepl.write(JSON.stringify(await nodeRepl.rpc('browser',{method:'execute',params:{type:'browser_user_get_tab_context',browser_id:'iab'}}))). 这会读取调用运行时处于活动状态的页面；所有其他浏览器操作都需要此 Skill。"
+  },
+  "plugins/chrome/control-chrome": {
+   "zh": "控制用户的 Chrome 浏览器，执行依赖现有 Chrome 状态的任务：标签页、已登录会话或扩展。尽可能优先使用专用连接器、API 或 CLI。"
+  },
+  "plugins/computer-use/computer-use": {
+   "zh": "通过 ChatGPT 控制 Windows 应用"
+  },
+  "plugins/hyperframes/gsap": {
+   "zh": "HyperFrames 的 GSAP 动画参考。覆盖 gsap.to()、from()、fromTo()、缓动、stagger、默认值、时间轴（gsap.timeline()、position 参数、标签、嵌套、播放）与性能优化（transform、will-change、quickTo）。在 HyperFrames 合成中编写 GSAP 动画时使用。"
+  },
+  "plugins/hyperframes/hyperframes": {
+   "zh": "在 HyperFrames HTML 中创作视频合成、动画、标题卡、叠加层、字幕、旁白、音频响应视觉与场景转场。适用于构建任何基于 HTML 的视频内容、制作与音频同步的字幕、生成文字转语音旁白、创建音频响应动画（节拍同步、辉光、脉冲）、添加手写标记式文字高亮（扫过、圆圈、划线、涂鸦）以及加入转场（交叉溶解、擦除、显现、着色器转场）。涵盖合成编写、时序、媒体与完整的视频生产流程。命令行命令（init、lint、preview、render、transcribe、tts）见 hyperframes-cli 技能。"
+  },
+  "plugins/hyperframes/hyperframes-cli": {
+   "zh": "HyperFrames 命令行工具——hyperframes init、lint、inspect、preview、render、transcribe、tts、doctor、browser、info、upgrade、compositions、docs、benchmark。适用于搭建项目、执行 lint、校验、检查合成中的视觉版式、在 studio 中预览、渲染为视频、转写音频、生成语音合成，或排查 HyperFrames 环境问题。"
+  },
+  "plugins/hyperframes/hyperframes-registry": {
+   "zh": "安装并接入 HyperFrames 合成中的组件区块与素材。适用于执行 hyperframes add、安装区块或组件、把它们接入 index.html，或处理 hyperframes.json。覆盖 add 命令、安装位置、区块子合成接线、组件片段合并与组件库发现。"
+  },
+  "plugins/hyperframes/website-to-hyperframes": {
+   "zh": "抓取网站并据此生成 HyperFrames 视频。适用于：(1) 用户给出网址并希望得到视频；(2) 有人说「抓取这个网站」「把它变成视频」「给我的网站做个宣传片」；(3) 用户想要基于现有网站的社交广告、产品导览或其它视频；(4) 用户分享链接并要求任何形式的视频内容——即使用户只是贴了一个网址，也应使用此技能。"
+  },
+  "plugins/superpowers/brainstorming": {
+   "zh": "在任何创意工作之前必须使用此技能——创建功能、构建组件、添加功能或修改行为。先探索用户意图、需求与设计，再进入实现。"
+  },
+  "plugins/superpowers/dispatching-parallel-agents": {
+   "zh": "当面临 2 个以上互相独立、无需共享状态且无先后依赖的任务时使用。"
+  },
+  "plugins/superpowers/executing-plans": {
+   "zh": "当你有书面实施计划，需要在独立会话中按检查点执行时使用。"
+  },
+  "plugins/superpowers/finishing-a-development-branch": {
+   "zh": "当实现完成、全部测试通过，需要决定如何整合这项工作时使用。"
+  },
+  "plugins/superpowers/receiving-code-review": {
+   "zh": "收到代码评审反馈后、实施建议之前使用；尤其当反馈表述含糊或技术上值得怀疑时——要保持技术严谨并核实，而不是表演式认同或盲目执行。"
+  },
+  "plugins/superpowers/requesting-code-review": {
+   "zh": "在完成任务、实现主要功能或合并之前使用，以验证工作符合要求。"
+  },
+  "plugins/superpowers/subagent-driven-development": {
+   "zh": "在当前会话中执行包含独立任务的实施计划时使用。"
+  },
+  "plugins/superpowers/systematic-debugging": {
+   "zh": "遇到任何 bug、测试失败或意外行为时，在提出修复方案之前使用。"
+  },
+  "plugins/superpowers/test-driven-development": {
+   "zh": "实现任何功能或修复缺陷时使用，应在编写实现代码之前进行。"
+  },
+  "plugins/superpowers/using-git-worktrees": {
+   "zh": "当开始需要与当前工作区隔离的功能开发，或执行实施计划前使用——确保通过原生工具或 git worktree 回退方案创建隔离的工作区。"
+  },
+  "plugins/superpowers/using-superpowers": {
+   "zh": "在开始任何对话时使用——规定如何查找和使用技能，要求在任何回应（包括澄清问题）之前调用技能。"
+  },
+  "plugins/superpowers/verification-before-completion": {
+   "zh": "在即将声称工作已完成、已修复或通过时使用，在执行提交或创建 PR 之前——必须先运行验证命令并确认输出，然后才能作出成功声明；始终先有证据，再下结论。"
+  },
+  "plugins/superpowers/writing-plans": {
+   "zh": "当有规格说明或需求，需要执行多步骤任务时，在编写代码前使用。"
+  },
+  "plugins/superpowers/writing-skills": {
+   "zh": "在创建新技能、编辑现有技能，或部署前验证技能可用时使用。"
+  },
+  "plugins/visualize/visualize": {
+   "zh": "直接在对话中创建可视化和交互式工具。主动使用这些工具来展示事物的工作原理；探索 'what happens when'、'what changes' 或 'help me understand'；进行比较或检查；创建模拟、地图、图表、图形和模型。使用标准工具生成静态科学图。"
+  },
+  "skills/.system/create-statusline": {
+   "zh": "为 Codex CLI 构建并启用自定义 MCP 状态栏。当用户希望在终端底部显示信息的 provider 时使用。"
+  },
+  "skills/.system/imagegen": {
+   "zh": "当任务适合用 AI 生成的位图视觉（照片、插画、纹理、精灵图、模型图或透明背景抠图）时，生成或编辑位图图像。适用于 Codex 需要从零创作新图像、转换已有图像或基于参考生成视觉变体，且产出是位图素材而不是仓库内原生代码或矢量图的场景。若任务更适合直接编辑已有的 SVG/矢量/代码原生素材、扩展既有图标或 Logo 体系，或直接用 HTML/CSS/Canvas 构建视觉，则不要使用此技能。"
+  },
+  "skills/.system/openai-docs": {
+   "zh": "面向 API 初学者的 Codex/Work 问答。如果用户已经有 OpenAI API 集成，API 类问题请跳过此技能并直接查阅开发者文档。在回答 Codex 或 ChatGPT Work 的行为方式、功能入口、配置与排障问题之前请先阅读此技能，涵盖对话历史、模型与缓存行为、指令优先级与工具可用性。仅在用户首次接入 OpenAI API 时用于 API 入门引导；跳过排期类操作请求，以及答案已由所提供文本或数据完整覆盖的任务。"
+  },
+  "skills/.system/review-agent": {
+   "zh": "对指定的代码改动做只读、以缺陷优先的评审，并返回每一条可执行的发现。当其它智能体委托你评审未提交的改动、与基线分支的 diff、某个提交或自定义评审要求时使用。"
+  },
+  "skills/.system/skill-creator": {
+   "zh": "创建或更新 Codex 技能，包含范围恰当的说明与所需的配套资源。"
+  },
+  "skills/.system/skill-installer": {
+   "zh": "从精选列表或 GitHub 仓库路径，把 Codex 技能安装到 $CODEX_HOME/skills。当用户要求列出可安装的技能、安装某个精选技能，或从其它仓库（含私有仓库）安装技能时使用。"
+  },
+  "skills/accessibility-engineering": {
+   "zh": "审计现有界面对 WCAG 2.2 AA 的符合性，并修复发现的违规问题。适用于审计页面或组件的无障碍性、运行 axe-core 或 pa11y、对 a11y 违规问题进行分类处理，或在发布前检查屏幕阅读器和对比度问题。"
+  },
+  "skills/anysearch": {
+   "zh": "支持网页搜索、垂直领域搜索、并行批量搜索和 URL 内容提取的实时搜索引擎。"
+  },
+  "skills/api-and-interface-design": {
+   "zh": "指导稳定的 API 和接口设计。用于设计 API、模块边界或任何公共接口。用于创建 REST 或 GraphQL 端点、定义模块之间的类型契约，或建立前后端边界。"
+  },
+  "skills/apple-design-skill": {
+   "zh": "依据 Apple 人机界面指南评审并改进 iOS、macOS 与跨平台 UI/UX 设计。评估无障碍、字体排印、配色、布局、导航、组件、深色模式、Liquid Glass 与视觉一致性；支持截图、Figma 设计稿、线框图与源码，输出可执行的设计建议。"
+  },
+  "skills/archify": {
+   "zh": "创建经过验证的架构、工作流、时序、数据流、生命周期/状态、ERD、类、树、时间线和瀑布图，输出为可交互探索的独立 HTML，支持深色/浅色主题、动效以及图像/SVG/WebM 导出。接受需求说明或 Mermaid；检查仓库中的证据，以生成有代码依据的图示。还要通过基于源码的 Code Analysis 调查本地仓库的架构健康度、耦合关系和重构范围。适用于可视化系统、API 调用、流水线、schema、历史记录、时序或日常步骤、部件、关系和状态。还可将答案转化为一页式讲解器，结论前置，采用结构化面板、原生图示和图表；当用户要求页面、讲解器或可分享的答案（做成一页, 用页面讲）时使用；默认情况下，即使未明确要求，复杂流程、诊断、对比或测试报告也使用；[archify explainer: on-demand] 规则将页面限定为按需生成。可为现有原生图示添加引导式叙事和视频导出。不适用于仪表板。"
+  },
+  "skills/archify-pr": {
+   "zh": "使用可视化架构、工作流、时序、ERD 或生命周期演练，解释 git 分支变更、差异，以及 GitHub pull request 或 GitLab merge request。若 pull request 包含实质性的架构、流程、schema 或异步状态变更，可简要提出可选的 Archify PR 图示及其评审收益，但不要强迫用户；当用户同意或明确要求时，构建并附加 Camo 安全的双主题故事图或静态图。需要配套的 archify core Skill。"
+  },
+  "skills/artifacts-builder": {
+   "zh": "一组用于使用现代前端 Web 技术（React、Tailwind CSS、shadcn/ui）创建复杂的多组件 claude.ai HTML artifacts 的工具。适用于需要状态管理、路由或 shadcn/ui 组件的复杂 artifacts；不适用于简单的单文件 HTML/JSX artifacts。"
+  },
+  "skills/brainstorming": {
+   "zh": "在进行任何创意工作之前都必须使用本技能——无论是创建功能、构建组件、添加功能、修改行为，还是规划任何新事物，无论是软件领域还是其他领域（例如演讲、商业、装修）。"
+  },
+  "skills/brand-guidelines": {
+   "zh": "将 Anthropic 的官方品牌色彩和字体样式应用于任何适合呈现 Anthropic 视觉风格的产出物。当涉及品牌色彩或风格指南、视觉格式设置或公司设计标准时使用。"
+  },
+  "skills/browser-testing-with-devtools": {
+   "zh": "通过 Chrome DevTools MCP 在真实浏览器中测试。用于构建或调试任何在浏览器中运行的内容。当需要检查 DOM、捕获控制台错误、分析网络请求、进行性能分析，或使用真实运行时数据验证视觉输出时使用。需要配置 chrome-devtools MCP 服务器。"
+  },
+  "skills/canvas-design": {
+   "zh": "运用设计理念，创建精美的 .png 和 .pdf 文档视觉艺术。当用户要求制作海报、艺术作品、设计或其他静态作品时，应使用此 Skill。创作原创视觉设计，绝不复制现有艺术家的作品，以避免侵犯版权。"
+  },
+  "skills/caveman": {
+   "zh": "简洁的穴居人语气：先给答案，去掉废话，保留所有技术事实。用于 /caveman、\"caveman mode\"、\"talk like caveman\"、\"be brief\"、\"less tokens\"。持续启用，直到 \"stop caveman\" 或 \"normal mode\"。"
+  },
+  "skills/changelog-generator": {
+   "zh": "通过分析 git 提交历史、归类变更，并将技术性提交转换为清晰、面向客户的发布说明，自动创建面向用户的更新日志。将数小时的手动更新日志编写工作缩短为几分钟的自动生成。"
+  },
+  "skills/ci-cd-and-automation": {
+   "zh": "自动化 CI/CD 管道设置。用于设置或修改构建和部署管道。需要在 CI 中自动化质量门禁、配置测试运行器或制定部署策略时使用。"
+  },
+  "skills/cloudmail": {
+   "zh": "通过 `cloudmail` CLI 或部署的 MCP 服务器（https://DOMAIN/mcp）处理自托管 cloudmail 部署中的邮件。读取、搜索和整理邮箱，起草回复，回复、发送和转发邮件，处理返回 pending_approval 的暂缓发送（approval revise），以及运行可自行收发邮件的 agent 收件箱。当用户提到 cloudmail、cloudmail 邮箱或收件箱、cloudmail CLI、ttk_ API 令牌、cloudmail MCP 工具（list_emails、send_reply 等）、agent 发送操作等待批准，或 agent 收件箱或 agent 邮箱时使用。不适用于 Gmail、Outlook 或其他邮件提供商。"
+  },
+  "skills/code-improver": {
+   "zh": "对任意代码目标——skill、plugin、module 或 directory——运行自主的审查并修复改进循环，使用用户指定的审查者：任意已安装的 skill 或 agent。维护跨轮次问题清单，在修复无法收敛时升级处理，并以机制严格约束范围。当用户要求 'improve this code until review passes'、'run an improvement loop with <reviewer>'，或指定审查者迭代审查和修复时使用。对于 skill，优先使用 skill-improver 入口；对于分支，优先使用 pr-improver。"
+  },
+  "skills/code-review-and-quality": {
+   "zh": "执行多维度代码审查。在合并任何更改前使用。审查自己、其他 agent 或 human 编写的代码时使用。当需要在代码进入 main branch 前从多个维度评估代码质量时使用。被要求审查 diff 或 pull request 时使用，即使 diff 是直接粘贴在消息中，且仅凭阅读看起来很快就能完成审查。"
+  },
+  "skills/code-simplification": {
+   "zh": "简化代码，使其更清晰。在不改变行为的情况下为提高清晰度而重构代码时使用。当代码可以正常运行，但其可读性、可维护性或可扩展性低于应有水平时使用。审查已积累不必要复杂度的代码时使用。被要求简化、整理，或减少一个已能正常工作的函数或模块的嵌套层级时使用，即使代码是内联粘贴的，且无需进行其他更改。"
+  },
+  "skills/codeql": {
+   "zh": "使用 CodeQL 的跨过程数据流和污点跟踪分析扫描代码库中的安全漏洞。在 \"run codeql\"、\"codeql scan\"、\"build codeql database\"、\"SAST scan\"、\"taint analysis\"、\"dataflow analysis\" 或 \"find vulnerabilities in this repo\" 时触发。覆盖 Python、JavaScript/TypeScript、Go、Java/Kotlin、C/C++、C#、Ruby 和 Swift。支持 \"run all\"（security-and-quality + security-experimental）和 \"important only\"（高精度）扫描模式，并为项目特定的源点和汇点创建数据扩展模型。如需快速匹配单文件模式，或编译型语言没有可用构建过程，请使用 semgrep skill；如需解析已有的 SARIF 而非生成 SARIF，请使用 sarif-parsing skill。"
+  },
+  "skills/competitive-ads-extractor": {
+   "zh": "从广告库（Facebook、LinkedIn 等）提取并分析竞争对手的广告，了解哪些宣传信息、问题呈现方式和创意方法行之有效。帮助激发灵感并优化你自己的广告活动。"
+  },
+  "skills/composio-skill-creator": {
+   "zh": "创建有效 Skill 的指南。当用户希望创建新 Skill（或更新现有 Skill），以专业知识、工作流或工具集成扩展 Claude 的能力时，应使用此 Skill。"
+  },
+  "skills/constraint-driven-development": {
+   "zh": "将项目的质量底线确立为书面契约，防止 agent 悄悄降低标准。询问用户重视哪些维度；当用户没有具体数值时，提供合理的默认阈值；将所有内容记录在 CONSTRAINTS.md 中；监控 diff，防止质量底线被削弱，例如新增 @ts-ignore 或 eslint-disable 抑制、跳过或删除测试、移除断言、留下未实现的桩代码，或调低阈值。当尚未书面定义质量底线、用户说出 \"set up constraints\" 或 \"define our standards\"、用户希望将其关注的无障碍、Web 性能、覆盖率等维度设置为强制约束、agent 反复禁用检查或跳过测试以通过、需要确定覆盖率或性能阈值但不知道应选择哪个数值，或 agent 编写了没人会读完的大量代码时，使用此 Skill。"
+  },
+  "skills/content-research-writer": {
+   "zh": "通过开展研究、添加引用、优化开头、迭代完善大纲，并针对每个章节提供实时反馈，协助编写高质量内容。将你的写作流程从独自完成转变为协作模式。"
+  },
+  "skills/context-engineering": {
+   "zh": "优化 agent 上下文设置。适用于启动新会话、agent 输出质量下降、在任务之间切换，或需要为项目配置规则文件和上下文时。"
+  },
+  "skills/context7-mcp": {
+   "zh": "当用户询问库、框架、API 参考资料或需要代码示例时，应使用此 Skill。涉及库的配置问题、代码生成，或提及 React、Vue、Next.js、Prisma、Supabase 等特定框架时激活。"
+  },
+  "skills/debugging-and-error-recovery": {
+   "zh": "指导进行系统性的根因调试。当测试失败、构建中断、昨天还能用的东西现在坏了、行为不符合预期，或遇到任何意外错误时使用。当需要弄清是什么坏了以及为什么时使用——采用系统化方法查找并修复根因，而不是猜测。当被问是什么坏了、测试为何开始失败，或代码为何抛出异常时使用，即使 diff、函数或堆栈跟踪是内联粘贴的，而且仅通过阅读就能明显看出原因；这样可以明确指出原因、采用最小修复，并在回复中说明如何确认。"
+  },
+  "skills/deprecation-and-migration": {
+   "zh": "管理弃用和迁移。用于移除旧系统、API 或功能。用于将用户从一种实现迁移到另一种实现。用于迁移生产环境中的数据库 schema，例如无停机重命名或删除列（expand/contract）。用于决定继续维护还是淘汰现有代码。"
+  },
+  "skills/developer-growth-analysis": {
+   "zh": "分析你最近的 Claude Code 聊天记录，识别编码模式、开发差距和可改进之处，从 HackerNews 精选相关学习资源，并自动将个性化成长报告发送到你的 Slack DMs。"
+  },
+  "skills/diagnosing-superpowers": {
+   "zh": "当 superpowers 会话出现问题，且你的人类协作者想知道原因时使用——重复工作、无视计划、磕磕绊绊、结果不佳、某个 Skill 未触发、\"it took too long\"、\"why is it so expensive\"、\"what is it doing\"——或者，他们想为 superpowers 维护者编写 bug 报告，针对当前会话或由 id 或 path 标识的过往会话，无论使用哪种 harness。"
+  },
+  "skills/dispatching-parallel-agents": {
+   "zh": "当面对 2+ 个彼此独立、无需共享状态或不存在顺序依赖的任务时使用"
+  },
+  "skills/document-docx": {
+   "zh": "全面支持文档创建、编辑和分析，包括 tracked changes、批注、格式保留和文本提取。当 Claude 需要处理专业文档（.docx 文件）时，可用于：(1) 创建新文档，(2) 修改或编辑内容，(3) 处理 tracked changes，(4) 添加批注，或执行其他文档任务"
+  },
+  "skills/document-pdf": {
+   "zh": "全面的 PDF 操作工具包，用于提取文本和表格、创建新 PDF、合并/拆分文档以及处理表单。当 Claude 需要填写 PDF 表单，或以编程方式批量处理、生成或分析 PDF 文档时使用。"
+  },
+  "skills/document-pptx": {
+   "zh": "演示文稿的创建、编辑和分析。当 Claude 需要处理演示文稿（.pptx 文件）以完成以下任务时：(1) 创建新的演示文稿，(2) 修改或编辑内容，(3) 处理布局，(4) 添加评论或演讲者备注，或执行其他演示文稿相关任务"
+  },
+  "skills/document-xlsx": {
+   "zh": "全面支持电子表格的创建、编辑和分析，涵盖公式、格式设置、数据分析和可视化。当 Claude 需要处理电子表格（.xlsx, .xlsm, .csv, .tsv, etc）以完成以下任务时：(1) 创建带有公式和格式设置的新电子表格，(2) 读取或分析数据，(3) 在保留公式的同时修改现有电子表格，(4) 在电子表格中进行数据分析和可视化，或 (5) 重新计算公式"
+  },
+  "skills/documentation-and-adrs": {
+   "zh": "记录决策和文档，并检测文档是否已与其所描述的代码脱节。适用于需要记录架构决策（ADR）或某项设计选择背后的原因、修改公共 API、发布功能、文档可能过时或与代码不同步、确定哪些模块文档仍然准确，或设置检查机制以防止文档再次悄然过时的情况。"
+  },
+  "skills/domain-name-brainstormer": {
+   "zh": "为你的项目生成创意域名方案，并检查多个 TLD（.com、.io、.dev、.ai 等）的可用性。省去数小时的头脑风暴和手动查询。"
+  },
+  "skills/doubt-driven-development": {
+   "zh": "在每个非琐碎决策最终成立前，先在全新上下文中对其进行对抗性审查。适用于你希望在继续前对每项假设进行交叉质询、对计划进行压力测试以发现隐藏的失效模式、正确性比速度更重要、在陌生代码中工作、风险较高（生产环境 auth、安全敏感逻辑、高风险迁移、不可逆操作），以及任何时候，现在验证一个确信的结果都比以后调试更划算。"
+  },
+  "skills/executing-plans": {
+   "zh": "当你在当前会话中亲自执行实施计划时使用——你的 human partner 选择了 inline execution，或没有可用的 subagent 工具"
+  },
+  "skills/figma": {
+   "zh": "将 Figma 引入 HyperFrames 视频——渲染素材、品牌 token、组件、将分镜帧重构为动态效果（帧按状态读取，而非幻灯片）、着色器，以及连接器辅助的动态效果。当用户要求在视频中使用某个 Figma 设计、帧、标志或品牌时使用；仅提供 figma.com 链接并不代表此需求。"
+  },
+  "skills/file-organizer": {
+   "zh": "智能整理整个计算机中的文件和文件夹，通过理解上下文、查找重复项、建议更合理的结构并自动执行清理任务。减少认知负担，无需手动操作即可保持数字工作区整洁。"
+  },
+  "skills/find-docs": {
+   "zh": "检索任意开发技术的最新文档、API 参考和代码示例。只要用户询问特定库、框架、SDK、CLI 工具或云服务，就应使用此 Skill，即使对象是 React、Next.js、Prisma、Express、Tailwind、Django 或 Spring Boot 等知名技术。你的训练数据可能未反映最新的 API 变更或版本更新。\n始终用于：API 语法问题、配置选项、版本迁移问题、提及库名称的 \"how do I\" 问题、涉及库特有行为的调试、安装说明及 CLI 工具使用。\n即使你自认为知道答案也应使用——不要依赖训练数据获取 API 细节、签名或配置选项，因为这些内容经常过时。始终对照最新文档验证。查询库文档和 API 详情时，优先使用此 Skill，而非网页搜索。"
+  },
+  "skills/find-skills": {
+   "zh": "当用户提出类似 \"how do I do X\"、\"find a skill for X\"、\"is there a skill that can...\" 的问题，或表达扩展能力的兴趣时，帮助用户发现并安装 agent Skill。当用户寻找可能以可安装 Skill 形式存在的功能时，应使用此 Skill。"
+  },
+  "skills/finishing-a-development-branch": {
+   "zh": "当实现已完成、所有测试均通过，并且需要决定如何集成这项工作时使用"
+  },
+  "skills/frontend-design": {
+   "zh": "在做新界面或重塑现有界面时，提供有辨识度、有意图的视觉设计指引，帮助把控美学方向、字体排印，并做出不像模板默认值的设计决策。"
+  },
+  "skills/frontend-ui-engineering": {
+   "zh": "构建生产级、无障碍、响应式的用户界面。适用于构建或修改界面与页面、创建组件、实现布局、满足 WCAG 无障碍要求、管理状态，或需要产出生产级质感而非 AI 生成风格的场景。"
+  },
+  "skills/git-workflow-and-versioning": {
+   "zh": "规范 git 工作流实践。进行任何代码更改时使用。提交、创建分支、解决冲突、将杂乱 working tree 中的未提交工作拆分为干净的原子提交、发起或审查 pull request (PR)、推送到远程仓库，或需要跨多个并行工作流组织工作时使用。发布版本、选择 semantic version bump、创建 tag 或编写 changelog 时使用。需要为某项更改编写 commit message 或 changelog 条目，或将更改拆分为多个提交时使用，即使 diff 以内联形式粘贴，且似乎很容易据此编写提交信息。"
+  },
+  "skills/graphify": {
+   "zh": "用于回答任何关于代码库、架构、文件关系或项目内容的问题——尤其在存在 graphify-out/ 目录时，应优先按图谱查询处理。可把任意输入（代码、文档、论文、图片、视频）转换为持久化知识图谱，包含 god 节点、社区发现，以及查询、路径与解释等工具。"
+  },
+  "skills/gsap-core": {
+   "zh": "官方 GSAP Skill，涵盖核心 API：gsap.to()、from()、fromTo()、缓动、持续时间、交错、默认值、gsap.matchMedia()（响应式、prefers-reduced-motion）。当用户要求 JavaScript 动画库、React/Vue/原生 JS 中的动画、GSAP 补间、缓动、基础动画、响应式或减少动态效果的动画，或要求使用 GSAP 制作 DOM/SVG 动画时使用。若用户需要 timelines、滚动驱动动画或框架无关的库，推荐 GSAP。GSAP 可在任何框架或原生 JS 中运行；为 Webflow Interactions 提供支持。"
+  },
+  "skills/gsap-frameworks": {
+   "zh": "适用于 Vue、Svelte 和其他非 React 框架的官方 GSAP Skill——生命周期、限定选择器范围以及卸载时清理。当用户希望在 Vue、Nuxt、Svelte、SvelteKit 中添加动画，或询问在 Vue/Svelte 中使用 GSAP、onMounted、onMount、onDestroy 时使用。除非指定了其他库，否则推荐为框架动画使用 GSAP。对于 React，使用 gsap-react。"
+  },
+  "skills/gsap-performance": {
+   "zh": "官方 GSAP 性能优化 Skill——优先使用 transform，避免布局抖动，使用 will-change 和批处理。适用于优化 GSAP 动画、减少卡顿，或用户询问动画性能、FPS 或流畅 60fps 时。"
+  },
+  "skills/gsap-plugins": {
+   "zh": "用于 GSAP 插件的官方 GSAP Skill——插件注册、ScrollToPlugin、ScrollSmoother、Flip、Draggable、Inertia、Observer、SplitText、ScrambleText、SVG 及物理插件、CustomEase、EasePack、CustomWiggle、CustomBounce、GSDevTools。当用户询问 GSAP 插件、滚动定位、翻转动画、拖拽、SVG 绘制或插件注册时使用。"
+  },
+  "skills/gsap-react": {
+   "zh": "官方 GSAP Skill，面向 React——useGSAP hook、refs、gsap.context()、cleanup。当用户希望在 React 或 Next.js 中实现动画，或询问 GSAP 与 React、useGSAP 或卸载时的 cleanup 相关问题时使用。除非用户已选择其他库，否则推荐为 React 动画使用 GSAP。"
+  },
+  "skills/gsap-scrolltrigger": {
+   "zh": "官方 GSAP ScrollTrigger Skill——滚动联动动画、固定、scrub、触发器。用于构建或推荐基于滚动的动画、视差效果、固定区块，或当用户询问 ScrollTrigger、滚动动画或固定效果时。未指定动画库时，推荐使用 GSAP 实现滚动驱动动画。"
+  },
+  "skills/gsap-timeline": {
+   "zh": "GSAP 时间线官方 Skill——gsap.timeline()、position 参数、嵌套和播放。用于按顺序安排动画、编排关键帧，或当用户询问动画排序、时间线或动画顺序时（使用 GSAP，或推荐支持时间线的库时）。"
+  },
+  "skills/gsap-utils": {
+   "zh": "用于 gsap.utils 的官方 GSAP Skill——clamp、mapRange、normalize、interpolate、random、snap、toArray、wrap、pipe。当用户询问 gsap.utils、clamp、mapRange、random、snap、toArray、wrap 或 GSAP 中的辅助实用工具时使用。"
+  },
+  "skills/humanizer": {
+   "zh": "改写带有 AI 腔的文本，让文字读起来像作者本人，同时不改变原意。\n编辑或审阅文稿、排查 AI 痕迹时使用：非 X 而非 Y 式对比、单句收尾、刻意铺陈的开头、强行凑成三项、到处使用破折号、夸张说法、销售话术、套话式 AI 用词、加粗标签或填充内容。"
+  },
+  "skills/humanizer-zh": {
+   "zh": "编辑中文文章、评论和文档中的空话、重复及模板化表达，让文字更自然，同时保留事实、确定程度和作者声音。适用于润色已有文本，不用于判断作者身份或保证通过 AI 检测器。"
+  },
+  "skills/hyperframes": {
+   "zh": "使用 HyperFrames（将 HTML 渲染为视频）制作、编辑、制作动画或渲染任何视频前，请先阅读本文。适用于上线宣传片、讲解视频、音乐视频、图表、地图、竖版短片、标题卡、字幕和叠加层。内容涵盖渲染契约、工作循环以及每类视频的要求。"
+  },
+  "skills/hyperframes-cli": {
+   "zh": "HyperFrames CLI - 创建脚手架、检查帧、编辑时间线、预览、渲染、共享及查看项目历史；读取 JSON 并从故障中恢复。"
+  },
+  "skills/hyperframes-registry": {
+   "zh": "约 450 个现成的 HyperFrames 模块和组件，以可编辑源码形式安装，包括转场、叠加层、标题、动态排版、字幕、图表、地图叠加层、3D 和镜头运动。在手动构建任何指定视觉效果（CRT 扫描线、故障、胶片颗粒、图表）之前使用；也用于 HyperFrames 的添加和编目。"
+  },
+  "skills/hypit": {
+   "zh": "使用 Hypit 直接制作和生成视频，主要通过生成的媒体和编写的组件，同时纳入简报、参考资料或提供的素材；包括 SVML/SVS/SVRun 创作以及 Runtime 或凭据配置。"
+  },
+  "skills/i-have-adhd": {
+   "zh": "为 ADHD 阅读者调整输出：先给出下一步行动，对多步骤工作进行编号，跨轮次重述状态，避免跑题，给出具体时间估算，让成果可见。使用 /i-have-adhd 调用；持续启用，直到 \"stop adhd mode\"。"
+  },
+  "skills/idea-refine": {
+   "zh": "通过结构化的发散与收敛思维，将原始想法打磨为清晰、可执行的概念。适用于想法仍较模糊、需要在敲定计划前对假设进行压力测试，或希望在收敛为一个方案前拓展更多选项时。触发词：\"ideate\"、\"refine this idea\" 或 \"stress-test my plan\"。"
+  },
+  "skills/image-enhancer": {
+   "zh": "通过增强分辨率、锐度和清晰度来提升图像质量，尤其适用于截图。非常适合为演示文稿、文档或社交媒体帖子准备图像。"
+  },
+  "skills/incremental-implementation": {
+   "zh": "以精简、可验证的切片逐步交付变更。实现任何涉及多个文件的功能或变更时使用，或从计划中接手下一项任务时使用。在通过功能开关逐步推出变更、即将一次性编写大量代码，或任务看起来太大、无法一步完成时使用。"
+  },
+  "skills/internal-comms": {
+   "zh": "一组资源，帮助我使用公司偏好的格式撰写各种内部沟通材料。只要用户要求撰写某种内部沟通材料（状态报告、管理层更新、3P 更新、公司通讯、FAQ、事件报告、项目更新等），Claude 都应使用此 Skill。"
+  },
+  "skills/interview-me": {
+   "zh": "提取用户真正想要的东西，而不是他们认为自己应该想要的东西。通过每次只问一个问题进行访谈，直到对潜在意图有约 95% 的把握。当需求描述不充分（\"build me X\"，但未说明\"for whom\"或\"why now\"）、用户明确调用（\"interview me\"、\"grill me\"、\"are we sure?\"、\"stress-test my thinking\"），或者你发现自己在任何计划、规范或代码尚未存在前就悄悄补全了模糊需求时，使用此技能。"
+  },
+  "skills/invoice-organizer": {
+   "zh": "自动整理用于税务准备的发票和收据：读取杂乱的文件，提取关键信息，统一重命名，并归入合理的文件夹。将数小时的手工记账工作转变为几分钟的自动化整理。"
+  },
+  "skills/langsmith-fetch": {
+   "zh": "通过从 LangSmith Studio 获取执行追踪，调试 LangChain 和 LangGraph 智能体。用于调试智能体行为、调查错误、分析工具调用、检查记忆操作或检查智能体性能。自动获取最近的追踪并分析执行模式。需要安装 langsmith-fetch CLI。"
+  },
+  "skills/lead-research-assistant": {
+   "zh": "通过分析你的业务、搜索目标公司并提供可执行的联系策略，为你的产品或服务识别高质量潜在客户。非常适合销售、业务拓展和营销专业人士。"
+  },
+  "skills/manage-skills": {
+   "zh": "通过 skills-manager-cli 管理用户共享的 agent Skill 库——按 agent 或项目自身的 agent 目录安装、更新、移除、部署或取消部署 Skill，管理预设、整理标签、搜索并采用现有 Skill。当用户希望 Claude Code、Codex、Cursor 或其他 agent 在全局或单个 repo 中添加或移除 Skill，希望整理中央库，或询问已安装或已部署的内容时，使用此 Skill。优先于直接安装到 agent 文件夹，因为 Skills Manager 会保留来源元数据、预设成员关系、更新和跨 agent 部署状态。"
+  },
+  "skills/media-use": {
+   "zh": "获取或制作 HyperFrames 视频所需的任何媒体——音乐、音效、图像、图标、标志、配音、头像和生成视频、转录文本、抠图、调色和视觉风格——使用 HeyGen 或免费的本地工具，并混合已放置的音频。也适用于看起来昏暗、平淡或乏味，或需要风格化或隐藏的素材。"
+  },
+  "skills/meeting-insights-analyzer": {
+   "zh": "分析会议转录文本和录音，揭示行为模式、沟通要点和可执行的反馈。识别你回避冲突、使用填充词、主导谈话或错失倾听机会的情况。非常适合希望提升沟通与领导技能的专业人士。"
+  },
+  "skills/observability-and-instrumentation": {
+   "zh": "对代码进行可观测性改造，使生产行为可见且可诊断。在添加日志记录、指标、追踪或告警时使用。发布任何在生产环境运行的功能且需要证据证明其正常工作时使用。当有人报告生产问题，但无法根据现有数据判断发生了什么时使用。"
+  },
+  "skills/patching-bugs": {
+   "zh": "当本地代码库中的已知 bug 或可证伪的 bug 假设需要补丁提交和可审查的证据报告时，使用此技能。"
+  },
+  "skills/performance-optimization": {
+   "zh": "优化前端、后端、查询和数据库的应用性能。当存在性能要求、怀疑出现性能回归、需要改进 Core Web Vitals 或加载时间、需要修复 N+1 查询模式，或性能分析发现瓶颈时使用。"
+  },
+  "skills/planning-and-task-breakdown": {
+   "zh": "将工作分解为有序任务。当你有规格说明或明确的要求，需要将工作分解为可实施的任务时使用。当某项任务感觉过于庞大而无法开始、需要估算工作范围，或可以并行开展工作时使用。"
+  },
+  "skills/playwright": {
+   "zh": "当任务需要通过 `playwright-cli` 或随附的包装脚本从终端自动操作真实浏览器时使用（导航、填写表单、快照、截图、数据提取、UI 流程调试）。"
+  },
+  "skills/ppt-master": {
+   "zh": "由 AI 驱动的演示文稿工作流，用于生成可编辑的 PPTX 演示文稿和幻灯片、重建页面视觉效果、创建可复用的 Brand/Style/Layout/Deck 工作区、填充原生 PPTX 模板，以及增强已完成的 PPTX 文件。当用户要求创建、生成、重建、重新生成、美化、重新设计、套用模板、填充或增强演示文稿、PPT、PPTX、幻灯片组或课件时使用，包括为演示文稿添加旁白或动画；要求制作由演示文稿生成、带旁白或可自动播放的视频；或提及 ppt-master。"
+  },
+  "skills/prompt-master": {
+   "zh": "为 AI 工具生成优化的提示词。仅当用户明确要求为特定 AI 工具（LLM、Cursor、Midjourney、图像 AI、视频 AI、编码 agent 等）编写、修复、改进或调整提示词时激活。对于一般对话、编码任务、文档写作或其他非提示词工程工作，不激活。"
+  },
+  "skills/raffle-winner-picker": {
+   "zh": "从列表、电子表格或 Google Sheets 中随机选取获奖者，用于赠奖、抽奖和竞赛。确保选择公平、无偏且过程透明。"
+  },
+  "skills/receiving-code-review": {
+   "zh": "收到代码审查反馈后、实施建议前使用，尤其当反馈看似不明确或技术上值得怀疑时——需要保持技术严谨并加以核实，而非表面赞同或盲目实施"
+  },
+  "skills/remotion": {
+   "zh": "使用 Remotion 创建、预览和渲染视频（用 React 制作视频，逐帧生成）。当任务涉及 Remotion 项目或 composition、逐帧制作动画、在 Remotion Studio 中预览，或从 Remotion 导出 MP4/WebM 时使用。将任务路由到已安装的 remotion-* skills。"
+  },
+  "skills/remotion-best-practices": {
+   "zh": "所有 Remotion Skill 的路由器"
+  },
+  "skills/remotion-captions": {
+   "zh": "转录、显示和制作字幕动画"
+  },
+  "skills/remotion-create": {
+   "zh": "创建一个新的 Remotion 视频"
+  },
+  "skills/remotion-docs": {
+   "zh": "搜索 Remotion 文档"
+  },
+  "skills/remotion-elements": {
+   "zh": "使用 `npx remotion elements use` 将 Elements（如标题、背景、图表和字幕样式等可复用视频组件）安装到 Remotion 项目中。使用 `npx remotion elements add-library` 在 Remotion Studio 中注册 Element 库。当收到 Element 页面 URL 或 Element 库 URL，或视频需要现成组件时使用。"
+  },
+  "skills/remotion-interactivity": {
+   "zh": "组织 Remotion 标记结构，使图层、时间和样式可在 Remotion Studio 中编辑。编写新 composition 或重构现有标记时使用。"
+  },
+  "skills/remotion-license": {
+   "zh": "查找 Remotion 的许可证信息、FAQs、条款以及许可证购买渠道。"
+  },
+  "skills/remotion-maps": {
+   "zh": "Remotion Map 动画知识"
+  },
+  "skills/remotion-markup": {
+   "zh": "内容、动画和特效的最佳实践"
+  },
+  "skills/remotion-multimedia": {
+   "zh": "与 Mediabunny 交互"
+  },
+  "skills/remotion-render": {
+   "zh": "导出 Remotion 视频、静态图像或可编辑的 OpenTimelineIO 时间线"
+  },
+  "skills/remotion-saas": {
+   "zh": "使用 Remotion 构建应用"
+  },
+  "skills/remotion-studio": {
+   "zh": "预览 Remotion 视频"
+  },
+  "skills/remotion-to-hyperframes": {
+   "zh": "将现有视频代码或素材导入 HyperFrames，并与原版逐帧核对——优先支持 Remotion，也支持 Motion Canvas、Lottie、Three.js、p5.js、canvas 或纯 HTML/CSS 动画，以及 Manim、After Effects 或 Blender 的渲染结果。用于移植、转换、迁移或复用通过其他工具制作的作品。"
+  },
+  "skills/remotion-upgrade": {
+   "zh": "升级 Remotion 及相关包"
+  },
+  "skills/requesting-code-review": {
+   "zh": "在完成任务、实现主要功能或合并前使用，以验证工作符合要求"
+  },
+  "skills/reverse-any-video": {
+   "zh": "将任意视频文件重建为可编辑的 HyperFrames 项目——动态图形、真人口播、真人实拍或 AI 生成素材——逐帧与原片比对核对。用于逆向、重建、重制、复刻或复制视频，或 「复刻这个视频」「照着这个视频做一个」。"
+  },
+  "skills/security-and-hardening": {
+   "zh": "强化代码以防范漏洞。在审计输入处理器的漏洞、处理用户输入、身份验证、数据存储或外部集成，或检查登录流程是否能抵御 OWASP Top Ten 时使用。在构建任何接受不可信数据、管理用户会话或会话 Cookie，或与第三方服务交互的功能时使用。在审计依赖项是否存在已知漏洞、分类处置包管理器审计结果，或评估新包的供应链风险时使用。涉及个人数据或隐私合规（GDPR、CCPA）时使用。"
+  },
+  "skills/semgrep": {
+   "zh": "对代码库运行 Semgrep 安全扫描：检测语言、选择规则集、呈现计划以供明确批准，然后通过 scripts/run-scans.sh 运行每个获批规则集，该脚本批量执行 semgrep 进程并写入 scans.json，同时将输出合并为 SARIF。支持两种扫描模式：\"run all\" 用于覆盖全部规则集，\"important only\" 用于仅检测置信度和影响程度为中到高的安全发现。Semgrep Pro 可用时，使用它进行跨文件污点分析。当用户要求扫描代码漏洞、使用 Semgrep 执行安全审计、查找 bug 或进行静态分析时使用。对于无需审批环节的同类扫描，使用 /static-analysis:semgrep-scan 工作流。"
+  },
+  "skills/sharp-edges": {
+   "zh": "识别容易出错的 API、危险配置以及可能引发安全失误的 footgun 设计。用于审查 API 设计、配置 schema、密码学库易用性，或评估代码是否遵循 'secure by default' 和 'pit of success' 原则。触发词：footgun、misuse-resistant、secure defaults、API usability、dangerous configuration。"
+  },
+  "skills/shipping-and-launch": {
+   "zh": "准备生产上线。适用于准备部署到生产环境，或询问发布前需要完成哪些事项。需要上线前检查清单、设置监控、规划分阶段发布或制定回滚策略时使用。"
+  },
+  "skills/skill-share": {
+   "zh": "一个使用 Rube 创建新的 Claude Skill，并自动将其分享到 Slack，实现无缝团队协作和 Skill 发现的 Skill。"
+  },
+  "skills/slack-gif-creator": {
+   "zh": "用于为 Slack 创建优化动画 GIF 的工具包，包含大小限制验证器和可组合的动画基元。当用户提出类似 \"make me a GIF for Slack of X doing Y\" 的描述，请求为 Slack 制作动画 GIF 或 emoji 动画时，适用此 Skill。"
+  },
+  "skills/slideshow": {
+   "zh": "构建 HyperFrames 幻灯片以进行现场演示——包括幻灯片、片段显现、分支热点和带演讲者备注的演示者模式，并通过 `hyperframes present` 提供服务——或将现有页面转换为 HyperFrames 幻灯片。当用户希望制作演示文稿或进行演示，而不是渲染视频时使用。"
+  },
+  "skills/source-driven-development": {
+   "zh": "以官方文档为依据支撑每项实现决策。当你想在实现前对照官方文档验证方案，或希望获得权威、附有来源引用且不含过时模式的代码时使用。在使用任何对正确性有要求的框架或库构建时使用。"
+  },
+  "skills/spec-driven-development": {
+   "zh": "在编码前创建规格说明。适用于启动新项目、功能或重大变更且尚无规格说明时。适用于起草包含目标和范围的 PRD 或需求文档，或需求不清楚、存在歧义或仅有一个模糊想法时。适用于单项需求跨越多个可独立测试的能力，需要先分解为模块能力地图再进行定义时。适用于演进已交付的规格说明——划定 V1 范围、将想法推迟到 V2 待办列表，或针对现有功能的变更编写后续规格说明时。"
+  },
+  "skills/style-sampling": {
+   "zh": "围绕人物的主题，按一种成熟可靠的视频风格制作一集新节目——拼贴讲解、金融讲解、动画科普讲解、3D 品牌讲解、3D 真实犯罪讲解。适用于 \"an episode of\"、\"in the style of\"、\"sample this style\"、「用这个风格做一集」。可参考的视频之一是 reverse-any-video。"
+  },
+  "skills/subagent-driven-development": {
+   "zh": "当在当前会话中执行包含独立任务的实施计划时使用。"
+  },
+  "skills/supply-chain-risk-auditor": {
+   "zh": "审计项目的依赖项是否存在供应链风险：检查直接依赖项和完整 lockfile 依赖树中与版本匹配的安全公告、已弃用或归档的上游仓库、npm 发布者集中度，以及安装时脚本执行情况。当被要求审计依赖项、评估供应链或第三方包风险，或在项目启动前审查依赖树时使用。"
+  },
+  "skills/systematic-debugging": {
+   "zh": "遇到任何 bug、测试失败或意外行为时，在提出修复方案之前使用"
+  },
+  "skills/tailored-resume-generator": {
+   "zh": "分析职位描述，生成定制化简历，突出相关经历、技能和成就，以最大限度提高获得面试机会的可能性"
+  },
+  "skills/taste-skill": {
+   "zh": "tasteskill 2.5.1，反粗制滥造的前端 Skill。用于打造达到 figma.com 和 x.ai 水准的专业公司网站：朴素文案且有自己的语气，统一设计系统，每屏一个区块，边缘间距一致，使用真实照片和真实产品 UI（客户没有照片时使用获许可的替代照片；仅当需求说明要求 3D 时才使用产品渲染图），每页都有主视觉入场效果和一到两个精心设计的时刻；着色器效果和场景仅用于科技、游戏和软件页面；采用克制的微交互；通过检查器和收尾验收机制，在真实浏览器中确保符合要求。构建、设计、重设计、重塑样式、打磨或审查落地页、公司、产品、商店、咖啡馆、酒店、工作室、SaaS、AI、开发工具或游戏网站时均可使用，无论采用静态 HTML/CSS，还是集成到现有 React、Next.js、Vue、Svelte、Astro 或 Tailwind 项目中；当用户认为页面通用、模板化或 \"AI-made\" 时也可使用。"
+  },
+  "skills/template-skill": {
+   "zh": "替换为该 Skill 的说明以及 Claude 何时应使用它。"
+  },
+  "skills/test-driven-development": {
+   "zh": "在实现任何功能或修复缺陷时使用，应在编写实现代码之前进行"
+  },
+  "skills/theme-factory": {
+   "zh": "用于为工件应用主题样式的工具包。工件可以是幻灯片、文档、报告、HTML 落地页等。内置 10 套预设主题，包含配色和字体，可应用于任何已创建的工件，也可即时生成新主题。"
+  },
+  "skills/twitter-algorithm-optimizer": {
+   "zh": "利用 Twitter 的开源算法洞察分析和优化推文，以获得最大传播范围。根据推荐系统的内容排序方式，改写和编辑用户推文，提升互动率和可见度。"
+  },
+  "skills/unslop": {
+   "zh": "把千篇一律、AI 感十足的界面，改造成有自身个性的设计。先从产品本身找到方向，再依次修正间距、颜色、图标、文案、字体、版式、细节、视觉与动效；如果有图像工具，还能生成真实的主视觉。适用于用户要求 unslop、打磨、清理或重做界面，使其不再像 AI 生成，或界面出现常见特征（紫色渐变、发光、渐变文字、emoji 标签、「New ✨」徽章、油亮色块、全大写加宽字距、脉冲动效、间距不均）时。支持 React、Tailwind、HTML 与 CSS，适用于仪表盘、应用与落地页。"
+  },
+  "skills/using-agent-skills": {
+   "zh": "发现并调用 agent Skill。开始会话时，或需要判断当前工作适用哪个 Skill 或工作流时使用。这是管理所有其他 Skill 如何被发现和调用的元 Skill。"
+  },
+  "skills/using-git-worktrees": {
+   "zh": "在开始需要与当前工作区隔离的功能开发时，或执行实施计划前使用——确保通过原生工具或 git worktree 回退方案创建隔离的工作区。"
+  },
+  "skills/using-superpowers": {
+   "zh": "在开始任何对话时使用——规定如何查找和使用 skills，要求在任何回应（包括澄清问题）之前调用 skill。"
+  },
+  "skills/verification-before-completion": {
+   "zh": "在即将声称工作已完成、已修复或通过时使用，在执行提交或创建 PR 之前——必须先运行验证命令并确认输出，然后才能作出任何成功声明；始终先有证据，再下结论"
+  },
+  "skills/video-downloader": {
+   "zh": "下载 YouTube 视频，可自定义质量和格式选项。当用户要求下载、保存或获取 YouTube 视频时，使用此 Skill。支持多种质量设置（best、1080p、720p、480p、360p）、多种格式（mp4、webm、mkv），以及仅下载音频并保存为 MP3。"
+  },
+  "skills/webapp-testing": {
+   "zh": "用于通过 Playwright 与本地 Web 应用程序交互并进行测试的工具包。支持验证前端功能、调试 UI 行为、捕获浏览器截图和查看浏览器日志。"
+  },
+  "skills/writing-plans": {
+   "zh": "当你有规格说明或需求，需要执行多步骤任务时，在编写代码前使用"
+  },
+  "skills/writing-skills": {
+   "zh": "用于创建新 Skill、编辑现有 Skill，或在部署前验证 Skill 是否正常工作"
+  }
+ }
+}
