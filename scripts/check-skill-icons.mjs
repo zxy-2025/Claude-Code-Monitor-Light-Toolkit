@@ -11,6 +11,9 @@ import path from 'node:path';
 const CODEX_HOME = process.env.CODEX_HOME
   ? path.resolve(process.env.CODEX_HOME)
   : path.join(os.homedir(), '.codex');
+const AGENTS_HOME = process.env.AGENTS_HOME
+  ? path.resolve(process.env.AGENTS_HOME)
+  : path.join(os.homedir(), '.agents');
 
 const SKIP = new Set(['node_modules', '.git', 'dist', 'build', '.next', '.cache', '__pycache__']);
 
@@ -25,7 +28,7 @@ function collect() {
     seen.add(id);
     out.push({ dir, key });
   };
-  const walk = (dir, prefix) => {
+  const walk = (dir, prefix, keyRoot = 'skills') => {
     let entries;
     try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
     for (const entry of entries) {
@@ -36,14 +39,16 @@ function collect() {
       }
       if (isDir) {
         if (SKIP.has(entry.name)) continue;
-        walk(full, prefix ? `${prefix}/${entry.name}` : entry.name);
+        walk(full, prefix ? `${prefix}/${entry.name}` : entry.name, keyRoot);
       } else if (entry.name === 'SKILL.md') {
-        push(dir, `skills/${prefix}`);
+        push(dir, `${keyRoot}/${prefix}`);
       }
     }
   };
   const skillsRoot = path.join(CODEX_HOME, 'skills');
   if (fs.existsSync(skillsRoot)) walk(skillsRoot, '');
+  const agentsRoot = path.join(AGENTS_HOME, 'skills');
+  if (fs.existsSync(agentsRoot)) walk(agentsRoot, '', 'agents');
   const cacheRoot = path.join(CODEX_HOME, 'plugins', 'cache');
   if (fs.existsSync(cacheRoot)) {
     for (const channel of fs.readdirSync(cacheRoot)) {

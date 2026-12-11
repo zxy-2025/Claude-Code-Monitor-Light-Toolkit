@@ -1,4 +1,4 @@
-# 107_Codex_kanban 当前状态
+﻿# 107_Codex_kanban 当前状态
 
 | 字段 | 值 |
 |---|---|
@@ -76,3 +76,10 @@ Invoke-WebRequest -Uri "http://127.0.0.1:4820/api/stats" -UseBasicParsing
 - 将当前 4820 恢复流程纳入项目测试，避免只靠人工判断端口。
 - 会话释放后确认目录已改名，并检查新旧路径与两个 Git 仓库。
 - 继续优化各业务页的个体信息密度与 Codex 生态数据展示。
+## 2026-12-11 技能图标修复（v7）
+
+- 用户级技能实际位于 `C:\Users\56211\.agents\skills`；旧扫描器只查 `~/.codex/skills` 与插件缓存，导致 14 个技能显示英文标题和默认方块图标。
+- `apply.mjs` 新增 `AGENTS_HOME` 支持，`skill-cards.tsv`、`skills.json`、`skill-icons.json` 补齐 14 个用户级技能与 2 个 Dayun 技能。
+- Remotion 16 项改为按用途区分的 PNG；仅覆盖 `assets/remotion-icon.svg` 占位图，品牌图标保留。
+- 实时 `skills/list` 复核：`188` 个技能，`188/188` 有独立图标路径；`check-skill-icons` 输出 `total=188 ok=188 missing=0 broken=0`。
+- v7 独立包：`D:\20日常辅助应用\2010AI类\201013Codex\CodexZH-portable（汉化包）v7.zip`，`293` 个条目、`745,364` 字节、解压后 `151` 个 PNG；包内 `apply.mjs --status` 为 `kept=179 brand=9 errors=0`。

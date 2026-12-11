@@ -1,4 +1,4 @@
-# CodexZH —— Codex 原生汉化（可迁移部署包）
+﻿# CodexZH —— Codex 原生汉化（可迁移部署包）
 
 > 让 Codex 桌面端**启动即中文**，原生 react-intl 词条，不注入、不改界面、不闪屏。
 > 整个文件夹拷到任意 Windows 电脑，双击 `install.cmd` 即可部署。
@@ -343,3 +343,12 @@ skill-icons: updated=0 kept=149 brand=23 errors=0 total=172 distinct=119
 | v5 | 技能图标覆盖 172/172（115 个新 SVG，23 个品牌图标保留），修复配色解析与升级覆盖策略、`install.ps1` 路径转义；独立部署包 142 个条目 |
 | v4.1 | 补全 172 个技能卡图标（149 个新增、23 个品牌图标保留），按用途分 15 类配色；修复安装脚本定位 `apply.mjs` 的路径转义错误 |
 | v4 | 技能卡标题 / 短描述 / 默认提示词中文化，插件与连接器词条中文化，独立部署包 |
+---
+
+## 十一、v7 变更（2026-12-11）
+
+- 修复用户级技能目录漏扫：新增 `%AGENTS_HOME%\skills`（默认 `~/.agents/skills`）扫描，14 个用户级技能不再回退英文标题与默认方块图标。
+- 这 14 个技能补齐中文标题、简介、默认提示词和独立 PNG 图标；`skill-cards.tsv` 同时补充 `legacy-*` 历史副本与 2 个 Dayun 技能。
+- Remotion 16 个技能不再共用 `remotion-icon.svg` 深色占位图，按电影、字幕、元素、预览、渲染等用途区分图标。
+- 仅覆盖明确的 `assets/remotion-icon.svg` 占位图，CodeQL、Semgrep、Playwright 等第三方品牌图标继续保留。
+- 校验结果：技能卡 `188/188`、插件 `79/79`、图标 `total=188 ok=188 missing=0 broken=0`、独立包 `293` 个条目、`151` 个 PNG。

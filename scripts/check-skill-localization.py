@@ -37,6 +37,7 @@ except ImportError:
     raise SystemExit(2)
 
 CODEX_HOME = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
+AGENTS_HOME = Path(os.environ.get("AGENTS_HOME", Path.home() / ".agents"))
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPORT_PATH = SCRIPT_DIR.parent / "artifacts" / "skill-localization-report.txt"
 
@@ -64,12 +65,14 @@ def iter_skill_dirs():
     """按 SKILL.md 发现技能目录，规则与 apply.mjs 的 listSkillTargets 一致。
 
     * %CODEX_HOME%/skills 递归查找
+    * %AGENTS_HOME%/skills 递归查找（新版 Codex 的用户级技能目录）
     * %CODEX_HOME%/plugins/cache/<渠道>/<插件>/<版本>/skills/<技能>/
     * 按真实路径去重（兼容 Junction 与 latest 软链）
     """
     seen = set()
-    skills_root = CODEX_HOME / "skills"
-    if skills_root.is_dir():
+    for skills_root in (CODEX_HOME / "skills", AGENTS_HOME / "skills"):
+        if not skills_root.is_dir():
+            continue
         stack = [skills_root]
         while stack:
             current = stack.pop()

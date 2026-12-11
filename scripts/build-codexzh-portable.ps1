@@ -14,7 +14,7 @@ if (-not (Test-Path -LiteralPath $src)) {
 }
 
 if ([string]::IsNullOrWhiteSpace($OutFile)) {
-    $OutFile = "D:\20日常辅助应用\2010AI类\201013Codex\CodexZH-portable（汉化包）v6.zip"
+    $OutFile = "D:\20日常辅助应用\2010AI类\201013Codex\CodexZH-portable（汉化包）v7.zip"
 }
 
 if (Test-Path -LiteralPath $OutFile) {

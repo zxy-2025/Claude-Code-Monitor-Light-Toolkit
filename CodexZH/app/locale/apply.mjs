@@ -37,6 +37,12 @@ const CODEX_HOME = process.env.CODEX_HOME
   ? path.resolve(process.env.CODEX_HOME)
   : path.join(os.homedir(), '.codex');
 
+// 新版 Codex 把用户级技能放在 ~/.agents/skills，与 ~/.codex/skills 并存，
+// 原生「技能」页会两处一起列出。少扫这一层，卡片就一直是英文标题加默认图标。
+const AGENTS_HOME = process.env.AGENTS_HOME
+  ? path.resolve(process.env.AGENTS_HOME)
+  : path.join(os.homedir(), '.agents');
+
 const SKIP_WALK_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.next', '.cache', '__pycache__']);
 
 const hasCjk = (s) => /[\u4e00-\u9fff]/.test(s || '');
@@ -227,7 +233,7 @@ function listSkillTargets() {
     out.push({ file, dir, key });
   };
 
-  const walk = (dir, keyPrefix) => {
+  const walk = (dir, keyPrefix, keyRoot = 'skills') => {
     let entries;
     try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
     for (const entry of entries) {
@@ -238,15 +244,20 @@ function listSkillTargets() {
       }
       if (isDir) {
         if (SKIP_WALK_DIRS.has(entry.name)) continue;
-        walk(full, keyPrefix ? `${keyPrefix}/${entry.name}` : entry.name);
+        walk(full, keyPrefix ? `${keyPrefix}/${entry.name}` : entry.name, keyRoot);
       } else if (entry.name === 'SKILL.md') {
-        push(full, `skills/${keyPrefix}`);
+        push(full, `${keyRoot}/${keyPrefix}`);
       }
     }
   };
 
   const skillsRoot = path.join(CODEX_HOME, 'skills');
   if (fs.existsSync(skillsRoot)) walk(skillsRoot, '');
+
+  // 键前缀固定用 agents/：~/.codex/skills 下存在 legacy-* 之类的同名副本，
+  // 用目录名直接拼 skills/ 会撞键，也会让卡片词库对不上真实技能。
+  const agentsRoot = path.join(AGENTS_HOME, 'skills');
+  if (fs.existsSync(agentsRoot)) walk(agentsRoot, '', 'agents');
 
   const cacheRoot = path.join(CODEX_HOME, 'plugins', 'cache');
   if (fs.existsSync(cacheRoot)) {
@@ -860,6 +871,11 @@ function writeAsset(dest, buffer) {
 // 品牌图标区分开，这样只有「我们自己的产物」会被升级或清理，品牌图标永不动。
 const OWN_ICON = /^assets\/codexzh-([a-z0-9-]+)\.(?:png|svg)$/;
 
+// Remotion 系列自带的 ./assets/remotion-icon.svg 是官方占位图：十几个技能
+// 共用同一张深色方块，列表里根本分不出谁是谁。它等于「没有图标」，允许
+// 本包覆盖；Semgrep、CodeQL 那类真实品牌图标仍然原样保留。
+const PLACEHOLDER_ICON = /^\.?\/?assets\/remotion-icon\.svg$/i;
+
 function applySkillIcons(reg, write) {
   const stats = {
     added: 0,
@@ -888,8 +904,9 @@ function applySkillIcons(reg, write) {
     const fields = readInterfaceFields(before);
     const own = OWN_ICON.exec(fields.icon_small || '');
     const legacy = isLegacyOwnData(fields.icon_small);
-    if (fields.icon_small && !own && !legacy) {
-      // CodeQL、Remotion 等第三方品牌图标一律保留
+    const placeholder = PLACEHOLDER_ICON.test(fields.icon_small || '');
+    if (fields.icon_small && !own && !legacy && !placeholder) {
+      // CodeQL、Semgrep 等真实第三方品牌图标一律保留
       stats.brands++;
       continue;
     }
@@ -912,9 +929,11 @@ function applySkillIcons(reg, write) {
     if (fields.icon_small !== relIcon) desired.push(['icon_small', relIcon]);
     const largeIsOurs = !fields.icon_large
       || OWN_ICON.test(fields.icon_large)
-      || isLegacyOwnData(fields.icon_large);
+      || isLegacyOwnData(fields.icon_large)
+      || PLACEHOLDER_ICON.test(fields.icon_large);
     if (largeIsOurs && fields.icon_large !== relIcon) desired.push(['icon_large', relIcon]);
-    const colorIsOurs = !fields.brand_color
+    const colorIsOurs = placeholder
+      || !fields.brand_color
       || paletteValues.has(String(fields.brand_color).toLowerCase());
     if (colorIsOurs && String(fields.brand_color || '').toLowerCase() !== color.toLowerCase()) {
       desired.push(['brand_color', color]);

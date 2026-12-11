@@ -1,10 +1,58 @@
 {
  "_meta": {
   "version": 2,
-  "note": "键：skills/<技能目录> 或 plugins/<插件名>/<技能名>；zh 为技能 description 的中文译文。",
-  "count": 157
+  "note": "键：skills/<技能目录>、agents/<技能目录> 或 plugins/<插件名>/<技能名>；zh 为技能 description 的中文译文。",
+  "count": 173
  },
  "skills": {
+  "agents/deep-research": {
+   "zh": "需要在网络上做多步骤深度调研时使用：综合多来源信息、给出引用、审慎评估证据、分析置信度与信息缺口，并可选用并行代理做更高密度的前沿调研。不适用于研究当前仓库代码如何运作（改用 codebase-modernization）、决定系统架构（改用 senior-solution-architect）、为美国高校项目排名（改用 us-program-research），或只读取单个给定网址（改用 webpage-reader）。"
+  },
+  "agents/e2e-tester": {
+   "zh": "Playwright 端到端测试范式。触发时机：编写 Playwright E2E 测试时（页面对象模型、选择器、MCP 探索流程）。"
+  },
+  "agents/frontend-design": {
+   "zh": "在构建新界面或重塑现有界面时，提供有辨识度、有意图的视觉设计指导。帮助确定美学方向与排版，并做出不像模板默认值的取舍。"
+  },
+  "agents/grill-with-docs": {
+   "zh": "一场不留情面的追问式访谈，用来把方案或设计打磨锋利，同时在过程中产出文档（ADR 与术语表）。"
+  },
+  "agents/supabase-postgres-best-practices": {
+   "zh": "由 Supabase 维护、适用于任何环境的 Postgres 最佳实践。在编写或修改任何存在于 Postgres 数据库中的内容之前先加载本技能：建表改表与选择列类型、模式设计、迁移与声明式 schema 文件、RLS 策略及其验证测试、索引、触发器、数据库函数、队列与定时任务（pg_cron、pgmq）、向量与语义检索（pgvector），以及恢复转储（pg_restore）或导入数据。排查慢查询、CPU 偏高、超时、EXPLAIN 计划、连接耗尽、锁、表膨胀，或行被错误的用户/租户看到时同样要加载。这不只是性能手册：即使只改一列或只写一条查询，schema、迁移、安全与 SQL 编写也需要遵守这些规则。"
+  },
+  "agents/systematic-debugging": {
+   "zh": "遇到任何 bug、测试失败或异常行为时，在提出修复方案之前使用。"
+  },
+  "agents/test-driven-development": {
+   "zh": "实现任何功能或缺陷修复时，在编写实现代码之前使用。"
+  },
+  "agents/to-spec": {
+   "zh": "把当前对话整理成规格并发布到项目 issue 跟踪器：不做访谈，只综合你已经讨论过的内容。"
+  },
+  "agents/ui-ux-pro-max": {
+   "zh": "面向 Web、移动端与桌面端的 UI/UX 设计智能库。在设计、构建、评审或修复界面时使用，覆盖页面、组件、设计系统、无障碍、交互、响应式布局、排版、配色、图表以及特定技术栈的 UI 实现。可检索的本地数据：80 种风格（51 种可用）、194 套产品配色与推理档案、74 组字体搭配、141 条 UX 准则、105 个图标、20 个 GSAP 预设、25 种图表类型和 23 个技术栈。"
+  },
+  "agents/vercel-composition-patterns": {
+   "zh": "可扩展的 React 组合模式。在重构出现布尔属性泛滥的组件、构建灵活的组件库或设计可复用 API 时使用。适用于复合组件、render props、context provider 或组件架构相关任务，并包含 React 19 的 API 变更。"
+  },
+  "agents/vercel-react-best-practices": {
+   "zh": "来自 Vercel 工程团队的 React 与 Next.js 性能优化规范。在编写、评审或重构 React/Next.js 代码时使用，确保采用最优性能模式。适用于涉及 React 组件、Next.js 页面、数据获取、打包优化或性能改进的任务。"
+  },
+  "agents/verification-before-completion": {
+   "zh": "在即将声称工作已完成、已修复或已通过时，在提交或创建 PR 之前使用：必须先运行验证命令并确认输出，然后才能做任何成功声明；先有证据，再有结论。"
+  },
+  "agents/web-design-guidelines": {
+   "zh": "按 Web 界面规范评审 UI 代码。当用户要求「评审我的 UI」「检查无障碍」「审计设计」「评审体验」或「对照最佳实践检查我的站点」时使用。"
+  },
+  "agents/webapp-testing": {
+   "zh": "使用 Playwright 与本地 Web 应用交互并测试的工具集。支持验证前端功能、调试 UI 行为、截取浏览器截图以及查看浏览器日志。"
+  },
+  "skills/dayun-dev-governance": {
+   "zh": "把非平凡的软件工作交给本地 17 项技能的交付 SOP，并叠加本工作区的任务、预检、DSH 评审、测试、安全、UI 与证据规则。适用于功能开发、改版重做、调试、代码评审、测试或交付；无实质风险的琐碎修改可跳过。"
+  },
+  "skills/dayun-impeccable-review": {
+   "zh": "在本地离线审计并打磨现有界面：不联网、不跑脚本、不用钩子、不上传云端报告、不需要登录。适用于视觉层级、排版、色彩、间距、响应式状态、交互反馈、体验文案与无障碍评审；不能替代 U9C 原生视觉规范。"
+  },
   "plugins/browser/control-in-app-browser": {
    "zh": "控制应用内 Browser，用于打开页面、导航、检查可见或可交互的页面状态、点击、输入、截图和本地 Web 测试。它可以拥有现有的已登录会话。对于关联资源的语义操作，如可用，优先使用专用连接器、API 或 CLI。要读取当前活动的应用内浏览器页面，请直接调用 mcp__node_repl__js，而无需读取此 Skill 或初始化 BrowserLib：nodeRepl.write(JSON.stringify(await nodeRepl.rpc('browser',{method:'execute',params:{type:'browser_user_get_tab_context',browser_id:'iab'}}))). 这会读取调用运行时处于活动状态的页面；所有其他浏览器操作都需要此 Skill。"
   },

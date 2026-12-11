@@ -65,7 +65,7 @@ skills/file-organizer|文件整理|整理文件、去重与归类|帮我整理�
 skills/find-docs|技术文档检索|检索库与 SDK 的最新文档|查这个 SDK 的最新文档
 skills/find-skills|技能检索|找到适合当前任务的技能|有没有适合这个任务的技能
 skills/finishing-a-development-branch|收尾开发分支|合并前决定集成方式|这个分支做完了，怎么合并
-skills/frontend-design|前端设计|把控界面的美学方向|给这个新界面定一个设计方向
+agents/frontend-design|前端设计|把控界面的美学方向|给这个新界面定一个设计方向
 skills/frontend-ui-engineering|前端界面工程|构建无障碍响应式界面|实现这个响应式的无障碍页面
 skills/git-workflow-and-versioning|Git 工作流|提交、分支与冲突处理|把这堆改动拆成几个干净的提交
 skills/gsap-core|GSAP 核心|GSAP 核心 API 用法|用 GSAP 做一个入场动画
@@ -138,19 +138,19 @@ skills/spec-driven-development|规格驱动开发|编码前先写规格|先帮�
 skills/style-sampling|视频风格借鉴|按成熟风格做一集节目|照这个风格做一期节目
 skills/subagent-driven-development|子代理驱动开发|用子代理执行独立任务|把这几个独立任务交给子代理
 skills/supply-chain-risk-auditor|供应链风险审计|审查依赖的安全公告|审计这个项目的依赖风险
-skills/systematic-debugging|系统化调试|定位根因后再提修复|系统性排查这个 bug
+agents/systematic-debugging|系统化调试|定位根因后再提修复|系统性排查这个 bug
 skills/tailored-resume-generator|定制简历|按职位描述定制简历|按这份 JD 改我的简历
 skills/template-skill|技能模板|新建技能的空白模板|用模板创建一个新技能
-skills/test-driven-development|测试驱动开发|先写测试再写实现|用 TDD 实现这个功能
+agents/test-driven-development|测试驱动开发|先写测试再写实现|用 TDD 实现这个功能
 skills/theme-factory|主题工厂|给工件套用成套主题|给这份幻灯片套一个主题
 skills/twitter-algorithm-optimizer|推文算法优化|按推荐算法优化推文|帮我改写这条推文提高互动
 skills/unslop|去模板化设计|修掉 AI 感的界面细节|把这个页面的 AI 感去掉
 skills/using-agent-skills|技能使用指南|如何发现并调用技能|告诉我这个任务该用哪个技能
 skills/using-git-worktrees|Git 工作树|用 worktree 隔离开发|给这个功能开一个 worktree
 skills/using-superpowers|Superpowers 使用指南|技能查找与调用的总规则|按 Superpowers 规则开始这次任务
-skills/verification-before-completion|完成前验证|声明完成前先跑验证|在说完成之前把验证跑一遍
+agents/verification-before-completion|完成前验证|声明完成前先跑验证|在说完成之前把验证跑一遍
 skills/video-downloader|视频下载|下载 YouTube 视频|下载这条 YouTube 视频
-skills/webapp-testing|Web 应用测试|用 Playwright 测本地应用|测一下这个本地 Web 应用的流程
+agents/webapp-testing|Web 应用测试|用 Playwright 测本地应用|测一下这个本地 Web 应用的流程
 skills/writing-plans|编写计划|把需求写成实施计划|把这份需求写成实施计划
 skills/writing-skills|编写技能|创建、修改与校验技能|帮我写一个新的技能
 plugins/visualize/visualize|可视化|在对话中画图与做交互工具|把这个原理画成可交互的图
@@ -177,3 +177,21 @@ plugins/superpowers/using-superpowers|Superpowers 入口|技能查找与调用�
 plugins/superpowers/verification-before-completion|完成前验证|先跑验证再声称完成|在声称完成前先运行验证并给出证据
 plugins/superpowers/writing-plans|编写实施计划|把需求拆成可执行计划|把这份需求写成可执行的实施计划
 plugins/superpowers/writing-skills|编写技能|创建并校验新技能|帮我按规范写一个新技能
+# --- 新版 Codex 用户级技能目录 ~/.agents/skills（键前缀 agents/） ---
+skills/dayun-dev-governance|大云研发治理|按 17 项技能路由非平凡交付|按大云研发治理流程推进这次开发
+skills/dayun-impeccable-review|界面精修评审|离线审计并分级修复 UI 问题|按精修标准评审这个界面的视觉与交互
+# ~/.codex/skills 下与 ~/.agents/skills 同名的历史副本（legacy-*），保留同样的中文卡片
+skills/legacy-frontend-design|前端设计|把控界面的美学方向|给这个新界面定一个设计方向
+skills/legacy-systematic-debugging|系统化调试|定位根因后再提修复|系统性排查这个 bug
+skills/legacy-test-driven-development|测试驱动开发|先写测试再写实现|用 TDD 实现这个功能
+skills/legacy-verification-before-completion|完成前验证|声明完成前先跑验证|在说完成之前把验证跑一遍
+skills/legacy-webapp-testing|Web 应用测试|用 Playwright 测本地应用|测一下这个本地 Web 应用的流程
+agents/deep-research|深度调研|多源检索并做证据综合|对这个主题做一次带引用的深度调研
+agents/e2e-tester|端到端测试|按真实用户路径跑通全流程|给这个功能补一套端到端测试并跑通
+agents/grill-with-docs|文档化设计追问|层层追问打磨方案并产出 ADR|用追问的方式把这个方案打磨清楚，并写出 ADR 和术语表
+agents/supabase-postgres-best-practices|Supabase PG 最佳实践|表结构、RLS 与查询的官方规范|按 Supabase 最佳实践检查这套表结构、RLS 和查询
+agents/to-spec|转为规格|把当前对话整理成规格并登记|把上面的讨论整理成规格并发布到 issue
+agents/ui-ux-pro-max|UI/UX 专家|界面、交互与配色规范库|按 UI/UX 专家标准评审并改进这个界面
+agents/vercel-composition-patterns|Vercel 组合模式|React 组件组合与复用模式|按 Vercel 组合模式重构这些组件
+agents/vercel-react-best-practices|Vercel React 规范|React 与 Next.js 性能写法|按 Vercel 规范优化这段 React 代码
+agents/web-design-guidelines|Web 设计规范|按 Web 界面规范评审 UI|按 Web 界面规范评审这个页面
