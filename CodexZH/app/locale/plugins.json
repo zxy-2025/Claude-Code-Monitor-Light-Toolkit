@@ -1,0 +1,370 @@
+{
+  "_meta": {
+    "version": 2,
+    "note": "Codex 插件商店与插件卡文案中文化。键为插件目录名（不含版本号）；通用名称译为中文，仅保留 Superpowers / HyperFrames 等品牌名。",
+    "source": "OpenAI Codex 官方插件市场快照（api_marketplace.json / marketplace.json / plugin.json）"
+  },
+  "categories": {
+    "Creativity": "创意",
+    "Data & Analytics": "数据分析",
+    "Developer Tools": "开发者工具",
+    "Communication": "沟通协作",
+    "Productivity": "效率工具",
+    "Education & Research": "教育与研究",
+    "Scientific Research": "科学研究",
+    "Security": "安全",
+    "Finance": "金融",
+    "Business & Operations": "商业运营",
+    "Engineering": "工程"
+  },
+  "marketplaces": {
+    "Codex official": "Codex 官方"
+  },
+  "plugins": {
+    "adobe": {
+      "displayName": "Adobe",
+      "shortDescription": "设计、合成与编辑",
+      "longDescription": "让 Adobe 在对话中提供更多创作与办公能力。此前以 Photoshop 形式提供，现在 Adobe 连接器把创意与生产力能力带到了 Creative Cloud 和 Acrobat。描述你想创作或修改的内容，Adobe 可以把想法、图片、视频和文档变成成品——从修图、制作 PDF，到设计社交素材、调整视频尺寸、检索 Creative Cloud 素材、生成数据驱动的文档。\n\n主要能力：\n\n* 修图与批量编辑：放入照片并描述你想要的效果——调整色彩、光线与影调；去除干扰元素并生成新元素；套用 Lightroom 预设；抠图；虚化、裁剪、缩放与扩图。\n* 从模板开始：从 Express 模板出发，修改文字与配色，再为社交媒体制作动效或导出为 PDF。\n* 为任意平台优化视频：上传横版片段并要求改成 YouTube Shorts、Instagram Reels 等平台比例，也可把多个片段拼接成一条。\n* 检索与整理创意素材：描述你要找的东西，按主题、风格、氛围或内容检索 Creative Cloud 素材，无需翻文件夹。\n* 处理 PDF 与文档：创建并转换精美的 PDF 与文档。\n* 生成数据驱动文档：描述输出目标并提供数据——连接器会把原始数据或内容转成排版精美、可分享的 PDF，包括徽章、卡片、目录等。\n\n可以先以访客身份试用；登录 Adobe 账号后可获得更多能力与工具、Creative Cloud 存储以及跨会话保存的工作成果。"
+    },
+    "airtable": {
+      "displayName": "Airtable",
+      "shortDescription": "把结构化数据接入对话",
+      "longDescription": "把业务数据与上下文带进 ChatGPT 对话流程。你可以提问、创建和更新记录，并分析数据——全部通过对话完成。也可以把 Airtable 的数据当作 ChatGPT 工作的输入，比如用整理好的 Airtable 内容搭建落地页；不用离开对话就能快速更新 Airtable。任何需要快速访问结构化内部数据来支撑对话的场景，都适合使用 Airtable for ChatGPT。\n\nAirtable 应用把 ChatGPT 直接连接到你的 Airtable 数据库，因此你可以直接提问、创建和更新记录并分析数据——全部通过对话完成。"
+    },
+    "atlassian-rovo": {
+      "displayName": "Atlassian Rovo",
+      "shortDescription": "管理 Jira 与 Confluence",
+      "longDescription": "快速管理 Jira 与 Confluence。"
+    },
+    "boltz-api-cli": {
+      "displayName": "Boltz",
+      "shortDescription": "预测结构、筛选分子与蛋白、设计结合体",
+      "longDescription": "在 Codex 中使用 Boltz 开展生物分子建模工作流：预测蛋白质、RNA、DNA 与配体复合物的结构和结合关系；针对靶点对小分子库或蛋白库排序；并设计新型小分子、肽、抗体、纳米抗体或定制蛋白结合体，同时给出结构与置信度指标。"
+    },
+    "build-ios-apps": {
+      "displayName": "iOS 应用开发",
+      "shortDescription": "用 App Intents、SwiftUI 与 Xcode 工作流开发、优化并调试 iOS 应用",
+      "longDescription": "用「iOS 应用开发」设计 App Intents 与 App Shortcuts，编写或重构 SwiftUI 界面，在 Codex 内置浏览器中渲染 SwiftUI 预览，采用 Liquid Glass 等现代 iOS 模式，审计运行时性能、采集 ETTrace profile、排查内存泄漏，并通过 XcodeBuildMCP 支撑的工作流在模拟器上调试应用。"
+    },
+    "build-macos-apps": {
+      "displayName": "macOS 应用开发",
+      "shortDescription": "用 SwiftUI 与 AppKit 指引开发、调试并埋点 macOS 应用",
+      "longDescription": "面向 macOS 的开发工作流：发现本地项目、构建并运行桌面应用、实现原生 SwiftUI 场景、必要时桥接 AppKit、加入轻量 Logger 埋点、排查测试失败、检查签名与权限配置，以及调试桌面特有的构建或运行错误。"
+    },
+    "build-web-apps": {
+      "displayName": "Web 应用开发",
+      "shortDescription": "构建前端为主的 Web 应用：生成素材、浏览器测试、支付与数据库",
+      "longDescription": "用「Web 应用开发」创建前端应用界面：由 Codex 生成视觉素材，用浏览器插件与内置应用浏览器验证，使用 shadcn/ui 组合界面，接入 Stripe 支付，并设计或调优 Supabase/Postgres 数据流。"
+    },
+    "build-web-data-visualization": {
+      "displayName": "Web 数据可视化",
+      "shortDescription": "设计、构建、测试并导出 Web 数据可视化",
+      "longDescription": "用「Web 数据可视化」选择、设计、实现、测试并导出浏览器图表、仪表盘、地图、WebGL/Three.js 场景、Canvas/D3 可视化、甘特图、UML 与软件图、滚动叙事、报告、PDF 与幻灯片。强调数据有据可查、布局可访问且响应式、分析状态可通过 URL 分享，并以概念先行的方式设计进阶可视化叙事。"
+    },
+    "canva": {
+      "displayName": "Canva",
+      "shortDescription": "创建、评审与编辑设计稿",
+      "longDescription": "把 Canva 设计流程带进 Codex，用自然语言创建、打磨并评审设计稿。\n\n可用技能：\n\n* 社交媒体适配：一步把设计稿改成 Facebook、Instagram 与 LinkedIn 尺寸。\n* 批量创建：用品牌模板从表格数据批量生成设计稿。\n* 编辑设计：修改文字、素材与格式，或重新摆放与缩放元素。\n* 获取设计反馈：就视觉层次、版式、可读性、一致性与无障碍获得结构化反馈。\n* 落实反馈：查看评论串并应用清晰可执行的修改。\n* 品牌检查：按品牌套件核对颜色、字体、Logo 用法与文案。\n\n安装后，直接用日常语言描述需求，或用 @Canva 直接调用。可以这样提问：\n\n- @Canva，把这个设计稿改成社交媒体尺寸。\n- @Canva，用我的品牌模板从这张表格批量生成设计稿。\n- @Canva，更新这个设计稿的标题。\n- @Canva，评审这份设计稿的视觉层次与可读性。\n- @Canva，落实评论串里的反馈。\n- @Canva，按品牌套件检查这个设计稿。\n\n使用前提：需要连接 Canva 账号；批量创建需要符合资质的 Canva 企业版方案。\n\n想更直接地操作？可以在 Canva 强大的编辑器中打开设计稿完成最后调整。"
+    },
+    "chatcut": {
+      "displayName": "ChatCut",
+      "shortDescription": "安装并连接 ChatCut",
+      "longDescription": "下载、安装、启动、连接或修复已签名的 ChatCut 桌面版，让 Codex 可以调用它本地的视频剪辑工具与技能。"
+    },
+    "circleci": {
+      "displayName": "CircleCI",
+      "shortDescription": "构建、测试并部署任意应用",
+      "longDescription": "把测试、部署与 CI 最佳实践带进 Codex。"
+    },
+    "clickup": {
+      "displayName": "ClickUp",
+      "shortDescription": "把 Codex 变成你的 ClickUp 指挥中心",
+      "longDescription": "把 Codex 变成你的 ClickUp 指挥中心：想问什么就问什么，该找的都能找到，随手就能行动——不用打断当前节奏。\n• 深度工作区检索：用自然语言提问，从所有工作成果里得到精准答案\n• 边问边做：直接在 Codex 里查找、创建、更新与管理工作\n• 零上下文切换：从提问到答案再到行动，全程不离开对话"
+    },
+    "cloudflare": {
+      "displayName": "Cloudflare",
+      "shortDescription": "Cloudflare 平台指引与官方 MCP",
+      "longDescription": "把 Cloudflare 平台指引带进 Codex：包含面向整个平台的精选技能、Wrangler CLI 与 Agents SDK，以及官方 Cloudflare API MCP 服务器，可在鉴权后访问实时账户数据与工作流，覆盖 Workers、Pages、存储、AI、网络、安全与分析服务。"
+    },
+    "coderabbit": {
+      "displayName": "CodeRabbit",
+      "shortDescription": "对当前改动运行 AI 代码评审",
+      "longDescription": "在 Codex 中运行 CodeRabbit 评审工作流：查看 diff、给出可执行的改进结论，并把评审输出转成后续修复动作。"
+    },
+    "codex-security": {
+      "displayName": "Codex 安全扫描",
+      "shortDescription": "为你的代码库做安全扫描",
+      "longDescription": "Codex Security 打包了可复用的安全工作流，覆盖代码、diff 及相关制品的安全扫描、分析、验证与排查。"
+    },
+    "consensus": {
+      "displayName": "Consensus",
+      "shortDescription": "探索学术研究",
+      "longDescription": "Consensus 是学术研究的首选 MCP：直接接入 2.2 亿+ 同行评审论文，在对话中检索、综合并产出结构化研究结果。\n\n可以做文献综述、构建布尔检索式、生成参考文献、识别研究空白、撰写带引用的内容——全部基于 PubMed、Semantic Scholar 与 ArXiv 的研究。预置工作流可在几分钟内处理复杂任务：系统综述、课程阅读清单、含新颖性分析的基金课题调研，以及临床证据综合。\n\n面向生物医学、社会科学、STEM 及所有学者的研究人员、学生、教师与临床医生。"
+    },
+    "creative-production": {
+      "displayName": "创意制作",
+      "shortDescription": "从简报或产品图生成营销视觉素材",
+      "longDescription": "创意制作帮助营销人员把简报、产品图、卖点或已有素材，转化为团队可以评审的视觉方案。用于探索活动创意、概念图、情绪板、产品摆位、广告方向、详情页主图、社交贴文与可复用风格。先从简报或图片出发，对比最有潜力的方案，再把选定的方向适配到你需要的各个渠道。"
+    },
+    "data-analytics": {
+      "displayName": "数据分析",
+      "shortDescription": "用数据回答产品与业务问题",
+      "longDescription": "数据分析帮你把关于产品或业务的问题，变成可信的答案。可以追问某个指标为何变化、数据说明团队下一步该聚焦哪里、KPI 该怎么定义、数据集是否可靠、机会有多大；它也能带你深入分析数据，把结论变成可分享的报告、图表、仪表盘、Notebook 与建议。\n\n从你已有的数据开始：已接入的数据仓库、BI 或产品分析工具、文档、对话、表格、上传的文件、粘贴的结果，或标注清晰的示例数据。插件会引导你走对工作流、在可能时校验数据来源，并把证据留在可复核的表格、图表、仪表盘与报告应用中，随时分享。"
+    },
+    "datadog": {
+      "displayName": "Datadog（预览版）",
+      "shortDescription": "检索并处理你的数据",
+      "longDescription": "仅面向美国区（US1）客户开放。可以用自然语言直接在 ChatGPT 中分析、排查并处理 Datadog 遥测数据：就生产环境应用提问，定位、可视化并修复关键服务的问题；运行智能体循环，持续保持良好的可观测性与服务管理状态。"
+    },
+    "dropbox": {
+      "displayName": "Dropbox",
+      "shortDescription": "访问、保存与分享文件",
+      "longDescription": "面向 ChatGPT 的 Dropbox 插件把 Dropbox 文件直接接到 ChatGPT：你可以读取文件、把 ChatGPT 生成的内容存回 Dropbox、创建分享链接，全程不用切换工具。所有操作都遵循你已有的 Dropbox 权限，ChatGPT 只能处理你本来就有权限的文件。"
+    },
+    "expo": {
+      "displayName": "Expo",
+      "shortDescription": "构建、部署、升级并调试 Expo 与 React Native 应用",
+      "longDescription": "Expo 官方编写的技能：构建 Expo Router 界面、编写 API 路由、配置数据获取与样式、编写 Expo 原生模块、创建开发客户端、升级 Expo SDK、接入 Codex App 的 Run 动作，并按 EAS 工作流完成构建、托管与 TestFlight、App Store、Play Store 上架指引。"
+    },
+    "figma": {
+      "displayName": "Figma",
+      "shortDescription": "Figma 设计转代码工作流",
+      "longDescription": "面向代码实现的 Figma 工作流：把设计稿落到代码中，为已发布的 Figma 组件创建 Code Connect 模板，并生成项目级设计系统规范，让 Figma 到代码的流程可重复复用。"
+    },
+    "game-studio": {
+      "displayName": "游戏工作室",
+      "shortDescription": "设计、原型并交付浏览器游戏",
+      "longDescription": "以引导式工作流规划设计、原型并构建浏览器游戏，覆盖玩法系统、界面、素材管线与试玩验证，适用于 2D 与 3D 项目。"
+    },
+    "github": {
+      "displayName": "GitHub",
+      "shortDescription": "分诊 PR、Issue、CI 与发布流程",
+      "longDescription": "用 GitHub 查看仓库、评审 Pull Request、处理评审意见、排查失败的 Actions 检查，并在提交评审前准备好代码改动；连接器优先，必要时按需回落到命令行。"
+    },
+    "gmail": {
+      "displayName": "Gmail",
+      "shortDescription": "读取并管理 Gmail",
+      "longDescription": "通过已连接的 Gmail 应用，摘要收件箱动态、起草回复并整理邮件会话。"
+    },
+    "google-calendar": {
+      "displayName": "Google 日历",
+      "shortDescription": "管理 Google 日历日程",
+      "longDescription": "用 Google 日历摘要某一天、查看忙闲、列出日历，并根据任务指令直接创建、更新或删除日程。"
+    },
+    "google-drive": {
+      "displayName": "Google 云端硬盘",
+      "shortDescription": "云端硬盘、文档、表格与幻灯片工作流",
+      "longDescription": "把 Google 云端硬盘作为统一的 Google 文件插件，覆盖搜索、文件整理、共享，以及 Google 文档、表格与幻灯片的工作流。"
+    },
+    "granola": {
+      "displayName": "Granola",
+      "shortDescription": "补齐会议上下文",
+      "longDescription": "Granola MCP 把你的会议记录接到 Codex 上，让助手在工作中随时取用真实上下文。\n\n当你正在推进一件更大的事情时，用 MCP 来：\n\n- 撰写 PRD 或方案：把客户反馈、干系人意见与会议结论直接拉进草稿\n- 制作演示或报告：把多场对话的洞见与其它调研、数据合并\n- 带上下文写代码：把项目背景、需求与规划会上的技术决策交给 AI\n- 战略分析：把会议洞见与文档、数据等来源融合，做综合分析\n\n工作方式：\n\nAI 助手可以按主题、人物、公司或时间段检索你的 Granola 会议，并在回答中引用具体对话。再也不用为「客户当时怎么说」「我们什么时候定的」来回切换标签页。\n\n差别在于：\n\n你不必再把会议记录粘贴进提示词，AI 会自动从会议历史里取回真正需要的内容，让你专注工作，而不是找资料。"
+    },
+    "higgsfield": {
+      "displayName": "Higgsfield",
+      "shortDescription": "所有图像与视频模型",
+      "longDescription": "用文字提示或你本人的照片生成图像与视频：把产品图变成视频广告、给照片换风格、让静态图动起来，或制作两分钟带旁白的讲解视频。所有主流图像与视频模型汇聚一处。"
+    },
+    "hyperframes": {
+      "displayName": "HyperFrames by HeyGen",
+      "shortDescription": "写 HTML，渲染视频",
+      "longDescription": "用 HyperFrames 从 HTML 构建视频：用 HTML + CSS + GSAP 编写合成，通过命令行完成初始化、预览、渲染、转写与语音合成，安装可复用的组件区块与素材，查阅 GSAP 动画参考，并用 7 步「抓取到视频」流程把任意网站变成视频。"
+    },
+    "life-science-research": {
+      "displayName": "生命科学研究",
+      "shortDescription": "通用生命科学研究：分流、证据综合与并行子代理分析",
+      "longDescription": "内置的生命科学研究工作流，帮助 Codex 理解用户的研究问题、规范化相关实体、选择合适技能，并跨公开资源综合出有证据支撑的回答。覆盖人类遗传学、功能基因组学、表达、通路、蛋白结构、化学、药理学、文献、临床证据与公开研究检索；广域任务通过研究路由入口分流，证据线索彼此独立时可选并行子代理协作。"
+    },
+    "linear": {
+      "displayName": "Linear",
+      "shortDescription": "规划并构建产品",
+      "longDescription": "在 Codex 中管理 Linear 的 Issue、项目与团队工作流。"
+    },
+    "lovable": {
+      "displayName": "Lovable",
+      "shortDescription": "构建应用与网站",
+      "longDescription": "构建应用与网站。"
+    },
+    "magicpath": {
+      "displayName": "MagicPath",
+      "shortDescription": "从 Codex 查找、安装并编写 MagicPath UI 组件",
+      "longDescription": "通过 magicpath-ai 命令行使用 MagicPath：检索 UI 组件、查看源码、把 React 与 TypeScript 组件装进应用、处理团队项目与主题，并从本地代码创建或编辑画布组件。"
+    },
+    "mixpanel-headless": {
+      "displayName": "Mixpanel Headless",
+      "shortDescription": "用 Python 分析 Mixpanel 数据",
+      "longDescription": "用 Mixpanel Headless 技能安装并认证 mixpanel_headless Python SDK，发现 Mixpanel 数据结构，执行分群、漏斗、留存、路径与用户画像分析，并从 Codex 构建或检查 Mixpanel 仪表盘。"
+    },
+    "monday-com": {
+      "displayName": "monday.com",
+      "shortDescription": "管理项目、任务与 CRM",
+      "longDescription": "monday.com AI 连接器把平台核心能力直接带给智能体与 AI 助手：支持检索看板、创建与更新条目和列、分配负责人、设置时间线、发布进展更新——覆盖团队与部门各类工作管理与 CRM 场景。\n\n人与智能体组成的团队把 monday.com 当作任务跟踪与项目中枢：规划营销活动与事件、跟踪里程碑、依赖与工作量、管理审批流与需求受理、跨项目与组合共享进展，也能作为 CRM 管理线索、联系人与商机。\n\n除日常工作管理外，连接器还让智能体基于 monday.com 官方知识库回答问题、规划并搭建自动化与多步工作流、运行并保存可复用的代码动作，以及配置其它 monday.com 智能体。"
+    },
+    "ngs-analysis": {
+      "displayName": "生命科学 NGS 分析",
+      "shortDescription": "NGS 流程引导式分流与本地执行",
+      "longDescription": "面向二代测序工作流的引导式接入、分流与执行插件：帮 Codex 检查本地测序输入、只补齐缺失的实验相关问题、在可能时选择公开或可自由获取的运行时可安装包、安装前先检查工具是否已存在，并执行受支持的本地工作流，产出校验结果、日志、清单、QC 报告与制品索引。内置更深层的决策技能，覆盖 BCL 解复用、FASTQ 质控执行与解读、胚系/体细胞/UMI 面板 DNA 变异、bulk RNA-seq 计数与差异表达、ATAC-seq、ChIP-seq/CUT&RUN/CUT&Tag，以及计数后的 scRNA-seq 质控。"
+    },
+    "notion": {
+      "displayName": "Notion",
+      "shortDescription": "规格、研究、会议与知识沉淀工作流",
+      "longDescription": "Notion 工作流：把规格转成实施计划、把调研综合成结构化文档、带工作区上下文准备会议材料，以及把决策与讨论沉淀为长期可查的知识页面。"
+    },
+    "nvidia": {
+      "displayName": "NVIDIA",
+      "shortDescription": "NVIDIA AI、GPU、机器人、仿真与 3D 工作流指引",
+      "longDescription": "NVIDIA 生态横跨 GPU 加速、CUDA、AI 智能体、推理、机器人、Physical AI、Omniverse 与仿真。该插件帮助你理解各个组成部分、选择技术路线、验证环境配置，并搭建实用的 NVIDIA 工作流。"
+    },
+    "openai-ads-conversions": {
+      "displayName": "OpenAI 广告转化",
+      "shortDescription": "配置 OpenAI Ads Pixel 与 CAPI 转化追踪",
+      "longDescription": "用 OpenAI Ads Conversions 引导 Codex 在代码库中新增或扩展 Measurement Pixel 与可选的 Conversions API 埋点，并提供本地校验辅助，以及关于密钥安全处理、去重、归因上下文与配置汇报的指引。"
+    },
+    "openai-developers": {
+      "displayName": "OpenAI 开发者",
+      "shortDescription": "按 OpenAI 最佳实践开发 AI 应用、代理与 ChatGPT App",
+      "longDescription": "在 Codex 中使用 OpenAI Developers，基于 OpenAI 文档、OpenAI API、Apps SDK 与 Agents SDK 构建 AI 应用、智能体与 ChatGPT Apps。连接 OpenAI 平台（platform.openai.com），用真实 API Key 直接验证你构建的应用；通过 Deployment Manager 运行并本地部署 Agents SDK 项目、脚手架 ChatGPT Apps，并准备提交材料。"
+    },
+    "outlook-calendar": {
+      "displayName": "Outlook 日历",
+      "shortDescription": "管理 Outlook 日程",
+      "longDescription": "用 Outlook 日历摘要某一天、对比忙闲、准备会议、解释 Outlook 状态语义，并通过已连接的 Microsoft Outlook 应用安排、改期或取消日程。"
+    },
+    "outlook-email": {
+      "displayName": "Outlook 邮件",
+      "shortDescription": "分诊 Outlook 收件箱",
+      "longDescription": "通过已连接的 Microsoft Outlook 应用分诊收件箱、摘要邮件会话、提取待办事项并起草回复或转发。"
+    },
+    "plugin-eval": {
+      "displayName": "插件评测",
+      "shortDescription": "从对话开始，在本地评测或基准测试插件",
+      "longDescription": "让 Codex 评测一个插件或技能：对指定插件（如 game-studio）做完整分析、解释评分理由、指出最该先改的地方、说明 token 预算、测量真实 token 占用、做基准测试，或告诉你下一步该跑什么。插件评测保持工程师友好的路径：先用自然语言提出请求，再用本地 `plugin-eval start` 入口，或它推荐的路由工作流命令。"
+    },
+    "posthog": {
+      "displayName": "PostHog",
+      "shortDescription": "分析你的产品数据",
+      "longDescription": "PostHog 让你的 AI 智能体直接接入产品分析、功能开关、实验、错误追踪、问卷、日志与 LLM 分析。可以在对话里提问数据、生成洞见、切换功能开关、分析报错、检索文档等。"
+    },
+    "product-design": {
+      "displayName": "产品设计",
+      "shortDescription": "探索想法并做原型",
+      "longDescription": "把早期想法变成团队可以评审的原型：探索产品方向、审查用户流程、研究用户卡点、从线上链接做原型，并把静态截图变成可交互演示。先提供文字简报、URL、截图或已有设计，再横向比较视觉方向，随后再动手实现。\n\n可调用浏览器、Figma、Canva、图像生成与托管工具收集参考、产出概念、评审结果，并推动团队继续推进。"
+    },
+    "public-equity-investing": {
+      "displayName": "股票投资研究",
+      "shortDescription": "公开市场股票研究、多空策略与尽职调查",
+      "longDescription": "面向纯多头投资者、多空对冲基金、卖方股票研究团队、ETF/指数及其成分股尽调、事件驱动型股票投资者，以及行业与主题上市股票研究团队的公开市场股票投资工作流。产出应指出哪些标的被错估、哪些已被定价、哪些证据能证实或推翻逻辑、下一步该做什么，以及还缺什么证据。信用类工具（Credit Markets）用于信用工具分析、信用资质、重组、困境、回收、利差、收益率、契约条款与债务证券分析。"
+    },
+    "remotion": {
+      "displayName": "Remotion",
+      "shortDescription": "用代码生成视频",
+      "longDescription": "用 Remotion 与 React 以编程方式制作视频，覆盖动画、时间轴、音频、字幕、3D、转场、图表与文字特效等。"
+    },
+    "sentry": {
+      "displayName": "Sentry",
+      "shortDescription": "查看近期 Sentry 问题与事件",
+      "longDescription": "用 Sentry 技能以只读方式查看近期问题、复查事件并汇总线上报错。"
+    },
+    "sharepoint": {
+      "displayName": "SharePoint",
+      "shortDescription": "摘要 SharePoint 内容",
+      "longDescription": "用 SharePoint 摘要站点、页面与文件，提取责任人与状态，并通过已连接的 Microsoft SharePoint 应用规划安全的内容更新。"
+    },
+    "shopify": {
+      "displayName": "Shopify",
+      "shortDescription": "构建并管理你的店铺",
+      "longDescription": "面向 ChatGPT 的 Shopify 让开店与管理像聊天一样简单：描述业务即可接入现有店铺或创建新网店。直接对话就能上架商品、跨仓调整库存、创建优惠码、浏览近期订单、查看客户详情，或拉取店铺经营数据。"
+    },
+    "slack": {
+      "displayName": "Slack",
+      "shortDescription": "读取并管理 Slack",
+      "longDescription": "通过已连接的 Slack 集成，摘要频道内容、起草消息并整理团队讨论。"
+    },
+    "stripe": {
+      "displayName": "Stripe",
+      "shortDescription": "收款支付，增收业务",
+      "longDescription": "在 ChatGPT 里直接创建商品、价格与支付链接，加快支付集成开发；随时查询与管理支付、订阅、发票、退款、争议与客户。还可以直接检索 Stripe 文档并获得集成建议，无需离开 ChatGPT，就能更快构建并调试支付集成。"
+    },
+    "supabase": {
+      "displayName": "Supabase",
+      "shortDescription": "管理与查询数据库",
+      "longDescription": "面向 Codex 的 Supabase 官方插件：包含 Supabase 开发与 Postgres 最佳实践的智能体技能，以及 MCP 服务器集成，可直接在 Codex 中管理 Supabase 项目。"
+    },
+    "superpowers": {
+      "displayName": "Superpowers",
+      "shortDescription": "规划、开发与调试代码",
+      "longDescription": "用 Superpowers 以头脑风暴、实施计划、测试驱动开发、系统化调试、并行执行、代码评审与分支收尾等流程，引导智能体完成工作。"
+    },
+    "teams": {
+      "displayName": "Teams",
+      "shortDescription": "摘要 Teams 讨论并跟进",
+      "longDescription": "通过已连接的 Microsoft Teams 应用，摘要聊天、提取待办事项并起草频道或会议跟进。"
+    },
+    "temporal": {
+      "displayName": "Temporal",
+      "shortDescription": "基于 Temporal 开发",
+      "longDescription": "Temporal 全面开发指引：用 Python、TypeScript、Go 与 Java SDK 开发工作流、Activity 与 Worker；用 Temporal CLI 做本地开发与运维；运行与自托管 Temporal Server；并在生产环境中使用 Temporal Cloud 部署。"
+    },
+    "test-android-apps": {
+      "displayName": "Android 应用测试",
+      "shortDescription": "复现问题、检查 UI 并采集性能证据",
+      "longDescription": "用「Android 应用测试」构建并安装应用变体，通过 adb 输入事件驱动已启动的 Android 模拟器，检查 UI 树、截取屏幕、收集 logcat 日志，并在复现问题的同时采集 Simpleperf、Perfetto、gfxinfo 或内存泄漏证据。"
+    },
+    "twilio-developer-kit": {
+      "displayName": "Twilio 开发者工具包",
+      "shortDescription": "Twilio 技能：构建、调试与上线",
+      "longDescription": "程序化知识，指导 AI 编码智能体为任意场景选择合适的 Twilio API，覆盖 Messaging、Voice、Verify、SendGrid 等 30+ 产品的通道选择、生产最佳实践、合规要求与常见坑。技能采用渐进披露架构：启动时只暴露轻量元数据，任务匹配时才加载完整指引。"
+    },
+    "vercel": {
+      "displayName": "Vercel",
+      "shortDescription": "构建并部署 Web 应用与代理",
+      "longDescription": "把 Vercel 生态指引带进 Codex，包含精选技能与已连接的 Vercel 应用：以本地 `vercel` 插件身份打包上游 vercel/vercel-plugin 的技能、智能体与命令，供 Codex 插件市场使用。"
+    },
+    "zoom": {
+      "displayName": "Zoom",
+      "shortDescription": "从 Zoom 会议中提炼智能纪要",
+      "longDescription": "Zoom 通过 Zoom 应用连接器把会议上下文带进 Codex，并提供面向 API、SDK、Webhook、WebSocket、机器人与自动化场景的开发工作流，用于规划、构建、调试与评审 Zoom 集成。"
+    },
+    "zotero": {
+      "displayName": "Zotero",
+      "shortDescription": "查找文献并从 Zotero 添加引用",
+      "longDescription": "把 Codex 连接到你的 Zotero 桌面文献库：查找已收藏的论文、导出 BibTeX、为草稿添加引用键、在你要求时读取已索引的附件文本，并在你同意后把新的参考文献记录导入 Zotero。"
+    },
+    "browser": {
+      "displayName": "浏览器",
+      "shortDescription": "控制应用内浏览器",
+      "longDescription": "Browser 让 ChatGPT 打开并控制应用内浏览器，主要用于本地开发页面与文件。可以在 ChatGPT 内测试页面的同时导航、检查、点击、输入并截图。"
+    },
+    "chrome": {
+      "displayName": "Chrome 浏览器",
+      "shortDescription": "用 ChatGPT 控制 Chrome",
+      "longDescription": "Chrome 让 ChatGPT 使用你的 Chrome 浏览器完成需要现有浏览器状态的任务，包括已打开的标签页、页面内容以及你已登录的网站。工作中可以导航、查看、点击、输入与截图；你始终掌控：ChatGPT 在接触新站点前会先询问，你随时可以中止操作，也可以在设置里管理或移除 Chrome 访问权限。浏览器内容可能包含登录站点的敏感信息；使用该插件产生的浏览器数据可能用于训练，具体以你的 OpenAI 账号数据控制设置为准。"
+    },
+    "computer-use": {
+      "displayName": "电脑操作",
+      "shortDescription": "控制 Windows 应用",
+      "longDescription": "Windows Computer Use 让 ChatGPT 使用你电脑上的任意应用，包括你的网页浏览器和你授权访问的文件。工作时它可能截取屏幕或读取页面内容。你始终掌控：由你决定允许访问哪些应用，随时可以中止操作，并可控制是否使用截图进行训练。"
+    },
+    "latex": {
+      "displayName": "LaTeX",
+      "shortDescription": "用 TeX 工具编译 LaTeX",
+      "longDescription": "面向 Codex 的 LaTeX 工作流：简单项目优先使用内置 Tectonic，复杂项目回退到检测到的 TeX Live 或 MacTeX，校验本地 LaTeX 就绪状态；仅在没有任何可用系统安装时，才按需安装由 Codex 托管的完整 TeX Live 运行时。"
+    },
+    "visualize": {
+      "displayName": "可视化",
+      "shortDescription": "创建交互式可视化",
+      "longDescription": "直接在对话中创建交互式图表、地图、示意图、仿真、3D 模型、数据浏览器与界面预览：可以筛选数据、选择细节、对比场景并调整输入，观察结果如何变化。"
+    },
+    "codex-app-tools": {
+      "displayName": "Codex 桌面工具",
+      "shortDescription": "通过本地 MCP 服务器提供桌面应用工具",
+      "longDescription": "把 Codex 桌面应用的内置能力（工作区、自动化、界面控制等）通过一个本地 MCP 服务器暴露给对话使用，无需额外配置即可调用。"
+    },
+    "unified-computer-use": {
+      "displayName": "统一电脑操作",
+      "shortDescription": "应用托管的浏览器自动化运行时",
+      "longDescription": "由应用统一托管的电脑操作运行时，为浏览器与桌面自动化提供同一套控制通道：按需启动、隔离权限，并在你授权后才执行操作。"
+    }
+  }
+}

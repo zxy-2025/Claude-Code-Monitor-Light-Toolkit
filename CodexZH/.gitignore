@@ -1,0 +1,6 @@
+﻿# 运行时生成的备份与日志，不入库；独立部署包由 scripts/build-codexzh-portable.ps1 按清单打包。
+backup/
+app/backup/
+*.log
+app/mock/*.out
+app/mock/aumid.txt

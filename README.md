@@ -1,47 +1,69 @@
-﻿# 103_Codex_Zh-CN
+# 107_Codex_kanban
 
-Codex 中文工作区。本目录当前承载 **Claude Code Agent Monitor 浅色主题** 项目的全部成果。
+Codex 生态看板专项工作区。看板源码、启动工具、补丁、构建缓存、交付文档和后续优化都集中在本目录维护。
 
-## 一分钟上手
+## 当前入口
 
-双击 **`浅色主题工具箱.bat`** → 选 `1`（装完官方新版后恢复浅色）。
+- 看板地址：`http://127.0.0.1:4820/`
+- 启动或恢复：双击 `启动仪表盘.bat`
+- 命令行启动：
 
-完整说明（7 页中文）：
-**[操作说明.docx](操作说明.docx)** ｜ [操作说明.pdf](操作说明.pdf) ｜ [操作说明.md](操作说明.md)
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\20日常辅助应用\2010AI类\201013Codex\Codex_xm\107_Codex_kanban\scripts\start-dashboard.ps1"
+```
 
-## 目录结构
+- 当前安装版本：`2.5.0`
+- 看板服务由桌面应用内置 Express 提供；关闭应用窗口会同时停止 4820 服务。
 
-| 条目 | 是什么 | 平时要不要动 |
-|---|---|---|
-| `启动仪表盘.bat` | **仪表盘打不开时双击它**：没运行就启动，起来后自动打开浏览器 | 页面报错时双击 |
-| `浅色主题工具箱.bat` | 菜单入口，不确定用哪个就双击它 | 偶尔双击 |
-| `1-更新并恢复浅色主题.bat` | 拉官方新版 → 合并 → 重新上色 → 编译 → 部署 → 重启 → 推 GitHub 备份 | 装完新版后双击 |
-| `2-仅恢复浅色主题.bat` | 不联网，用缓存的成品秒级还原 | 想立刻变浅色时双击 |
-| `3-查看版本状态.bat` | 查看本地 / 官方 / 已安装三边版本与远程配置 | 想确认时双击 |
-| `4-重建源码目录.bat` | 源码目录被删或损坏时重建 | 出意外时双击 |
-| `scripts\` | 上面四个 .bat 的实际实现（PowerShell） | 不用动 |
-| `patches\` | 两个主题提交的补丁文件，源码目录没了时靠它恢复 | 自动维护 |
-| `cached-dist\` | 上次成功编译的成品，供 2 号脚本离线还原 | 自动维护 |
-| `source\` | 浅色版源码，**独立 git 仓库**（分支 `feature/light-theme`） | 不用动 |
-| `source-state.txt` | 当前部署的是哪个主题提交 | 自动维护 |
-| `fork-url.txt` | 你的 GitHub fork 地址 | 自动维护 |
-| `交付物\` | 验证截图 + 官方安装包（本地产物，不进 git） | 不用动 |
-| `操作说明.md` / `.docx` / `.pdf` | 中文操作说明 | 改内容改 `.md` |
-| `README-浅色主题使用说明.md` | 同一份说明的 Markdown 源（与 `操作说明.md` 同源） | 不用动 |
+## 目录
 
-## 成果在四个地方
-
-| 位置 | 内容 |
+| 条目 | 用途 |
 |---|---|
-| **本目录** | 浅色版源码 + 维护工具箱 + 操作说明 |
-| `github.com/zxy-2025/Claude-Code-Agent-Monitor` | 浅色源码备份（分支 `feature/light-theme`） |
-| `github.com/zxy-2025/Claude-Code-Monitor-Light-Toolkit` | 工具箱备份（分支 `main`） |
-| `102_Codex_memory\memory\warm\project\ccam_light_theme.md` | 记忆库里的项目档案（决策、验证结论、遗留） |
+| `source/` | 看板浅色版源码，独立 Git 仓库，分支 `feature/light-theme` |
+| `scripts/` | 启动、更新、恢复、重建和版本检查脚本 |
+| `patches/` | 源码重建所需的浅色主题补丁 |
+| `cached-dist/` | 最近一次成功构建的前端产物 |
+| `CodexZH/` | Codex 中文化组件源码（v5，技能卡 172 项 + 插件词库 + 172 个技能图标） |
+| `artifacts/` | 浏览器截图、汉化体检报告与诊断记录 |
+| `交付物/` | 验证截图和官方安装包等本地产物 |
+| `操作说明.md` / `.docx` / `.pdf` | 中文使用说明 |
+| `README-浅色主题使用说明.md` | 操作说明的 Markdown 源文件 |
 
-官方仓库 `hoangsonww/Claude-Code-Agent-Monitor` **一个字节都没改**（`master` 仍是 `fa7d302` / v2.5.0）。
+## 日常维护
 
-## 日常只有一件事
+1. 应用能打开时，看板已经在运行。
+2. 页面提示 `Failed to fetch` 或无法连接时，先运行 `scripts/start-dashboard.ps1`。
+3. 安装官方新版本后，运行 `1-更新并恢复浅色主题.bat`。
+4. 只想快速恢复已缓存的浅色版，运行 `2-仅恢复浅色主题.bat`。
+5. 看板相关新增文件只写入本目录，不再向 `103_Codex_Zh-CN` 增加内容。
 
-> 装完官方新版 → 双击 `1-更新并恢复浅色主题.bat` → 等它跑完。
+## Codex 汉化组件（v5）
 
-其余三个脚本只在特定时候用，细节见操作说明。
+`CodexZH/` 是可直接独立部署的 Codex 中文化包源码，覆盖界面词条、技能卡和插件。
+
+```powershell
+# 只体检，不写盘
+node CodexZH\app\locale\apply.mjs --status
+
+# 正式写入
+node CodexZH\app\locale\apply.mjs
+
+# 体检技能卡与插件词库
+python scripts\check-skill-localization.py
+
+# 复验独立 app-server 实时技能列表（先运行 probe_skills.py）
+python scripts\verify-skill-cards-live.py
+```
+
+- 技能卡词库：`CodexZH/app/locale/skill-cards.tsv`，四列依次为路径键、中文标题、中文短描述、中文提示词。
+- 当前覆盖 `172/172` 个可见技能，含 13 个 `bailian-*` Junction 技能和 14 个 `superpowers` 技能。
+- 支持 Junction 写入、真实路径去重、缺失 `agents/openai.yaml` 自动创建，并保留图标、品牌色和 policy。
+- 修复重复 `interface:` 块导致的 YAML 失效问题，兼容带 BOM 文件。
+- 插件清单汉化：读取插件 `.codex-plugin/plugin.json` 的 `interface` 字段，已安装 8 个插件全部显示中文名称与说明，技术目录名保留为辅助信息。
+- 一键部署：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts\deploy-dashboard.ps1` 完成构建、部署和 4820 验证。
+- 技能图标：CodexZH/app/locale/skill-icons.json 与 icons/ 生成 115 个统一风格 SVG，172/172 个技能卡都有有效 icon_small，23 个品牌图标保留；改动后需正常退出并重启 Codex 才会加载。
+- 独立部署包：D:\20日常辅助应用\2010AI类\201013Codex\CodexZH-portable（汉化包）v5.zip（142 个条目，149,682 字节，解压后 --status 通过）。
+
+## 迁移状态
+
+2026-12-06 已将原 `103_Codex_Zh-CN` 的完整目录复制到本工作区，文件数 `27,764`、总大小 `629,634,046` 字节，与原目录一致。原目录保留为历史参考，不再作为新增维护入口。

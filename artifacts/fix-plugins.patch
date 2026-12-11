@@ -1,0 +1,21 @@
+*** Begin Patch
+*** Update File: CodexZH/app/locale/apply.mjs
+@@
+   for (const { file, id } of pluginManifests()) {
++    const data = readJson(file);
++    if (!data || !data.interface) continue;
+     const entry = table[id];
+     if (!entry) { missing++; continue; }
+-    const data = readJson(file);
+-    if (!data || !data.interface) continue;
+     let touched = false;
+     for (const field of ['displayName', 'shortDescription', 'longDescription']) {
+       if (!entry[field]) continue;
+       const current = data.interface[field];
+       if (typeof current !== 'string' || current === '') continue;
+       if (hasCjk(current)) continue;
++      if (entry[field] === current) continue;
+       data.interface[field] = entry[field];
+       touched = true;
+     }
+*** End Patch

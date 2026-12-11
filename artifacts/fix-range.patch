@@ -1,0 +1,43 @@
+*** Begin Patch
+*** Update File: CodexZH/app/locale/apply.mjs
+@@
+     } else {
+       // 单/双引号标量可能折行：继续吃掉缩进更深的续行，直到引号闭合
+       const q = inline[0];
+-      if ((q === "'" || q === '"') && !quoteClosed(inline, q)) {
+-        while (end < lines.length) {
+-          const l = lines[end];
+-          if (l.trim() === '') { end++; continue; }
+-          const ind = l.length - l.trimStart().length;
+-          if (ind <= indent.length) break;
+-          end++;
+-          const joined = [inline, ...lines.slice(i + 1, end).map((x) => x.trim())].join(' ');
+-          if (quoteClosed(joined, q)) break;
+-        }
+-        while (end > i + 1 && lines[end - 1].trim() === '') end--;
++      if (q === "'" || q === '"') {
++        if (!quoteClosed(inline, q)) {
++          while (end < lines.length) {
++            const l = lines[end];
++            if (l.trim() === '') { end++; continue; }
++            const ind = l.length - l.trimStart().length;
++            if (ind <= indent.length) break;
++            end++;
++            const joined = [inline, ...lines.slice(i + 1, end).map((x) => x.trim())].join(' ');
++            if (quoteClosed(joined, q)) break;
++          }
++          while (end > i + 1 && lines[end - 1].trim() === '') end--;
++        }
++      } else if (inline !== '') {
++        // 无引号普通标量：缩进更深的后续行属于同一标量（YAML 折叠），
++        // Zoom 等插件的 short_description 就采用这种跨行写法。
++        while (end < lines.length) {
++          const l = lines[end];
++          if (l.trim() === '') break;
++          const ind = l.length - l.trimStart().length;
++          if (ind <= indent.length) break;
++          end++;
++        }
+       }
+     }
+*** End Patch

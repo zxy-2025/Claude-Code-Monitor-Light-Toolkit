@@ -1,0 +1,560 @@
+{
+ "marketplaces": {
+  "api_marketplace.json": {
+   "game-studio": "Developer Tools",
+   "superpowers": "Developer Tools",
+   "circleci": "Developer Tools",
+   "sentry": "Developer Tools",
+   "build-ios-apps": "Developer Tools",
+   "build-macos-apps": "Developer Tools",
+   "build-web-apps": "Developer Tools",
+   "build-web-data-visualization": "Developer Tools",
+   "test-android-apps": "Developer Tools",
+   "life-science-research": "Education & Research",
+   "zotero": "Education & Research",
+   "expo": "Developer Tools",
+   "coderabbit": "Developer Tools",
+   "remotion": "Creativity",
+   "plugin-eval": "Developer Tools",
+   "temporal": "Developer Tools",
+   "hyperframes": "Creativity",
+   "codex-security": "Security",
+   "twilio-developer-kit": "Developer Tools",
+   "openai-developers": "Developer Tools",
+   "mixpanel-headless": "Data & Analytics",
+   "nvidia": "Developer Tools",
+   "ngs-analysis": "Education & Research",
+   "magicpath": "Developer Tools",
+   "openai-ads-conversions": "Developer Tools",
+   "boltz-api-cli": "Scientific Research",
+   "linear": "Productivity",
+   "figma": "Creativity",
+   "notion": "Productivity",
+   "slack": "Communication",
+   "atlassian-rovo": "Productivity",
+   "datadog": "Developer Tools",
+   "dropbox": "Productivity",
+   "granola": "Productivity",
+   "vercel": "Developer Tools",
+   "canva": "Creativity",
+   "cloudflare": "Developer Tools",
+   "monday-com": "Productivity",
+   "posthog": "Data & Analytics",
+   "stripe": "Finance",
+   "supabase": "Developer Tools",
+   "product-design": "Creativity",
+   "clickup": "Productivity",
+   "consensus": "Education & Research",
+   "higgsfield": "Creativity",
+   "chatcut": "Creativity",
+   "crowdstrike-falcon-foundry": "Developer Tools",
+   "crowdstrike-falcon-fusion": "Developer Tools",
+   "qodo": "Developer Tools",
+   "github": "Developer Tools",
+   "aws-core": "Developer Tools"
+  },
+  "marketplace.json": {
+   "linear": "Productivity",
+   "atlassian-rovo": "Productivity",
+   "google-calendar": "Productivity",
+   "gmail": "Communication",
+   "slack": "Communication",
+   "teams": "Communication",
+   "sharepoint": "Productivity",
+   "outlook-email": "Communication",
+   "outlook-calendar": "Productivity",
+   "canva": "Creativity",
+   "figma": "Creativity",
+   "stripe": "Finance",
+   "vercel": "Developer Tools",
+   "game-studio": "Developer Tools",
+   "superpowers": "Developer Tools",
+   "github": "Developer Tools",
+   "circleci": "Developer Tools",
+   "google-drive": "Productivity",
+   "notion": "Productivity",
+   "cloudflare": "Developer Tools",
+   "sentry": "Developer Tools",
+   "build-ios-apps": "Developer Tools",
+   "build-macos-apps": "Developer Tools",
+   "build-web-apps": "Developer Tools",
+   "build-web-data-visualization": "Developer Tools",
+   "test-android-apps": "Developer Tools",
+   "life-science-research": "Education & Research",
+   "zotero": "Education & Research",
+   "expo": "Developer Tools",
+   "coderabbit": "Developer Tools",
+   "remotion": "Creativity",
+   "plugin-eval": "Developer Tools",
+   "granola": "Productivity",
+   "monday-com": "Productivity",
+   "temporal": "Developer Tools",
+   "hyperframes": "Creativity",
+   "supabase": "Developer Tools",
+   "codex-security": "Security",
+   "twilio-developer-kit": "Developer Tools",
+   "openai-developers": "Developer Tools",
+   "datadog": "Developer Tools",
+   "zoom": "Communication",
+   "mixpanel-headless": "Data & Analytics",
+   "airtable": "Productivity",
+   "nvidia": "Developer Tools",
+   "posthog": "Data & Analytics",
+   "ngs-analysis": "Education & Research",
+   "shopify": "Business & Operations",
+   "magicpath": "Developer Tools",
+   "openai-ads-conversions": "Developer Tools",
+   "boltz-api-cli": "Scientific Research",
+   "dropbox": "Productivity",
+   "product-design": "Creativity",
+   "data-analytics": "Data & Analytics",
+   "creative-production": "Creativity",
+   "public-equity-investing": "Finance",
+   "adobe": "Creativity",
+   "lovable": "Developer Tools",
+   "clickup": "Productivity",
+   "consensus": "Education & Research",
+   "chatcut": "Creativity",
+   "higgsfield": "Creativity",
+   "crowdstrike-falcon-foundry": "Developer Tools",
+   "crowdstrike-falcon-fusion": "Developer Tools",
+   "qodo": "Developer Tools"
+  }
+ },
+ "plugins": {
+  "adobe": {
+   "displayName": "Adobe",
+   "shortDescription": "Design, combine, and edit",
+   "longDescription": "Adobe unlocks more ways to create and get work done from the conversation. Previously available as Photoshop, the Adobe ",
+   "longLen": 1711,
+   "category": "Creativity"
+  },
+  "airtable": {
+   "displayName": "Airtable",
+   "shortDescription": "Add structured data to ChatGPT",
+   "longDescription": "Bring operational data and context into the flow of your ChatGPT conversations. You can ask questions, create and update",
+   "longLen": 661,
+   "category": "Productivity"
+  },
+  "atlassian-rovo": {
+   "displayName": "Atlassian Rovo",
+   "shortDescription": "Manage Jira and Confluence",
+   "longDescription": "Manage Jira and Confluence fast",
+   "longLen": 31,
+   "category": "Productivity"
+  },
+  "boltz-api-cli": {
+   "displayName": "Boltz",
+   "shortDescription": "Predict structures, screen molecules and proteins, and design binders",
+   "longDescription": "Use Boltz from Codex for biomolecular modeling workflows: predict structure and binding for protein, RNA, DNA, and ligan",
+   "longLen": 324,
+   "category": "Scientific Research"
+  },
+  "build-ios-apps": {
+   "displayName": "Build iOS Apps",
+   "shortDescription": "Build, refine, and debug iOS apps with App Intents, SwiftUI, and Xcode workflows",
+   "longDescription": "Use Build iOS Apps to design App Intents and App Shortcuts, build or refactor SwiftUI UI, render SwiftUI previews in the",
+   "longLen": 335,
+   "category": "Developer Tools"
+  },
+  "build-macos-apps": {
+   "displayName": "Build macOS Apps",
+   "shortDescription": "Build, debug, instrument, and implement macOS apps with SwiftUI and AppKit guidance",
+   "longDescription": "macOS development workflows for discovering local projects, building and running desktop apps, implementing native Swift",
+   "longLen": 321,
+   "category": "Developer Tools"
+  },
+  "build-web-apps": {
+   "displayName": "Build Web Apps",
+   "shortDescription": "Build frontend-focused web apps with generated assets, browser testing, payments, and databases",
+   "longDescription": "Use Build Web Apps to create frontend application surfaces with Codex-generated visual assets, verify them with the Brow",
+   "longLen": 246,
+   "category": "Developer Tools"
+  },
+  "build-web-data-visualization": {
+   "displayName": "Build Web Data Visualization",
+   "shortDescription": "Design, build, test, and export web data visualizations",
+   "longDescription": "Use Build Web Data Visualization to choose, design, implement, test, and export browser charts, dashboards, maps, WebGL/",
+   "longLen": 389,
+   "category": "Developer Tools"
+  },
+  "canva": {
+   "displayName": "Canva",
+   "shortDescription": "Create, review, edit designs",
+   "longDescription": "Bring your Canva design workflow into Codex and create, refine, and review designs through natural conversation.\nAvailab",
+   "longLen": 1357,
+   "category": "Creativity"
+  },
+  "chatcut": {
+   "displayName": "ChatCut",
+   "shortDescription": "Install and connect ChatCut",
+   "longDescription": "Download, install, open, connect, or repair the signed production ChatCut Desktop app so Codex can use its local video-e",
+   "longLen": 144,
+   "category": "Creativity"
+  },
+  "circleci": {
+   "displayName": "CircleCI",
+   "shortDescription": "Build, test, and deploy any application",
+   "longDescription": "Bring testing, deployment, and CI best practices into Codex",
+   "longLen": 59,
+   "category": "Developer Tools"
+  },
+  "clickup": {
+   "displayName": "ClickUp",
+   "shortDescription": "Turn Codex into your ClickUp command center.",
+   "longDescription": "Turn Codex into your ClickUp command center. Ask anything, find everything, take action - without breaking your flow.\n• ",
+   "longLen": 387,
+   "category": "Productivity"
+  },
+  "cloudflare": {
+   "displayName": "Cloudflare",
+   "shortDescription": "Cloudflare platform guidance with official MCP",
+   "longDescription": "Bring Cloudflare platform guidance into Codex with curated skills for the broader platform, Wrangler CLI, and the Agents",
+   "longLen": 311,
+   "category": "Developer Tools"
+  },
+  "coderabbit": {
+   "displayName": "CodeRabbit",
+   "shortDescription": "Run AI-powered code review for your current changes",
+   "longDescription": "Run CodeRabbit review workflows in Codex to inspect diffs, surface actionable findings, and turn review output into foll",
+   "longLen": 132,
+   "category": "Developer Tools"
+  },
+  "codex-security": {
+   "displayName": "Codex Security",
+   "shortDescription": "Security scanning for your codebase",
+   "longDescription": "Codex Security packages reusable workflows for security scans, analysis, validation, and investigation across code, diff",
+   "longLen": 145,
+   "category": "Security"
+  },
+  "consensus": {
+   "displayName": "Consensus",
+   "shortDescription": "Explore scientific research",
+   "longDescription": "Consensus is the go-to MCP for academic research. Connect directly to 220M+ peer-reviewed papers to search, synthesize, ",
+   "longLen": 682,
+   "category": "Education & Research"
+  },
+  "creative-production": {
+   "displayName": "Creative Production",
+   "shortDescription": "Create marketing visuals from a brief or product image.",
+   "longDescription": "Creative Production helps marketers turn a brief, product image, offer, or existing asset into visual options the team c",
+   "longLen": 398,
+   "category": "Creativity"
+  },
+  "data-analytics": {
+   "displayName": "Data Analytics",
+   "shortDescription": "Answer product and business questions with data",
+   "longDescription": "Data Analytics helps you turn questions about your product or business into answers you can trust. Ask why a metric chan",
+   "longLen": 778,
+   "category": "Data & Analytics"
+  },
+  "datadog": {
+   "displayName": "Datadog (Preview)",
+   "shortDescription": "Search and act on your data",
+   "longDescription": "Available for US1 customers only. Analyze, investigate, and act on your Datadog telemetry directly from ChatGPT using na",
+   "longLen": 358,
+   "category": "Developer Tools"
+  },
+  "dropbox": {
+   "displayName": "Dropbox",
+   "shortDescription": "Access, save and share files",
+   "longDescription": "The Dropbox plugin for ChatGPT connects your Dropbox files directly to ChatGPT. You can access files, save ChatGPT-gener",
+   "longLen": 311,
+   "category": "Productivity"
+  },
+  "expo": {
+   "displayName": "Expo",
+   "shortDescription": "Build, deploy, upgrade, and debug Expo and React Native apps",
+   "longDescription": "Official Expo-authored skills for building Expo Router UI, authoring API routes, configuring data fetching and styling, ",
+   "longLen": 330,
+   "category": "Developer Tools"
+  },
+  "figma": {
+   "displayName": "Figma",
+   "shortDescription": "Figma design-to-code workflows",
+   "longDescription": "Figma workflows for implementing designs in code, creating Code Connect templates for published Figma components, and ge",
+   "longLen": 200,
+   "category": "Creativity"
+  },
+  "game-studio": {
+   "displayName": "Game Studio",
+   "shortDescription": "Design, prototype, and ship browser games",
+   "longDescription": "Plan, prototype, and build browser games with guided workflows for gameplay systems, UI, asset pipelines, and playtestin",
+   "longLen": 148,
+   "category": "Developer Tools"
+  },
+  "github": {
+   "displayName": "GitHub",
+   "shortDescription": "Triage PRs, issues, CI, and publish flows",
+   "longDescription": "Use GitHub to inspect repositories, review pull requests, address feedback, debug failing Actions checks, and prepare co",
+   "longLen": 205,
+   "category": "Developer Tools"
+  },
+  "gmail": {
+   "displayName": "Gmail",
+   "shortDescription": "Read and manage Gmail",
+   "longDescription": "Use Gmail to summarize inbox activity, draft replies, and organize email threads through the connected Gmail app.",
+   "longLen": 113,
+   "category": "Communication"
+  },
+  "google-calendar": {
+   "displayName": "Google Calendar",
+   "shortDescription": "Manage Google Calendar events",
+   "longDescription": "Use Google Calendar to summarize a day, check availability, list calendars, and create, update, or delete events directl",
+   "longLen": 140,
+   "category": "Productivity"
+  },
+  "google-drive": {
+   "displayName": "Google Drive",
+   "shortDescription": "Drive, Docs, Sheets or Slides",
+   "longDescription": "Use Google Drive as one unified Google file plugin for search, file organization, sharing, and Google Docs, Google Sheet",
+   "longLen": 151,
+   "category": "Productivity"
+  },
+  "granola": {
+   "displayName": "Granola",
+   "shortDescription": "Add your meeting context",
+   "longDescription": "Granola MCP connects your meeting history to Codex so your assistant can pull real context from past conversations while",
+   "longLen": 1156,
+   "category": "Productivity"
+  },
+  "higgsfield": {
+   "displayName": "Higgsfield",
+   "shortDescription": "Every image and video model",
+   "longDescription": "Generate images and videos from a text prompt or your own photo. Turn a product shot into a video ad, restyle a photo, a",
+   "longLen": 225,
+   "category": "Creativity"
+  },
+  "hyperframes": {
+   "displayName": "HyperFrames by HeyGen",
+   "shortDescription": "Write HTML, render video",
+   "longDescription": "Build videos from HTML with HyperFrames. Author compositions with HTML + CSS + GSAP, use the CLI for init/preview/render",
+   "longLen": 299,
+   "category": "Creativity"
+  },
+  "life-science-research": {
+   "displayName": "Life Science Research",
+   "shortDescription": "General life-sciences research with routing, evidence synthesis, and optional parallel subagent analysis",
+   "longDescription": "Internal life-science research workflows that help Codex interpret a user's research question, normalize the relevant en",
+   "longLen": 527,
+   "category": "Education & Research"
+  },
+  "linear": {
+   "displayName": "Linear",
+   "shortDescription": "Plan and build products",
+   "longDescription": "Manage issues, projects, and team workflows in Linear from Codex.",
+   "longLen": 65,
+   "category": "Productivity"
+  },
+  "lovable": {
+   "displayName": "Lovable",
+   "shortDescription": "Build apps and websites",
+   "longDescription": "Build apps and websites",
+   "longLen": 23,
+   "category": "Developer Tools"
+  },
+  "magicpath": {
+   "displayName": "MagicPath",
+   "shortDescription": "Find, install, and author MagicPath UI components from Codex",
+   "longDescription": "Use MagicPath through the magicpath-ai CLI to search UI components, inspect source, install React and TypeScript compone",
+   "longLen": 232,
+   "category": "Developer Tools"
+  },
+  "mixpanel-headless": {
+   "displayName": "Mixpanel Headless",
+   "shortDescription": "Analyze Mixpanel data with Python",
+   "longDescription": "Use Mixpanel Headless skills to install and authenticate the mixpanel_headless Python SDK, discover Mixpanel schemas, ru",
+   "longLen": 240,
+   "category": "Data & Analytics"
+  },
+  "monday-com": {
+   "displayName": "monday.com",
+   "shortDescription": "Manage projects, tasks & CRM",
+   "longDescription": "The monday.com AI Connector brings core platform capabilities directly to agents and AI assistants. It supports searchin",
+   "longLen": 903,
+   "category": "Productivity"
+  },
+  "ngs-analysis": {
+   "displayName": "Life Sciences NGS Analysis",
+   "shortDescription": "Guided NGS routing and local execution for sequencing analysis",
+   "longDescription": "A guided intake, routing, and execution plugin for next-generation sequencing workflows. It helps Codex inspect local se",
+   "longLen": 699,
+   "category": "Education & Research"
+  },
+  "notion": {
+   "displayName": "Notion",
+   "shortDescription": "Notion workflows for specs, research, meetings, and knowledge capture",
+   "longDescription": "Notion workflows for turning specs into implementation plans, synthesizing research into structured documentation, prepa",
+   "longLen": 237,
+   "category": "Productivity"
+  },
+  "nvidia": {
+   "displayName": "NVIDIA",
+   "shortDescription": "Guided help for NVIDIA AI, GPU, robotics, simulation, and 3D workflows.",
+   "longDescription": "NVIDIAs ecosystem spans GPU acceleration, CUDA, AI agents, inference, robotics, Physical AI, Omniverse, and simulation. ",
+   "longLen": 246,
+   "category": "Developer Tools"
+  },
+  "openai-ads-conversions": {
+   "displayName": "OpenAI Ads Conversions",
+   "shortDescription": "Set up OpenAI Ads Pixel and CAPI tracking",
+   "longDescription": "Use OpenAI Ads Conversions to guide Codex through adding or extending Measurement Pixel and optional Conversions API ins",
+   "longLen": 277,
+   "category": "Developer Tools"
+  },
+  "openai-developers": {
+   "displayName": "OpenAI Developers",
+   "shortDescription": "Develop AI apps, agents, and ChatGPT Apps with OpenAI best practices",
+   "longDescription": "Use OpenAI Developers in Codex to build AI applications, agents, and ChatGPT Apps with OpenAI docs, the OpenAI API, Apps",
+   "longLen": 422,
+   "category": "Developer Tools"
+  },
+  "outlook-calendar": {
+   "displayName": "Outlook Calendar",
+   "shortDescription": "Manage Outlook schedules",
+   "longDescription": "Use Outlook Calendar to summarize a day, compare availability, prepare for meetings, explain Outlook status semantics, a",
+   "longLen": 206,
+   "category": "Productivity"
+  },
+  "outlook-email": {
+   "displayName": "Outlook Email",
+   "shortDescription": "Triage Outlook inboxes",
+   "longDescription": "Use Outlook Email to triage inboxes, summarize threads, extract actions, and draft replies or forwards through the conne",
+   "longLen": 147,
+   "category": "Communication"
+  },
+  "plugin-eval": {
+   "displayName": "Plugin Eval",
+   "shortDescription": "Start from chat, then evaluate or benchmark locally",
+   "longDescription": "Ask Codex to evaluate a plugin or skill, give you a full analysis of a named plugin such as game-studio, explain why it ",
+   "longLen": 439,
+   "category": "Developer Tools"
+  },
+  "posthog": {
+   "displayName": "PostHog",
+   "shortDescription": "Analyze your product data",
+   "longDescription": "PostHog gives your AI agent direct access to your product analytics, feature flags, experiments, error tracking, surveys",
+   "longLen": 271,
+   "category": "Data & Analytics"
+  },
+  "product-design": {
+   "displayName": "Product Design",
+   "shortDescription": "Explore and prototype ideas",
+   "longDescription": "Turn early ideas into prototypes teams can review. Explore product directions, audit user flows, research user friction,",
+   "longLen": 476,
+   "category": "Creativity"
+  },
+  "public-equity-investing": {
+   "displayName": "Public Equity Investing",
+   "shortDescription": "Public equity PM research, long/short, earnings, ETF/index diligence, and memos",
+   "longDescription": "Public equity investing workflows for long-only investors, long/short hedge funds, sell-side equity research teams, ETF/",
+   "longLen": 528,
+   "category": "Finance"
+  },
+  "remotion": {
+   "displayName": "Remotion",
+   "shortDescription": "Make videos agentically",
+   "longDescription": "Build videos programmatically with Remotion and React. Covers animations, timing, audio, captions, 3D, transitions, char",
+   "longLen": 147,
+   "category": "Creativity"
+  },
+  "sentry": {
+   "displayName": "Sentry",
+   "shortDescription": "Inspect recent Sentry issues and events",
+   "longDescription": "Use Sentry skills to inspect recent issues, review events, and summarize production errors with a read-only workflow.",
+   "longLen": 117,
+   "category": "Developer Tools"
+  },
+  "sharepoint": {
+   "displayName": "SharePoint",
+   "shortDescription": "Summarize SharePoint content",
+   "longDescription": "Use SharePoint to summarize sites, pages, and files, extract owners and status, and plan safe content updates through th",
+   "longLen": 157,
+   "category": "Productivity"
+  },
+  "shopify": {
+   "displayName": "Shopify",
+   "shortDescription": "Build and manage your store",
+   "longDescription": "Shopify for ChatGPT makes store building and management as easy as having a conversation. Effortlessly connect your exis",
+   "longLen": 367,
+   "category": "Business & Operations"
+  },
+  "slack": {
+   "displayName": "Slack",
+   "shortDescription": "Read and manage Slack",
+   "longDescription": "Use Slack to summarize channels, draft messages, and organize team conversations through the connected Slack integration",
+   "longLen": 121,
+   "category": "Communication"
+  },
+  "stripe": {
+   "displayName": "Stripe",
+   "shortDescription": "Accept payments. Grow revenue.",
+   "longDescription": "Develop your payments integration faster with the ability to create products, prices, and payment links directly in Chat",
+   "longLen": 435,
+   "category": "Finance"
+  },
+  "supabase": {
+   "displayName": "Supabase",
+   "shortDescription": "Manage and query databases",
+   "longDescription": "Official Supabase plugin for Codex. Includes agent skills for Supabase development and Postgres best practices, plus MCP",
+   "longLen": 196,
+   "category": "Developer Tools"
+  },
+  "superpowers": {
+   "displayName": "Superpowers",
+   "shortDescription": "Plan, develop, and debug code",
+   "longDescription": "Use Superpowers to guide agent work through brainstorming, implementation planning, test-driven development, systematic ",
+   "longLen": 196,
+   "category": "Developer Tools"
+  },
+  "teams": {
+   "displayName": "Teams",
+   "shortDescription": "Summarize Teams and follow up",
+   "longDescription": "Use Teams to summarize chats, extract actions, and draft channel or meeting follow-ups through the connected Microsoft T",
+   "longLen": 129,
+   "category": "Communication"
+  },
+  "temporal": {
+   "displayName": "Temporal",
+   "shortDescription": "Develop with Temporal",
+   "longDescription": "Comprehensive guidance for working with Temporal — developing workflows, activities, and workers across Python, TypeScri",
+   "longLen": 313,
+   "category": "Developer Tools"
+  },
+  "test-android-apps": {
+   "displayName": "Test Android Apps",
+   "shortDescription": "Reproduce issues, inspect UI, and capture performance evidence from Android emulators",
+   "longDescription": "Use Test Android Apps to build and install app variants, drive a booted Android emulator with adb input events, inspect ",
+   "longLen": 265,
+   "category": "Developer Tools"
+  },
+  "twilio-developer-kit": {
+   "displayName": "Twilio Developer Kit",
+   "shortDescription": "Twilio Skills for building, debugging, and shipping on Twilio",
+   "longDescription": "Procedural knowledge that guides AI coding agents to the right Twilio APIs for any use case. Covers channel selection, p",
+   "longLen": 403,
+   "category": "Developer Tools"
+  },
+  "vercel": {
+   "displayName": "Vercel",
+   "shortDescription": "Build and deploy web apps and agents",
+   "longDescription": "Bring Vercel ecosystem guidance into Codex with curated skills and the connected Vercel app. Packages the upstream verce",
+   "longLen": 239,
+   "category": "Developer Tools"
+  },
+  "zoom": {
+   "displayName": "Zoom",
+   "shortDescription": "Smart meeting insights from Zoom",
+   "longDescription": "Zoom connects Codex to Zoom meeting context through the Zoom app connector and provides developer workflows for planning",
+   "longLen": 247,
+   "category": "Communication"
+  },
+  "zotero": {
+   "displayName": "Zotero",
+   "shortDescription": "Find papers and add citations from Zotero",
+   "longDescription": "Connect Codex to your Zotero desktop library so it can find saved papers, export BibTeX, add citation keys to drafts, re",
+   "longLen": 225,
+   "category": "Education & Research"
+  }
+ }
+}
